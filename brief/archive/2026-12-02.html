@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@500;700;800&family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<title>The Asena Brief | Asena Security</title>
+<style>
+  :root{
+    --paper:#07090c; --card:#0a0e13; --ink:#e6edf5; --muted:#7d8a99; --rule:#16202c;
+    --term:#040507; --term-ink:#c9d4e0; --up:#38d27f; --down:#ff6b62;
+    --crit:#d8453f; --high:#d9822b; --med:#b89a1d; --info:#5b8def;
+    --x:#5b8def; --x-soft:#0d1626; --chip:#101822;
+    --serif:'Exo 2',system-ui,sans-serif;
+    --sans:'Rajdhani',system-ui,sans-serif;
+    --mono:'Share Tech Mono',ui-monospace,Menlo,monospace;
+  }
+  *{box-sizing:border-box}
+  .topbar{background:var(--term);border-bottom:1px solid var(--rule)}
+  .topbar .wrap{display:flex;align-items:center;justify-content:space-between;padding-top:10px;padding-bottom:10px}
+  .topbar img{height:30px;display:block}
+  .topbar a.back{font-family:var(--mono);font-size:13px;color:var(--muted);text-decoration:none}
+  .topbar a.back:hover{color:var(--ink)}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.5}
+  a{color:inherit}
+  .wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+
+  /* ---------- market tape (terminal) ---------- */
+  .tape{background:var(--term);color:var(--term-ink);font-family:var(--mono);font-size:12.5px;border-bottom:1px solid #000}
+  .tape .wrap{display:flex;gap:22px;overflow-x:auto;white-space:nowrap;padding-top:7px;padding-bottom:7px}
+  .tape b{color:#fff;font-weight:600;margin-right:6px}
+  .up{color:var(--up)} .down{color:var(--down)}
+  .tape .up{color:#38d27f} .tape .down{color:#ff6b62}
+  .tape .stamp{margin-left:auto;color:#7d8794}
+
+  /* ---------- masthead (editorial) ---------- */
+  header.mast{border-bottom:3px double var(--ink);padding:26px 0 14px;text-align:center}
+  .kicker{font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+  h1.title{font-family:var(--serif);font-size:54px;line-height:1;margin:8px 0 6px;font-weight:800;letter-spacing:-.01em}
+  .mastmeta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:12.5px;color:var(--muted);border-top:1px solid var(--rule);margin-top:14px;padding-top:8px}
+  .mastmeta strong{color:var(--ink)}
+
+  /* ---------- controls ---------- */
+  .controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:14px 0;border-bottom:1px solid var(--rule)}
+  .fbtn{border:1px solid var(--rule);background:var(--card);color:var(--ink);padding:5px 12px;border-radius:999px;font-size:13px;cursor:pointer}
+  .fbtn[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+  .fbtn .n{font-family:var(--mono);opacity:.65;margin-left:4px}
+  .spacer{flex:1}
+  .density{font-size:12.5px;color:var(--muted)}
+
+  /* ---------- layout ---------- */
+  .grid{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:28px;padding:22px 0 50px}
+  @media (max-width:960px){ .grid{grid-template-columns:1fr} }
+
+  /* lead */
+  .lead{border-bottom:1px solid var(--rule);padding-bottom:22px;margin-bottom:22px}
+  .lead h2{font-family:var(--serif);font-size:34px;line-height:1.15;margin:8px 0 10px}
+  .lead .dek{font-family:var(--serif);font-size:18px;color:var(--muted);margin:0 0 12px}
+  .lead .body{columns:2;column-gap:28px;column-rule:1px solid var(--rule)}
+  @media (max-width:700px){ .lead .body{columns:1} .lead h2{font-size:27px} h1.title{font-size:40px} }
+
+  .sechead{display:flex;align-items:baseline;gap:10px;margin:26px 0 12px;border-top:2px solid var(--ink);padding-top:8px}
+  .sechead h3{font-family:var(--serif);font-size:21px;margin:0}
+  .sechead span{font-size:12.5px;color:var(--muted)}
+  .sechead.x{border-color:var(--x)} .sechead.x h3{color:var(--x)}
+
+  /* cards */
+  .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  @media (max-width:700px){ .cards{grid-template-columns:1fr} }
+  .card{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:16px 18px;display:flex;flex-direction:column;gap:8px}
+  .card.x{background:var(--x-soft);border-color:color-mix(in srgb,var(--x) 35%,var(--rule))}
+  .card h4{font-family:var(--serif);font-size:19px;line-height:1.25;margin:0}
+  .card p{margin:0}
+  .tags{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:11.5px;text-transform:uppercase;letter-spacing:.06em}
+  .tag{font-weight:600;color:var(--muted)}
+  .sev{color:#fff;padding:1px 7px;border-radius:4px;font-weight:700;letter-spacing:.04em}
+  .sev.crit{background:var(--crit)} .sev.high{background:var(--high)} .sev.med{background:var(--med)} .sev.info{background:var(--info)}
+  .sev.xb{background:var(--x)}
+  .why{font-size:13.5px;border-left:3px solid var(--x);padding-left:10px;color:var(--ink)}
+  .why b{color:var(--x)}
+  .tickers{display:flex;flex-wrap:wrap;gap:6px}
+  .tk{font-family:var(--mono);font-size:12px;background:var(--chip);padding:2px 7px;border-radius:4px}
+  .srcs{margin-top:auto;padding-top:8px;border-top:1px dashed var(--rule);font-size:12.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}
+  .srcs .lbl{font-weight:600;text-transform:uppercase;font-size:10.5px;letter-spacing:.08em}
+  .srcs a{text-decoration:none;border-bottom:1px solid var(--rule)}
+  .srcs a:hover{color:var(--ink);border-color:var(--ink)}
+  .count{font-family:var(--mono);font-size:11px;background:var(--chip);border-radius:4px;padding:1px 6px}
+  details.more summary{cursor:pointer;font-size:13px;color:var(--muted)}
+  details.more ul{margin:6px 0 0;padding-left:18px;font-size:13.5px}
+
+  /* quick hits */
+  .hits{list-style:none;margin:0;padding:0;background:var(--card);border:1px solid var(--rule);border-radius:10px}
+  .hits li{padding:10px 16px;border-bottom:1px solid var(--rule);display:flex;gap:10px;align-items:baseline}
+  .hits li:last-child{border-bottom:0}
+  .hits .k{font-family:var(--mono);font-size:11px;color:var(--muted);min-width:62px;text-transform:uppercase}
+  .hits a{text-decoration:none} .hits a:hover{text-decoration:underline}
+  .hits .s{margin-left:auto;font-size:12px;color:var(--muted);white-space:nowrap}
+
+  /* sidebar (terminal-dense) */
+  aside .panel{background:var(--card);border:1px solid var(--rule);border-radius:10px;margin-bottom:16px;overflow:hidden}
+  aside .panel h5{margin:0;padding:9px 14px;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;background:var(--term);color:var(--term-ink);font-family:var(--mono);display:flex;justify-content:space-between}
+  aside table{width:100%;border-collapse:collapse;font-size:12.5px}
+  aside td,aside th{padding:6px 14px;border-bottom:1px solid var(--rule);text-align:left}
+  aside th{font-size:10.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:600}
+  aside td.num{font-family:var(--mono);text-align:right}
+  aside tr:last-child td{border-bottom:0}
+  aside .note{font-size:12px;color:var(--muted);padding:8px 14px}
+  .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
+  .ok{background:var(--up)} .warn{background:var(--high)}
+
+  /* density: compact */
+  body.compact .card{padding:11px 13px;gap:5px}
+  body.compact .card h4{font-size:16px}
+  body.compact .card p.sum{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:13.5px}
+  body.compact .why{display:none}
+  body.compact .extra{display:none}
+  body.compact .cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+  @media (max-width:1100px){ body.compact .cards{grid-template-columns:repeat(2,minmax(0,1fr))} }
+  @media (max-width:700px){ body.compact .cards{grid-template-columns:1fr} }
+
+  /* collapse / read state */
+  .cbtn{margin-left:auto;border:1px solid var(--rule);background:transparent;color:var(--muted);font-size:11px;letter-spacing:.04em;text-transform:none;border-radius:6px;padding:2px 8px;cursor:pointer;font-family:var(--sans)}
+  .cbtn:hover{color:var(--ink);border-color:var(--ink)}
+  .story.collapsed{opacity:.6}
+  .story.collapsed > :not(.tags):not(h2):not(h4){display:none!important}
+  .story.collapsed h2,.story.collapsed h4{font-size:15px;font-family:var(--sans);font-weight:600;cursor:pointer}
+  .story.collapsed.card{padding:9px 14px;gap:4px}
+  .story.collapsed.lead{padding-bottom:12px;margin-bottom:12px}
+  .story.collapsed .sev{opacity:.7}
+  body.hide-read .story.collapsed{display:none!important}
+  .readcount{font-family:var(--mono);font-size:12px;color:var(--muted)}
+
+  /* per-article lists */
+  details.arts{width:100%}
+  details.arts summary{cursor:pointer;list-style:none;display:inline-block}
+  details.arts summary::-webkit-details-marker{display:none}
+  details.arts summary .count::after{content:" ▾"}
+  details.arts[open] summary .count::after{content:" ▴"}
+  details.arts ol{margin:8px 0 2px;padding-left:20px;font-size:13px;color:var(--ink)}
+  details.arts li{margin:3px 0}
+  details.arts li a{border-bottom:1px solid var(--rule);text-decoration:none}
+  details.arts li .o{color:var(--muted);font-size:11.5px;margin-left:4px}
+  .srcs a sup{font-family:var(--mono);font-size:9.5px;margin-left:1px}
+
+  /* startup radar */
+  .radar{border-top:3px double var(--ink);margin-top:10px;padding-top:6px}
+  .radar .sechead{border-top:0;margin-top:14px}
+  .rstats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:0 0 14px}
+  .rstat{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:10px 14px}
+  .rstat .v{font-family:var(--mono);font-size:22px;font-weight:600}
+  .rstat .l{font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+  .rtrend{font-size:13.5px;border-left:3px solid var(--info);padding-left:10px;margin:0 0 14px}
+  .rlist{background:var(--card);border:1px solid var(--rule);border-radius:10px;overflow:hidden}
+  .ritem{display:grid;grid-template-columns:104px minmax(0,1.5fr) 92px minmax(0,1.1fr) auto;gap:6px 14px;align-items:start;padding:12px 16px;border-bottom:1px solid var(--rule)}
+  .ritem:last-child{border-bottom:0}
+  .ritem h5{font-family:var(--serif);font-size:16.5px;margin:0 0 2px}
+  .ritem p{margin:0;font-size:13.5px;color:var(--ink)}
+  .ritem .amt{font-family:var(--mono);font-weight:600;font-size:14px;text-align:right}
+  .ritem .amt small{display:block;font-weight:400;font-size:11px;color:var(--muted);font-family:var(--sans)}
+  .ritem .inv{font-size:12.5px;color:var(--muted)}
+  .ritem .inv b{color:var(--ink);font-weight:600}
+  .ritem .rs{font-size:12px;color:var(--muted);text-align:right;white-space:nowrap}
+  .ritem .rs a{text-decoration:none;border-bottom:1px solid var(--rule);margin-left:6px}
+  .st{display:inline-block;color:#fff;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:2px 8px;border-radius:4px;text-align:center}
+  .st.seed{background:#4c8f6b} .st.a{background:#3a6ea5} .st.b{background:#5a56b0} .st.c{background:#6b3fa0}
+  .st.ipo{background:#b8731f} .st.pe{background:#8a3a3a}
+  .dt{display:block;font-size:11.5px;color:var(--muted);margin-top:4px}
+  @media (max-width:820px){ .ritem{grid-template-columns:1fr 1fr} .ritem .amt,.ritem .rs{text-align:left} }
+
+  [hidden]{display:none!important}
+  footer{border-top:1px solid var(--rule);padding:18px 0 40px;font-size:12.5px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><a href="/"><img src="/assets/asena-logo-horizontal.png" alt="Asena Security"></a><a class="back" href="/">asenasecurity.com</a></div></div>
+
+<!-- MARKET TAPE -->
+<div class="tape"><div class="wrap">
+  <span><b>S&amp;P 500</b>7,416.80 <span class="up">▲0.17%</span></span>
+  <span><b>NASDAQ</b>24,758.00 <span class="down">▼0.17%</span></span>
+  <span><b>DOW</b>51,341.36 <span class="up">▲0.80%</span></span>
+  <span><b>VIX</b>18.39 <span class="down">▼4.52%</span></span>
+  <span><b>US10Y</b>5.08% <span class="up">▲2bp</span></span>
+  <span><b>HACK</b>128.56 <span class="up">▲0.70%</span></span>
+  <span><b>OKTA</b>213.43 <span class="up">▲3.47%</span></span>
+  <span><b>BTC</b>59,641 <span class="down">▼1.29%</span></span>
+  <span class="stamp">session · Dec 2, 2026</span>
+</div></div>
+
+<div class="wrap">
+  <!-- MASTHEAD -->
+  <header class="mast">
+    <div class="kicker">Asena Security · Intelligence Brief</div>
+    <h1 class="title">The Asena Brief</h1>
+    <div class="kicker">Cyber &nbsp;·&nbsp; Markets &nbsp;·&nbsp; Where they collide</div>
+    <div class="mastmeta">
+      <span><strong>Wednesday, December 2, 2026</strong> · Edition #009</span>
+      <span><strong>~25</strong> articles from <strong>11</strong> sources, merged into <strong>15</strong> stories</span>
+      <span>Next edition: Fri, Dec 5 · 6:00 AM PT</span>
+    </div>
+  </header>
+
+  <!-- CONTROLS -->
+  <div class="controls" role="toolbar" aria-label="Filter stories">
+    <button class="fbtn" data-f="all" aria-pressed="true">All<span class="n">15</span></button>
+    <button class="fbtn" data-f="cyber" aria-pressed="false">Cyber<span class="n">12</span></button>
+    <button class="fbtn" data-f="mkt" aria-pressed="false">Markets<span class="n">3</span></button>
+    <span class="spacer"></span>
+    <span class="readcount" id="readcount">0 read</span>
+    <button class="fbtn" id="hideread" aria-pressed="false">Hide read</button>
+    <button class="fbtn" id="resetread">Reset</button>
+    <span class="density">View:</span>
+    <button class="fbtn" id="dens" aria-pressed="false">Compact</button>
+  </div>
+
+  <div class="grid">
+    <main>
+
+      <!-- LEAD STORY -->
+      <article class="lead story" data-cat="cyber">
+        <div class="tags"><span class="sev xb">Lead story</span><span class="sev high">High</span><span class="tag">Nation-state · AI-assisted · Government data theft · Canada</span></div>
+        <h2>Canada confirms 125,000 government documents stolen in AI-assisted attack; PM Carney warns AI-enabled intrusions "will only increase"</h2>
+        <p class="dek">The foreign affairs ministry's export permit system was breached over several weeks; the same day, CISA and the FBI joined Canada and the UK to release the first multilateral advisory naming five agentic hacking frameworks observed in federal-network attacks.</p>
+        <div class="body">
+          <p>Canadian Foreign Affairs Minister Anita Anand and Defence Minister David McGuinty confirmed December 2 that roughly 125,000 documents were stolen from the foreign ministry's online export permit system in a breach detected November 25. The system was shut down and restored within days; approximately 4,600 individuals and organizations have been notified. Officials from Canada's Communications Security Establishment described the attackers as using AI-enabled tools, though no threat actor has been publicly attributed. The military recruitment site was separately taken offline as a precaution alongside several other government websites while security patches were applied.</p>
+          <p class="sum extra">Prime Minister Mark Carney stated that "this type of threat to our national security is only going to increase because of developments in AI" and called for international cooperation and regulatory safeguards on AI tools. The same day, CISA and the FBI — joined by the Canadian Centre for Cyber Security and the UK NCSC — published a joint advisory identifying five agentic offensive frameworks observed in attacks against federal agencies, state and local governments, and critical infrastructure: ARTEX, Cairn, CyberStrikeAI, HexStrike AI, and PentAGI. The advisory is the first formal multilateral acknowledgment that AI-native hacking tools are a persistent, documented threat to government networks. CyberStrikeAI was previously removed from open-source repositories after active misuse, as reported in Edition #007, but the advisory notes that existing forks mean the code remains accessible.</p>
+          <p>The advisory emphasizes that agentic offensive frameworks do not introduce fundamentally new attack vectors — they accelerate and automate existing ones, allowing adversaries to scan, exploit, and move laterally at machine speed. Recommended defenses remain consistent: reduce internet-facing attack surface, enforce phishing-resistant MFA, segment networks, and ensure logs are centralized and monitored. The core challenge is response latency: when attackers operate at the speed of automated pipelines, defenders who rely on manual triage cannot keep pace.</p>
+        </div>
+        <p class="why" style="margin-top:12px"><b>Why it matters:</b> This is the clearest public confirmation to date that agentic attack tools are being used against government networks with confirmed data exfiltration — not a theoretical threat. For vCISOs advising clients with government exposure or federal contracts, the CISA/FBI advisory gives a defensible framework to bring to board conversations. Review incident response playbooks for response latency, verify phishing-resistant MFA covers government-facing portals, and check whether any named frameworks are present in internal red-team tooling or developer environments where they could create liability.</p>
+        <div class="srcs"><span class="lbl">Reported by</span>
+          <a href="https://www.securityweek.com/canada-confirms-government-data-stolen-in-cyberattack-as-carney-warns-of-ai-threat/" target="_blank" rel="noopener">SecurityWeek</a>
+          <a href="https://techcrunch.com/2026/12/01/canada-may-take-some-public-services-offline-following-ai-powered-hacks-on-government-departments/" target="_blank" rel="noopener">TechCrunch</a>
+          <a href="https://www.darkreading.com/cyber-risk/canada-ai-threats-government-networks" target="_blank" rel="noopener">Dark Reading</a>
+          <a href="https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks" target="_blank" rel="noopener">CISA</a>
+          <details class="arts"><summary><span class="count">5 sources · 6 articles</span></summary>
+            <ol>
+              <li><a href="https://www.securityweek.com/canadian-government-detects-suspected-ai-assisted-cyberattack-warns-some-services-may-go-offline/" target="_blank" rel="noopener">Canadian Government Detects Suspected AI-Assisted Cyberattack, Warns Some Services May Go Offline</a><span class="o">SecurityWeek · Dec 1</span></li>
+              <li><a href="https://www.securityweek.com/canada-confirms-government-data-stolen-in-cyberattack-as-carney-warns-of-ai-threat/" target="_blank" rel="noopener">Canada Confirms Government Data Stolen in Cyberattack as Carney Warns of AI Threat</a><span class="o">SecurityWeek · Dec 2</span></li>
+              <li><a href="https://techcrunch.com/2026/12/01/canada-may-take-some-public-services-offline-following-ai-powered-hacks-on-government-departments/" target="_blank" rel="noopener">Canada may take some public services offline following AI-powered hacks on government departments</a><span class="o">TechCrunch · Dec 1</span></li>
+              <li><a href="https://www.darkreading.com/cyber-risk/canada-ai-threats-government-networks" target="_blank" rel="noopener">Canada Spots AI Threats to Government Networks</a><span class="o">Dark Reading · Dec 1</span></li>
+              <li><a href="https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks" target="_blank" rel="noopener">Defending Against Malicious Use of Agentic Offensive Frameworks</a><span class="o">CISA · Nov 30</span></li>
+              <li><a href="https://www.securityweek.com/federal-agencies-targeted-in-ai-assisted-attacks-as-cisa-fbi-release-guidance/" target="_blank" rel="noopener">Federal Agencies Targeted in AI-Assisted Attacks as CISA, FBI Release Guidance</a><span class="o">SecurityWeek · Dec 2</span></li>
+            </ol></details>
+        </div>
+      </article>
+
+      <!-- CYBER -->
+      <div class="sechead story-sec" data-sec="cyber"><h3>Cybersecurity</h3><span>Threats, vulnerabilities, breaches</span></div>
+      <div class="cards">
+
+        <article class="card story" data-cat="cyber">
+          <div class="tags"><span class="sev crit">Critical</span><span class="tag">Vulnerability · Network management · CVE-2026-137285/137286 · CVSS 10.0</span></div>
+          <h4>HPE Networking COP patches two CVSS 10.0 hardcoded credential flaws enabling unauthenticated remote admin takeover</h4>
+          <p class="sum">Hewlett Packard Enterprise released patches December 2 for 21 vulnerabilities in its Networking Central On-Premises (COP) management platform, led by CVE-2026-137285 and CVE-2026-137286 — two maximum-severity hardcoded credential flaws that allow an unauthenticated remote attacker to gain administrative SSH access or retrieve sensitive information without user interaction. HPE COP is marketed specifically for air-gapped networks and highly secured facilities, meaning affected deployments may be inaccessible from the internet but are also the environments where remote admin access carries the highest operational consequence.</p>
+          <p class="sum extra">Two companion flaws rated Critical — CVE-2026-137287 (privilege escalation) and CVE-2026-137288 (command injection) — allow an attacker who obtains a low-privilege foothold to escalate to full administrative control. HPE states it is not aware of any public exploits as of the December 2 advisory, but hardcoded credentials are straightforward to operationalize once discovered. Organizations running COP on-premises should apply updates immediately.</p>
+          <p class="why"><b>Why it matters:</b> Hardcoded credentials in network management platforms are a persistent supply-chain risk. Confirm whether any client environment uses HPE Networking COP, verify the December 2 patch is applied, and check whether the management interface is accessible from outside the dedicated management network.</p>
+          <div class="srcs"><span class="lbl">Reported by</span>
+            <a href="https://www.bleepingcomputer.com/news/security/hpe-warns-admins-of-networking-cop-hardcoded-credentials/" target="_blank" rel="noopener">BleepingComputer</a>
+            <a href="https://thehackernews.com/2026/12/hpe-patches-two-100-rated-flaws-that.html" target="_blank" rel="noopener">The Hacker News</a>
+            <details class="arts"><summary><span class="count">2 sources · 2 articles</span></summary>
+              <ol>
+                <li><a href="https://www.bleepingcomputer.com/news/security/hpe-warns-admins-of-networking-cop-hardcoded-credentials/" target="_blank" rel="noopener">HPE warns admins of Networking COP hardcoded credentials</a><span class="o">BleepingComputer · Dec 2</span></li>
+                <li><a href="https://thehackernews.com/2026/12/hpe-patches-two-100-rated-flaws-that.html" target="_blank" rel="noopener">HPE Patches Two 10.0-Rated Flaws That Could Allow Full Appliance Takeover and Data Access</a><span class="o">The Hacker News · Dec 2</span></li>
+              </ol></details>
+          </div>
+        </article>
+
+        <article class="card story" data-cat="cyber">
+          <div class="tags"><span class="sev high">High</span><span class="tag">Firmware · UEFI · AI-assisted research · CVE-2026-97631</span></div>
+          <h4>Google and Anthropic AI models independently discover 18-year-old UEFI firmware flaw that bypasses Secure Boot — most vendor patches still pending</h4>
+          <p class="sum">CVE-2026-97631 is a buffer overflow in EDK II's PXE network-boot driver — present in UEFI firmware since 2008 — that allows a network-adjacent attacker to execute arbitrary code before the operating system loads and bypass Secure Boot. Google's Gemini-based firmware security pipeline found the flaw in May 2026; Anthropic's Claude independently discovered it in September. Both teams produced functional exploits demonstrating Secure Boot bypass. The EDK II fix merged in October, but each hardware vendor must rebuild and ship updated BIOS files independently — a process Anthropic estimates at six to twelve months or more. HPE, Supermicro, and AMD are among affected vendors with patches in progress.</p>
+          <p class="sum extra">The dual independent discovery signals that AI-assisted firmware auditing has reached a maturity level where long-dormant flaws in complex low-level code are tractable targets. SANS ISC noted December 1 that AI-assisted research is producing results at a pace outrunning the community's ability to categorize which findings pose immediate operational risk versus theoretical concern. Exploitation of CVE-2026-97631 requires network access during the PXE boot window, limiting mass exploitation but not targeted attacks against high-value servers in PXE-enabled data center environments.</p>
+          <p class="why"><b>Why it matters:</b> Firmware vulnerabilities are increasingly on the vCISO radar as adversaries move below the OS. Add CVE-2026-97631 to your patch-tracking list for client server and workstation fleets using EDK II-based firmware; monitor HPE, Supermicro, AMD, and Lenovo security bulletins for BIOS updates. Review whether PXE boot is strictly necessary in production network segments and segment it from sensitive workloads where it is not.</p>
+          <div class="srcs"><span class="lbl">Reported by</span>
+            <a href="https://thehackernews.com/2026/12/google-and-anthropic-ai-found-18-year.html" target="_blank" rel="noopener">The Hacker News</a>
+            <a href="https://isc.sans.edu/diary/rss/33562" target="_blank" rel="noopener">SANS ISC</a>
+            <details class="arts"><summary><span class="count">2 sources · 2 articles</span></summary>
+              <ol>
+                <li><a href="https://thehackernews.com/2026/12/google-and-anthropic-ai-found-18-year.html" target="_blank" rel="noopener">Google and Anthropic AI Found an 18-Year-Old UEFI Flaw That Can Bypass Secure Boot</a><span class="o">The Hacker News · Dec 2</span></li>
+                <li><a href="https://isc.sans.edu/diary/rss/33562" target="_blank" rel="noopener">When a "significant" cryptographic weakness is not a critical cyber security issue</a><span class="o">SANS ISC · Dec 1</span></li>
+              </ol></details>
+          </div>
+        </article>
+
+        <article class="card story" data-cat="cyber">
+          <div class="tags"><span class="sev high">High</span><span class="tag">Identity · Breach · Investigation · 153M records</span></div>
+          <h4>IDScan.net breach exposed 153 million driver's license scans — including forgery-defeating infrared images — as Congress investigates the ID verification industry</h4>
+          <p class="sum">IDScan.net, a Louisiana-based identity verification vendor, suffered an undetected breach between April 4 and September 2, 2026 — a five-month window — that exposed digital scans of over 153 million driver's licenses from US and Canadian residents. The stolen data powered a darknet service called "Nexus" selling identity document scans for approximately 170 million North Americans. Leaked images included infrared and ultraviolet scans used in document authentication, potentially enabling sophisticated forgery of physical IDs — a capability rarely exposed in breach disclosures. High-profile victims included Defense Secretary Pete Hegseth and an FBI assistant director.</p>
+          <p class="sum extra">A bipartisan congressional group sent letters to IDScan.net, Clear Secure, Intellicheck, ID.me, and Persona Identities demanding adoption of zero-trust architectures and minimized retention of personally identifiable information. IDScan.net did not respond to press inquiries. Its documentation reveals that default settings retain all records indefinitely, with data deletion restricted to premium tier subscriptions. A broader industry review found ten of 26 ID verification vendors publish no retention policies whatsoever, and tokenization options are typically buried in documentation or reserved for higher service tiers.</p>
+          <p class="why"><b>Why it matters:</b> ID verification vendors are a third-party supply-chain risk for any client using them for account creation or customer onboarding. The infrared scan leak is particularly significant because it enables document forgery that defeats commercial authentication tools — a downstream risk that extends well beyond account takeover. If clients use any of the named vendors, review data-sharing agreements and confirm what retention policies govern scanned document data.</p>
+          <div class="srcs"><span class="lbl">Reported by</span>
+            <a href="https://krebsonsecurity.com/2026/12/lawmakers-probe-data-security-at-id-verification-firms/" target="_blank" rel="noopener">Krebs on Security</a>
+            <span class="count">1 source · 1 article</span>
+          </div>
+        </article>
+
+        <article class="card story" data-cat="cyber">
+          <div class="tags"><span class="sev high">High</span><span class="tag">Healthcare · Breach · 2.1M patients · Extortion</span></div>
+          <h4>Redwire hacking group notified 2.1 million LifeStance therapy patients before the company did — using compromised email accounts to mass-email victims overnight</h4>
+          <p class="sum">The Redwire hacking group notified LifeStance Health patients of a data breach before the company issued official communications, using compromised email accounts to mass-email 2.1 million individuals with links to a leak site. Stolen data includes patient names, email addresses, phone numbers, insurance carrier details, appointment dates, referral sources, and thousands of customer support tickets containing sensitive care information. LifeStance acknowledged "unauthorized access to certain LifeStance data" but said no electronic health records were accessed and found no indications of data extraction — while acknowledging it may lack the forensic logs to verify that claim.</p>
+          <p class="sum extra">Redwire reportedly contacted LifeStance for extortion payment before releasing the files. When the company declined, the group published the data and mass-emailed patients directly. This tactic — attackers taking control of disclosure timing — poses a reputational risk distinct from the breach itself: patients received alarming messages from unknown senders before their healthcare provider communicated anything, eroding trust precisely when it matters most. The incident raises a practical question about forensic readiness: LifeStance's admission that it cannot confirm the breach scope from its own records points to a common gap in mid-size healthcare organizations.</p>
+          <p class="why"><b>Why it matters:</b> This is a playbook example for the worst-case breach scenario: the attacker controls the narrative before the organization can respond. Work with healthcare clients to ensure IR playbooks include a rapid external communications protocol for the scenario where threat actors notify patients first. Also review forensic log retention periods — a gap here turns a manageable breach into an uncontrolled one.</p>
+          <div class="srcs"><span class="lbl">Reported by</span>
+            <a href="https://techcrunch.com/2026/12/02/hacking-group-claims-data-breach-at-therapy-platform-lifestance-by-mass-emailing-patients/" target="_blank" rel="noopener">TechCrunch</a>
+            <span class="count">1 source · 1 article</span>
+          </div>
+        </article>
+
+        <article class="card story" data-cat="cyber">
+          <div class="tags"><span class="sev high">High</span><span class="tag">Healthcare · Financial · Multiple breaches · 6.5M combined</span></div>
+          <h4>Three large-scale breaches disclosed this week: Proliance Surgeons 1.69M (Payouts King ransomware), Omni Insurance 1.49M, and Osaic Wealth 3.3M — over 6.5 million individuals combined</h4>
+          <p class="sum">Three separate breach disclosures this week affect a combined 6.49 million individuals across healthcare and financial services. Proliance Surgeons (1.69 million) was claimed by the Payouts King ransomware group, which alleges more than 6 TB stolen including patient records and financial documents; this is Proliance's second ransomware event in three years, following a 2023 incident affecting 437,000 that produced a $4.45 million settlement. Omni Insurance (1.49 million) reported an intrusion window of October 8–11; no group has claimed responsibility. Osaic Wealth (3.3 million) reported that attackers accessed names, Social Security numbers, account numbers, and related financial information.</p>
+          <p class="sum extra">The Proliance recidivism is notable from a risk management perspective: a prior ransomware attack, settlement, and remediation effort did not prevent a follow-on incident three years later. For financial services clients, the Osaic Wealth breach — SSNs alongside account numbers — creates targeted fraud risk for affected customers that persists for years. The simultaneous disclosure of three large breaches in one week is partly a Q4 pattern, as organizations work through notification obligations before year-end. All three disclosures arrived within the December HIPAA/state notification windows for breaches detected earlier in the fall.</p>
+          <p class="why"><b>Why it matters:</b> Ransomware recidivism is a real and underweighted risk category — a prior settlement does not reset attacker interest in a target, and may signal that the original remediation was incomplete. For clients in healthcare or financial services, review whether post-incident remediation was validated by an independent third party, not only the organization's own assessment.</p>
+          <div class="srcs"><span class="lbl">Reported by</span>
+            <a href="https://www.securityweek.com/proliance-surgeons-omni-insurance-data-breaches-each-affect-over-1-million/" target="_blank" rel="noopener">SecurityWeek</a>
+            <details class="arts"><summary><span class="count">1 source · 2 articles</span></summary>
+              <ol>
+                <li><a href="https://www.securityweek.com/proliance-surgeons-omni-insurance-data-breaches-each-affect-over-1-million/" target="_blank" rel="noopener">Proliance Surgeons, Omni Insurance Data Breaches Each Affect Over 1 Million</a><span class="o">SecurityWeek · Dec 2</span></li>
+                <li><a href="https://www.securityweek.com/osaic-wealth-data-breach-affects-3-3-million-individuals/" target="_blank" rel="noopener">Osaic Wealth Data Breach Affects 3.3 Million Individuals</a><span class="o">SecurityWeek · Dec 1</span></li>
+              </ol></details>
+          </div>
+        </article>
+
+      </div>
+
+      <!-- MARKETS -->
+      <div class="sechead story-sec" data-sec="mkt"><h3>Markets &amp; Business</h3><span>Moves big enough to matter</span></div>
+      <div class="cards">
+
+        <article class="card story" data-cat="mkt">
+          <div class="tags"><span class="sev med">Earnings</span><span class="tag">Identity security · OKTA · Guidance miss</span></div>
+          <h4>Okta beats Q3 revenue and EPS but stock fell 8% on light Q4 guidance; recovering to $213 Wednesday as investors weigh pipeline health</h4>
+          <p class="sum">Okta reported Q3 revenue of $834 million (beat: $816M estimated) and adjusted EPS of $1.04 (beat: $0.93), with net income nearly tripling to $121 million year over year. Despite the strong quarter, shares dropped approximately 8% after the December 1 close when fourth-quarter guidance — $837–841M revenue and $0.97–0.99 EPS — fell short of consensus estimates of $838M and $1.03. Remaining performance obligations reached $5.02 billion, above the $4.87B expectation, suggesting contracted future revenue is healthy. The stock recovered to $213.43 (+3.47%) on Wednesday as institutional investors distinguished between guidance execution risk and underlying demand.</p>
+          <p class="sum extra">CEO Todd McKinnon attributed Q3 strength to AI agent security features and customers modernizing identity infrastructure following recent outages and security incidents. He described the pipeline as "very healthy" and framed pipeline-to-close conversion as the key variable. McKinnon told CNBC that identity is "foundational" to enterprise AI strategy, positioning Okta as an enabler of secure AI deployment rather than just an authentication vendor. The guidance miss reflects the elevated bar analysts set for security companies expected to benefit directly from AI-driven identity complexity — a category Okta is uniquely positioned to serve.</p>
+          <div class="tickers"><span class="tk">OKTA <span class="down">▼8%</span> Dec 1</span><span class="tk">OKTA <span class="up">▲3.47%</span> Dec 2</span></div>
+          <p class="why"><b>Why it matters:</b> For clients evaluating Okta in procurement cycles, the guidance miss reflects deal-conversion pacing, not demand weakness — RPO numbers are healthy and AI-driven identity use cases are expanding. The stock recovery on Wednesday suggests the market agrees. AI agent identity management is becoming a real differentiator in the IAM market; ask vendors specifically how they address non-human identity in AI pipelines.</p>
+          <div class="srcs"><span class="lbl">Reported by</span>
+            <a href="https://www.cnbc.com/2026/12/01/okta-okta-earnings-q3-2027-.html" target="_blank" rel="noopener">CNBC</a>
+            <details class="arts"><summary><span class="count">1 source · 2 articles</span></summary>
+              <ol>
+                <li><a href="https://www.cnbc.com/2026/12/01/okta-okta-earnings-q3-2027-.html" target="_blank" rel="noopener">Okta sinks 8% as Q3 earnings beat but guidance comes in light</a><span class="o">CNBC · Dec 1</span></li>
+                <li><a href="https://www.cnbc.com/video/2026/12/01/identity-security-is-foundational-as-ai-grows-says-okta-ceo-todd-mckinnon.html" target="_blank" rel="noopener">Identity security is foundational as AI grows, says Okta CEO Todd McKinnon</a><span class="o">CNBC · Dec 1</span></li>
+              </ol></details>
+          </div>
+        </article>
+
+        <article class="card story" data-cat="mkt">
+          <div class="tags"><span class="sev info">Partnership</span><span class="tag">Cloud · AI security · AWS · OpenAI</span></div>
+          <h4>Amazon and OpenAI announce expanded cybersecurity partnership integrating OpenAI's AI capabilities with AWS cloud security infrastructure</h4>
+          <p class="sum">Amazon and OpenAI announced an expanded cybersecurity collaboration on December 1, deepening their partnership to integrate OpenAI's AI models with AWS cloud security infrastructure for enterprise use cases. Specific joint products were not detailed in the announcement, though the partnership builds on the existing AWS Marketplace relationship between the two companies. The move continues a broader trend of hyperscalers embedding AI model providers directly into their security tooling portfolios, blurring the line between cloud platform and security vendor.</p>
+          <p class="why"><b>Why it matters:</b> Cloud security procurement is increasingly bundled with AI model capabilities from hyperscaler ecosystems. For clients on AWS, monitor how AI-enhanced security features are rolled out and whether they are priced separately or bundled — bundled offerings can shift how security tools get evaluated, budgeted, and replaced.</p>
+          <div class="srcs"><span class="lbl">Reported by</span>
+            <a href="https://www.cnbc.com/video/2026/12/01/aws-openai-announce-expanded-cybersecurity-partnership.html" target="_blank" rel="noopener">CNBC</a>
+            <span class="count">1 source · 1 article</span>
+          </div>
+        </article>
+
+        <article class="card story" data-cat="mkt">
+          <div class="tags"><span class="sev med">Market signal</span><span class="tag">Credit risk · Cyber resilience · Ratings</span></div>
+          <h4>Moody's names patch velocity and recovery resilience as credit quality differentiators for 2027 — but warns rushed patching creates its own outage risk</h4>
+          <p class="sum">Moody's published analysis December 2 identifying patch velocity — how quickly an organization deploys security fixes after vulnerability disclosure — and recovery resilience as measurable credit quality differentiators in its 2027 outlook. The ratings agency warns that attackers now weaponize vulnerabilities within hours of public disclosure, making fast patching a genuine competitive defensive advantage. The analysis simultaneously flags the inverse risk: rushed, poorly tested patches create operational outage exposure, particularly in organizations with complex interdependencies — meaning the goal is disciplined speed, not just speed.</p>
+          <p class="sum extra">The report signals that cyber risk management quality is now embedded in credit analysis at a methodological level, not just as a qualitative flag. For publicly rated entities, patch management becomes a practice that directly influences financing costs — a framing that may help vCISOs build the internal business case for investment in vulnerability management tooling and patch automation where current processes depend on manual triage.</p>
+          <p class="why"><b>Why it matters:</b> This is a direct line from patch management quality to cost of capital. For clients with public debt or approaching credit events such as refinancing or M&A, Moody's framing gives you a concrete financial argument for investing in patch automation and change management. Document patch SLAs and mean-time-to-remediation as board-reportable metrics — this analysis makes them CFO-relevant, not just CISO-relevant.</p>
+          <div class="srcs"><span class="lbl">Reported by</span>
+            <a href="https://www.secureworld.io/industry-news/patch-speed-credit-metric" target="_blank" rel="noopener">SecureWorld</a>
+            <span class="count">1 source · 1 article</span>
+          </div>
+        </article>
+
+      </div>
+
+      <!-- QUICK HITS -->
+      <div class="sechead story-sec" data-sec="hits"><h3>Quick Hits</h3><span>One-liners worth knowing</span></div>
+      <ul class="hits">
+        <li class="story" data-cat="cyber"><span class="k">Chrome</span><a href="https://www.securityweek.com/chrome-158-update-patches-229-vulnerabilities/" target="_blank" rel="noopener">Chrome 158 patches 229 vulnerabilities, including 101 use-after-free bugs and 14 rated Critical — update immediately</a><span class="s">SecurityWeek</span></li>
+        <li class="story" data-cat="cyber"><span class="k">VMware</span><a href="https://thehackernews.com/2026/11/vmware-vcenter-hit-by-another-critical.html" target="_blank" rel="noopener">VMware vCenter patches another Critical 9.8-rated authentication bypass flaw following confirmed zero-day exploitation in the wild</a><span class="s">The Hacker News</span></li>
+        <li class="story" data-cat="cyber"><span class="k">Android</span><a href="https://thehackernews.com/2026/12/google-fixes-android-video-decoder-and.html" target="_blank" rel="noopener">Android December 2026 patches include three Critical no-interaction RCEs: MPEG-2 video decoder and IMS framework flaws</a><span class="s">The Hacker News</span></li>
+        <li class="story" data-cat="cyber"><span class="k">Mobile</span><a href="https://www.securityweek.com/telegram-whatsapp-urge-users-to-immediately-update-older-iphones/" target="_blank" rel="noopener">WhatsApp and Telegram are forcing logouts and mandatory updates on older iPhones as iOS-targeting malware campaigns spread</a><span class="s">SecurityWeek · BleepingComputer</span></li>
+        <li class="story" data-cat="cyber"><span class="k">CISA KEV</span><a href="https://www.cisa.gov/news-events/alerts/2026/11/30/cisa-adds-two-known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener">CISA added two KEVs November 30: Rejetto HFS weak PRNG (CVE-2026-61500) and TYPO3 info disclosure (CVE-2026-125160), both actively exploited</a><span class="s">CISA</span></li>
+        <li class="story" data-cat="cyber"><span class="k">Gov breach</span><a href="https://therecord.media/cyberattacks-at-cook-county-circuit-court-alabama-pension-site" target="_blank" rel="noopener">Illinois Cook County Circuit Court and Alabama pension systems taken offline December 1 following separate cybersecurity incidents</a><span class="s">The Record</span></li>
+      </ul>
+
+    </main>
+
+    <!-- SIDEBAR -->
+    <aside>
+      <div class="panel">
+        <h5><span>Source Health</span><span>13</span></h5>
+        <table>
+          <tr><td><span class="dot ok"></span>BleepingComputer</td><td class="num">OK</td></tr>
+          <tr><td><span class="dot ok"></span>The Record</td><td class="num">OK</td></tr>
+          <tr><td><span class="dot ok"></span>The Hacker News</td><td class="num">OK</td></tr>
+          <tr><td><span class="dot ok"></span>SecurityWeek</td><td class="num">OK</td></tr>
+          <tr><td><span class="dot ok"></span>Dark Reading</td><td class="num">OK</td></tr>
+          <tr><td><span class="dot ok"></span>Krebs on Security</td><td class="num">OK</td></tr>
+          <tr><td><span class="dot ok"></span>SANS ISC</td><td class="num">OK · 2 entries</td></tr>
+          <tr><td><span class="dot ok"></span>SecureWorld</td><td class="num">OK · editorial only</td></tr>
+          <tr><td><span class="dot ok"></span>CISA</td><td class="num">OK</td></tr>
+          <tr><td><span class="dot ok"></span>TechCrunch</td><td class="num">OK</td></tr>
+          <tr><td><span class="dot ok"></span>CNBC / Yahoo Finance</td><td class="num">OK</td></tr>
+          <tr><td><span class="dot ok"></span>Fortune Term Sheet</td><td class="num">OK · no cyber deals</td></tr>
+          <tr><td><span class="dot warn"></span>Reuters / AP</td><td class="num">blocked</td></tr>
+          <tr><td><span class="dot warn"></span>WSJ / Bloomberg</td><td class="num">paywalled</td></tr>
+          <tr><td><span class="dot warn"></span>MarketWatch</td><td class="num">blocked</td></tr>
+          <tr><td><span class="dot warn"></span>Troy Hunt / Schneier</td><td class="num">not scanned</td></tr>
+          <tr><td><span class="dot warn"></span>Crunchbase / PE Hub</td><td class="num">not scanned</td></tr>
+        </table>
+        <div class="note">Reuters, AP, and MarketWatch remain blocked. WSJ and Bloomberg paywalled; no headlines captured this run. Troy Hunt, Bruce Schneier, Crunchbase News, PE Hub, and Renaissance Capital not scanned; startup funding data for this window is likely incomplete.</div>
+      </div>
+    </aside>
+  </div>
+
+  <section class="radar" id="radar" aria-label="Cybersecurity startup radar">
+    <div class="wrap">
+      <div class="sechead"><h3>Startup radar</h3><span>Funding rounds, IPOs and private-equity deals · last 7 days</span></div>
+      <div class="rstats">
+        <div class="rstat"><div class="v">1</div><div class="l">Events tracked</div></div>
+        <div class="rstat"><div class="v">$35M</div><div class="l">Raised in rounds</div></div>
+        <div class="rstat"><div class="v">—</div><div class="l">IPO and PE deals</div></div>
+        <div class="rstat"><div class="v">1 of 1</div><div class="l">Aimed at AI security</div></div>
+      </div>
+      <p class="rtrend"><b>This edition:</b> One confirmed cybersecurity startup funding round in the coverage window: Mint Security's $35M combined seed and Series A for AI agent security, emerging from stealth today. The Fortune Term Sheet Dec 2 edition contained no cybersecurity funding deals. Crunchbase News, PE Hub, and Renaissance Capital were not scanned; additional rounds from the window likely exist. The startup radar category continues to trend toward AI agent security and non-human identity management.</p>
+      <div class="controls" role="toolbar" aria-label="Filter startup events" style="border-bottom:0;padding-top:0">
+        <button class="fbtn rf" data-r="all" aria-pressed="true">All<span class="n">1</span></button>
+        <button class="fbtn rf" data-r="seed" aria-pressed="false">Seed<span class="n">0</span></button>
+        <button class="fbtn rf" data-r="a" aria-pressed="false">Series A<span class="n">1</span></button>
+        <button class="fbtn rf" data-r="b" aria-pressed="false">Series B<span class="n">0</span></button>
+        <button class="fbtn rf" data-r="c" aria-pressed="false">Series C+<span class="n">0</span></button>
+        <button class="fbtn rf" data-r="ipo" aria-pressed="false">IPO<span class="n">0</span></button>
+        <button class="fbtn rf" data-r="pe" aria-pressed="false">PE buyout<span class="n">0</span></button>
+      </div>
+      <div class="rlist">
+        <div class="ritem" data-sf="a">
+          <div><span class="st a">Series A</span><span class="dt">Dec 2</span></div>
+          <div><h5>Mint Security</h5><p>Unified platform for discovering, monitoring, and securing AI agents across enterprise endpoints, cloud, and SaaS environments; real-time behavioral analysis to detect and block agent-borne threats. Founded 2025, Tel Aviv. Co-founders are former Unit 8200 and Israel Prime Minister's Office cyber leadership.</p></div>
+          <div class="amt">$35M<small>seed + Series A combined</small></div>
+          <div class="inv">Lead: <b>Accel</b> · Dell Technologies Capital, Picture Capital</div>
+          <div class="rs"><a href="https://www.securityweek.com/mint-security-emerges-from-stealth-with-35-million-in-funding/" target="_blank" rel="noopener">SecurityWeek</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+    The Asena Brief · curated for Asena Security · Edition #009, Wednesday December 2, 2026 · Coverage window: Monday Nov 30 morning through Wednesday Dec 2 morning. Stories reported by more than one outlet are merged into one entry with every source listed. Market tape reflects session data from Yahoo Finance (Dec 2, 2026); OKTA included in tape following Dec 1 earnings report. SANS ISC had two in-window entries: a Dec 1 analysis contextualizing AI-assisted vulnerability research (referenced in the UEFI card) and a succession announcement for the ISC director, which is not actionable security news. SecureWorld published editorial content only in this window; no breaking news. Reuters, AP, and MarketWatch remain blocked. WSJ and Bloomberg paywalled; no headlines captured this run. Troy Hunt and Bruce Schneier blogs not scanned this edition. Crunchbase News, PE Hub, and Renaissance Capital not scanned; startup funding data for this window is likely incomplete. Fortune Term Sheet Dec 2 edition checked; no cybersecurity deals found. <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a>
+    </div>
+  </footer>
+</div>
+
+<script>
+  const btns = document.querySelectorAll('.fbtn[data-f]');
+  btns.forEach(b => b.addEventListener('click', () => {
+    btns.forEach(x => x.setAttribute('aria-pressed', x === b));
+    const f = b.dataset.f;
+    document.querySelectorAll('.story').forEach(s => s.hidden = !(f === 'all' || s.dataset.cat === f));
+    document.querySelectorAll('.story-sec').forEach(h => {
+      const sec = h.dataset.sec;
+      h.hidden = !(f === 'all' || sec === f || sec === 'hits');
+    });
+  }));
+  const dens = document.getElementById('dens');
+  function setDensity(c){ document.body.classList.toggle('compact', c); dens.setAttribute('aria-pressed', c); }
+  try { setDensity(localStorage.getItem('asenaDensity') === 'compact'); } catch(e) {}
+  dens.addEventListener('click', () => {
+    const c = !document.body.classList.contains('compact'); setDensity(c);
+    try { localStorage.setItem('asenaDensity', c ? 'compact' : 'comfortable'); } catch(e) {}
+  });
+
+  /* ---- collapse / read state, saved per edition ---- */
+  const EDITION = '2026-12-02';
+  const KEY = 'asenaRead:' + EDITION;
+  const hash = t => { let h=0; for (const c of t) h=(h*31 + c.charCodeAt(0))|0; return 'h'+(h>>>0).toString(36); };
+  let read = new Set();
+  try { read = new Set(JSON.parse(localStorage.getItem(KEY) || '[]')); } catch(e) {}
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify([...read])); } catch(e) {} };
+  const stories = [...document.querySelectorAll('article.story')];
+  const rc = document.getElementById('readcount');
+  const updateCount = () => rc.textContent = read.size + ' of ' + stories.length + ' read';
+
+  stories.forEach(card => {
+    const head = card.querySelector('h2,h4');
+    const id = card.dataset.id || hash(head.textContent.trim());
+    const btn = document.createElement('button');
+    btn.className = 'cbtn';
+    const paint = () => {
+      const c = read.has(id);
+      card.classList.toggle('collapsed', c);
+      btn.textContent = c ? 'Expand' : 'Mark read';
+      btn.setAttribute('aria-expanded', !c);
+    };
+    const toggle = () => { read.has(id) ? read.delete(id) : read.add(id); save(); paint(); updateCount(); };
+    btn.addEventListener('click', toggle);
+    head.addEventListener('click', () => { if (card.classList.contains('collapsed')) toggle(); });
+    card.querySelector('.tags').appendChild(btn);
+    card._paint = paint; card._id = id;
+    paint();
+  });
+  updateCount();
+
+  const hr = document.getElementById('hideread');
+  hr.addEventListener('click', () => {
+    const on = !document.body.classList.contains('hide-read');
+    document.body.classList.toggle('hide-read', on); hr.setAttribute('aria-pressed', on);
+  });
+  document.getElementById('resetread').addEventListener('click', () => {
+    read.clear(); save(); stories.forEach(c => c._paint()); updateCount();
+  });
+
+  // Clean up read-state from editions older than 7 days
+  try { Object.keys(localStorage).filter(k => k.startsWith('asenaRead:') && k < 'asenaRead:' + new Date(Date.now()-7*864e5).toISOString().slice(0,10)).forEach(k => localStorage.removeItem(k)); } catch(e) {}
+
+  /* ---- startup radar filter ---- */
+  const rf=document.querySelectorAll('.rf');
+  rf.forEach(b=>b.addEventListener('click',()=>{
+    rf.forEach(x=>x.setAttribute('aria-pressed',x===b));
+    const f=b.dataset.r;
+    document.querySelectorAll('.ritem').forEach(r=>r.hidden=!(f==='all'||r.dataset.sf===f));
+  }));
+</script>
+</body>
+</html>
