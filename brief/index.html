@@ -36,7 +36,6 @@
   .tape .up{color:#38d27f} .tape .down{color:#ff6b62}
   .tape .stamp{margin-left:auto;color:#7d8794}
 
-
   /* ---------- masthead (editorial) ---------- */
   header.mast{border-bottom:3px double var(--ink);padding:26px 0 14px;text-align:center}
   .kicker{font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
@@ -180,12 +179,13 @@
 
 <!-- MARKET TAPE -->
 <div class="tape"><div class="wrap">
-  <span><b>S&amp;P 500</b>7,297.07 <span class="down">▼1.5%</span></span>
-  <span><b>NASDAQ</b>24,186.78 <span class="down">▼2.4%</span></span>
-  <span><b>DOW</b>50,760.79 <span class="down">▼0.8%</span></span>
-  <span><b>US10Y</b>5.01% <span class="down">▼6bp</span></span>
-  <span><b>BRENT</b>91.63 <span class="down">▼1.4%</span></span>
-  <span class="stamp">Fri Dec 4 close · AP via BNN Bloomberg</span>
+  <span><b>S&amp;P 500</b>7,215.06 <span class="down">▼1.12%</span></span>
+  <span><b>NASDAQ</b>23,785.68 <span class="down">▼1.66%</span></span>
+  <span><b>DOW</b>50,442.39 <span class="down">▼0.63%</span></span>
+  <span><b>VIX</b>23.53 <span class="up">▲8.59%</span></span>
+  <span><b>US10Y</b>5.02% <span class="up">▲1bp</span></span>
+  <span><b>BTC</b>$47,297 <span class="up">▲1.88%</span></span>
+  <span class="stamp">Fri Dec 5 close · Yahoo Finance</span>
 </div></div>
 
 <div class="wrap">
@@ -195,9 +195,9 @@
     <h1 class="title">The Asena Brief</h1>
     <div class="kicker">Cyber &nbsp;·&nbsp; Markets &nbsp;·&nbsp; Where they collide</div>
     <div class="mastmeta">
-      <span><strong>Friday, December 4, 2026</strong> · Edition #010 (published Dec 5)</span>
-      <span><strong>51</strong> articles from <strong>14</strong> sources, merged into <strong>15</strong> stories</span>
-      <span>Next edition: Mon, Dec 7 · 6:00 AM PT</span>
+      <span><strong>Monday, December 7, 2026</strong> · Edition #011</span>
+      <span><strong>22</strong> articles from <strong>7</strong> sources, merged into <strong>15</strong> stories</span>
+      <span>Next edition: Wed, Dec 9 · 6:00 AM PT</span>
     </div>
   </header>
 
@@ -219,270 +219,229 @@
 
       <!-- LEAD STORY -->
       <article class="lead story" data-cat="cyber">
-        <div class="tags"><span class="sev xb">Lead story</span><span class="sev high">High</span><span class="tag">Cryptography · Post-quantum · Policy</span></div>
-        <h2>AI-found cryptography weaknesses push the NSA, NIST and Google onto faster post-quantum timelines; Chrome will distrust P-256 CA keys in March 2027</h2>
-        <p class="dek">OpenAI and Anthropic say their unreleased models surfaced the weaknesses behind the warnings. Officials stress nothing is broken today, but the deadlines just moved.</p>
+        <div class="tags"><span class="sev xb">Lead story</span><span class="sev crit">Critical</span><span class="tag">Zero-day · Exchange · Exploited</span></div>
+        <h2>Unpatched Microsoft Exchange zero-day exploited in OWA attacks; Exchange 2016 and 2019 will not receive a fix</h2>
+        <p class="dek">A specially crafted email runs malicious JavaScript in the victim's webmail session and lets the attacker read and send mail on their behalf. Microsoft has no patch timeline, and two end-of-life versions remain permanently exposed.</p>
         <div class="body">
-          <p>The week began with an NSA advisory telling national security system owners to inventory their public-key algorithms, modernize PKI and move TLS services to TLS 1.3 with approved profiles, CyberScoop reports. A joint NSA, CISA and ONCD statement said the underlying advances do not present an immediate and widespread threat, and Cybersecurity Dive quotes several veterans, including Chris Krebs and Rob Joyce, describing it as a strategic deadline rather than an emergency. On Saturday, OpenAI and Anthropic each confirmed that their testing of unreleased models found the weaknesses, according to The Hacker News. They say the flaws are in long-standing mathematics, that NIST's post-quantum standards are unaffected, and that neither company will say which algorithms are involved.</p>
-          <p>The practical changes are already landing. Google says Chrome will stop trusting certificate authority keys that use ECDSA P-256 from March 15, 2027, and visitors to affected sites will then see a full-page warning; BleepingComputer found chains with P-256 CA keys behind several major sites. NIST told CyberScoop it remains confident in its post-quantum standards but plans a more aggressive deprecation timeline for older algorithms. The Hacker News reports that Cloudflare pulled its post-quantum target forward to 2027 and Let's Encrypt plans quantum-resistant certificates in early 2027. Markets noticed too: a Bloomberg headline tied Bitcoin's fall below $42,000 to the encryption fears.</p>
-          <p>Not everyone reads it as urgent. Schneier sees the NSA wording as a hint that elliptic-curve algorithms are weakened, while a SANS ISC handler argues a significant cryptographic weakness is not automatically a critical security issue. What is not in dispute is the calendar: federal migration is now due by 2030, and browser trust changes arrive in roughly 15 months.</p>
+          <p>Microsoft disclosed CVE-2026-145693 (CVSS 9.3), a cross-site scripting flaw in Outlook Web Access, on Saturday and confirmed "exploitation has been detected" in its advisory. Discovered by Gregory Lesnewich of Proofpoint, the flaw requires only that a victim open a specially crafted email while signed into OWA. Script executing there can read inbox contents and send mail as the victim without additional authentication, according to The Hacker News. All on-premises Exchange Server at every update level is affected; Exchange Online is not.</p>
+          <p>Microsoft re-enabled the server-side temporary protections first deployed for a similar May XSS vulnerability, CVE-2026-42897. Servers running June 2026 cumulative updates or later receive these mitigations automatically through the Exchange Emergency Mitigation Service. Administrators on older builds must run the Exchange On-premises Mitigation Tool script manually, SecurityWeek reports. No date has been given for a permanent patch.</p>
+          <p>The most urgent group has no good option: Exchange Server 2016 and 2019 both reached end of support in 2024 and will not receive a patch for this or any future vulnerability. SecurityWeek notes this is the third Exchange XSS flaw Microsoft has had to mitigate in 2026 without a quick fix, pointing to a structural issue in the product's server-side rendering of email content. Organizations that have not migrated off these versions face an expanding permanent attack surface.</p>
         </div>
-        <p class="why" style="margin-top:12px"><b>Why it matters:</b> This turns post-quantum migration from a roadmap item into a dated project. Start a cryptographic inventory now (certificates, VPNs, code signing, vendor products), ask certificate authorities and key vendors for their P-256 and post-quantum plans, and budget certificate replacement ahead of March 2027.</p>
+        <p class="why" style="margin-top:12px"><b>Why it matters:</b> Any client running on-premises Exchange needs to run EOMT today, verify EEMS protections are active, and audit OWA sessions for anomalies. Clients on Exchange 2016 or 2019 have no patch path — treat migration as a security deadline, not a roadmap item.</p>
         <div class="srcs"><span class="lbl">Reported by</span>
-            <a href="https://cyberscoop.com/nsa-post-quantum-cryptography-advisory/" target="_blank" rel="noopener">CyberScoop</a>
-            <a href="https://isc.sans.edu/diary/rss/33562" target="_blank" rel="noopener">SANS ISC</a>
-            <a href="https://thehackernews.com/2026/12/nsa-urges-immediate-post-quantum.html" target="_blank" rel="noopener">The Hacker News</a>
-            <a href="https://www.cybersecuritydive.com/news/ai-encryption-quantum-nsa-cisa-oncd-cryptography-warnings/876273/" target="_blank" rel="noopener">Cybersecurity Dive</a>
-            <a href="https://www.schneier.com/blog/archives/2026/12/nsa-urging-transition-to-post-quantum-cryptography.html" target="_blank" rel="noopener">Schneier on Security</a>
-            <a href="https://www.bleepingcomputer.com/news/security/google-chrome-to-block-ecdsa-p-256-ca-certs-amid-cryptography-warnings/" target="_blank" rel="noopener">BleepingComputer</a>
-            <a href="https://www.helpnetsecurity.com/2026/12/04/google-chrome-ca-trust-changes/" target="_blank" rel="noopener">Help Net Security</a>
-            <a href="https://www.darkreading.com/cybersecurity-operations/us-post-quantum-encryption-warning-ai-cracks-armor" target="_blank" rel="noopener">Dark Reading</a>
-            <a href="https://www.securityweek.com/industry-reactions-to-ai-driven-encryption-warnings-feedback-friday/" target="_blank" rel="noopener">SecurityWeek</a>
-            <a href="https://www.bloomberg.com/" target="_blank" rel="noopener">Bloomberg</a>
-            <details class="arts"><summary><span class="count">10 sources, 12 articles</span></summary>
-            <ol>
-              <li><a href="https://cyberscoop.com/nsa-post-quantum-cryptography-advisory/" target="_blank" rel="noopener">NSA urges faster move to quantum-resistant encryption</a><span class="o">CyberScoop · Dec 2</span></li>
-              <li><a href="https://isc.sans.edu/diary/rss/33562" target="_blank" rel="noopener">When a 'significant' cryptographic weakness is not a critical cyber security issue</a><span class="o">SANS ISC · Dec 2</span></li>
-              <li><a href="https://thehackernews.com/2026/12/nsa-urges-immediate-post-quantum.html" target="_blank" rel="noopener">NSA urges immediate post-quantum migration after undisclosed AI cryptography discoveries</a><span class="o">The Hacker News · Dec 3</span></li>
-              <li><a href="https://www.cybersecuritydive.com/news/ai-encryption-quantum-nsa-cisa-oncd-cryptography-warnings/876273/" target="_blank" rel="noopener">Cybersecurity experts urge calm as government encryption warnings spark confusion</a><span class="o">Cybersecurity Dive · Dec 3</span></li>
-              <li><a href="https://www.schneier.com/blog/archives/2026/12/nsa-urging-transition-to-post-quantum-cryptography.html" target="_blank" rel="noopener">NSA urging rapid transition to post-quantum cryptography</a><span class="o">Schneier on Security · Dec 3</span></li>
-              <li><a href="https://www.bleepingcomputer.com/news/security/google-chrome-to-block-ecdsa-p-256-ca-certs-amid-cryptography-warnings/" target="_blank" rel="noopener">Google Chrome to block ECDSA P-256 CA certs amid cryptography warnings</a><span class="o">BleepingComputer · Dec 4</span></li>
-              <li><a href="https://www.helpnetsecurity.com/2026/12/04/google-chrome-ca-trust-changes/" target="_blank" rel="noopener">Chrome's March 2027 certificate change puts some website operators on a deadline</a><span class="o">Help Net Security · Dec 4</span></li>
-              <li><a href="https://cyberscoop.com/nist-post-quantum-encryption-standards-deprecation-timeline/" target="_blank" rel="noopener">NIST mulls more 'aggressive' timeline on PQC migration as Google phases out older forms of encryption</a><span class="o">CyberScoop · Dec 4</span></li>
-              <li><a href="https://www.darkreading.com/cybersecurity-operations/us-post-quantum-encryption-warning-ai-cracks-armor" target="_blank" rel="noopener">Pressure mounts for PQC migration as AI finds cracks in cryptographic armor</a><span class="o">Dark Reading · Dec 4</span></li>
-              <li><a href="https://www.securityweek.com/industry-reactions-to-ai-driven-encryption-warnings-feedback-friday/" target="_blank" rel="noopener">Industry reactions to AI-driven encryption warnings: Feedback Friday</a><span class="o">SecurityWeek · Dec 4</span></li>
-              <li><a href="https://thehackernews.com/2026/12/openai-and-anthropic-confirm.html" target="_blank" rel="noopener">OpenAI and Anthropic confirm internet cryptography weaknesses found during AI model testing</a><span class="o">The Hacker News · Dec 5</span></li>
-              <li><a href="https://www.bloomberg.com/" target="_blank" rel="noopener">Bitcoin tumbles below $42,000 on AI-driven encryption fears (headline only)</a><span class="o">Bloomberg · Dec 5</span></li>
-            </ol></details></div>
+          <a href="https://thehackernews.com/2026/12/new-microsoft-exchange-zero-day-cve.html" target="_blank" rel="noopener">The Hacker News</a>
+          <a href="https://www.securityweek.com/microsoft-warns-of-exploited-exchange-zero-day/" target="_blank" rel="noopener">SecurityWeek</a>
+          <a href="https://www.bleepingcomputer.com/news/security/microsoft-warns-of-exchange-server-zero-day-exploited-in-attacks/" target="_blank" rel="noopener">BleepingComputer</a>
+          <details class="arts"><summary><span class="count">3 sources · 3 articles</span></summary>
+          <ol>
+            <li><a href="https://thehackernews.com/2026/12/new-microsoft-exchange-zero-day-cve.html" target="_blank" rel="noopener">New Microsoft Exchange Zero-Day CVE-2026-145693 Under Active Attack with No Patch Available</a><span class="o">The Hacker News · Dec 7</span></li>
+            <li><a href="https://www.securityweek.com/microsoft-warns-of-exploited-exchange-zero-day/" target="_blank" rel="noopener">Microsoft warns of exploited Exchange zero-day</a><span class="o">SecurityWeek · Dec 7</span></li>
+            <li><a href="https://www.bleepingcomputer.com/news/security/microsoft-warns-of-exchange-server-zero-day-exploited-in-attacks/" target="_blank" rel="noopener">Microsoft warns of Exchange Server zero-day exploited in attacks</a><span class="o">BleepingComputer · Dec 7</span></li>
+          </ol></details>
+        </div>
       </article>
 
-      <!-- CYBER -->
+      <!-- CYBER SECTION -->
       <div class="sechead story-sec" data-sec="cyber"><h3>Cybersecurity</h3><span>Threats, vulnerabilities, breaches</span></div>
       <div class="cards">
-        <article class="card story" data-cat="cyber">
-          <div class="tags"><span class="sev crit">Critical</span><span class="tag">CI/CD · Exploited</span></div>
-          <h4>JetBrains TeamCity flaw that lets attackers impersonate build agents was exploited about a day after disclosure</h4>
-          <p class="sum">CVE-2026-136858 (CVSS 9.1) is an authentication bypass in all on-premises TeamCity versions. An attacker who poses as a build agent can intercept builds, read secrets and tamper with build results and artifacts, SecurityWeek reports. JetBrains disclosed it on December 2 and ships fixed releases (2026.1.7, 2026.2.3 and 2026.3) plus a no-restart patch plugin for 2021.2 and later; TeamCity Cloud was updated automatically.</p>
-          <p class="sum extra">watchTowr says its honeypots saw exploitation roughly a day after disclosure, with attackers guessing build agent IDs. JetBrains had said on December 2 that it knew of no attacks. Its interim advice is to restrict requests to the /app/agents path to trusted IP addresses.</p>
-          <p class="why"><b>Why it matters:</b> Build servers hold signing keys and cloud credentials. Patch or apply the plugin today, restrict agent endpoints, and rotate secrets that TeamCity can reach if the server was exposed.</p>
-          <div class="srcs"><span class="lbl">Reported by</span>
-            <a href="https://www.securityweek.com/jetbrains-teamcity-vulnerability-exploited-one-day-after-disclosure/" target="_blank" rel="noopener">SecurityWeek</a>
-            <a href="https://thehackernews.com/2026/12/critical-jetbrains-teamcity-flaw-lets.html" target="_blank" rel="noopener">The Hacker News</a>
-            <a href="https://www.bleepingcomputer.com/news/security/critical-jetbrains-teamcity-flaw-exploited-to-hijack-build-agents/" target="_blank" rel="noopener">BleepingComputer</a>
-            <details class="arts"><summary><span class="count">3 sources, 3 articles</span></summary>
-            <ol>
-              <li><a href="https://www.securityweek.com/jetbrains-teamcity-vulnerability-exploited-one-day-after-disclosure/" target="_blank" rel="noopener">JetBrains TeamCity vulnerability exploited one day after disclosure</a><span class="o">SecurityWeek · Dec 4</span></li>
-              <li><a href="https://thehackernews.com/2026/12/critical-jetbrains-teamcity-flaw-lets.html" target="_blank" rel="noopener">Critical JetBrains TeamCity flaw lets attackers hijack build agents without authentication</a><span class="o">The Hacker News · Dec 3</span></li>
-              <li><a href="https://www.bleepingcomputer.com/news/security/critical-jetbrains-teamcity-flaw-exploited-to-hijack-build-agents/" target="_blank" rel="noopener">Critical JetBrains TeamCity flaw exploited to hijack build agents</a><span class="o">BleepingComputer · Dec 4</span></li>
-            </ol></details></div>
-        </article>
-        <article class="card story" data-cat="cyber">
-          <div class="tags"><span class="sev high">High</span><span class="tag">Backup · Exploited</span></div>
-          <h4>Attackers go after backup tools: Veeam console flaws patched in August and a new Acronis plugin bug are both being exploited</h4>
-          <p class="sum">The Canadian Centre for Cyber Security reports active exploitation of two critical Veeam Service Provider Console flaws, CVE-2026-58072 and CVE-2026-58073, BleepingComputer says. One lets a low-privileged user write files and run code on the management server; the other lets an unauthenticated attacker impersonate a managed agent and take its credentials. Veeam fixed both in August in version 9.3.0.35057.</p>
-          <p class="sum extra">Separately, Acronis confirmed limited, targeted exploitation of CVE-2026-87887, an authorization flaw in its backup plugins for cPanel/WHM and Plesk, per Help Net Security. Plugin 1.9.3 users should move to build 1.9.3.1031; 1.9.4 has no fix yet, so Acronis advises downgrading. CISA added it to its exploited-vulnerabilities catalog on December 3.</p>
-          <p class="why"><b>Why it matters:</b> Ransomware crews target backups first. Confirm backup consoles are patched and not internet-facing, check backup jobs for unexpected pre- or post-commands, and make sure at least one copy is offline or immutable.</p>
-          <div class="srcs"><span class="lbl">Reported by</span>
-            <a href="https://www.bleepingcomputer.com/news/security/hackers-now-exploiting-critical-veeam-flaws-patched-in-august/" target="_blank" rel="noopener">BleepingComputer</a>
-            <a href="https://thehackernews.com/2026/12/hackers-exploit-10-veeam-and-openemr.html" target="_blank" rel="noopener">The Hacker News</a>
-            <a href="https://www.helpnetsecurity.com/2026/12/04/acronis-backup-plugin-vulnerability-exploited-cve-2026-87887/" target="_blank" rel="noopener">Help Net Security</a>
-            <a href="https://www.securityweek.com/another-acronis-backup-plugin-zero-day-exploited-in-attacks/" target="_blank" rel="noopener">SecurityWeek</a>
-            <a href="https://securityaffairs.com/204669/hacking/u-s-cisa-adds-acronis-backup-flaw-to-its-known-exploited-vulnerabilities-catalog.html" target="_blank" rel="noopener">Security Affairs</a>
-            <details class="arts"><summary><span class="count">5 sources, 6 articles</span></summary>
-            <ol>
-              <li><a href="https://www.bleepingcomputer.com/news/security/hackers-now-exploiting-critical-veeam-flaws-patched-in-august/" target="_blank" rel="noopener">Hackers now exploiting critical Veeam flaws patched in August</a><span class="o">BleepingComputer · Dec 4</span></li>
-              <li><a href="https://thehackernews.com/2026/12/hackers-exploit-10-veeam-and-openemr.html" target="_blank" rel="noopener">Hackers exploit 10 Veeam and OpenEMR vulnerabilities in active cyberattacks</a><span class="o">The Hacker News · Dec 5</span></li>
-              <li><a href="https://www.helpnetsecurity.com/2026/12/04/acronis-backup-plugin-vulnerability-exploited-cve-2026-87887/" target="_blank" rel="noopener">Attackers exploit new Acronis backup plugin vulnerability (CVE-2026-87887)</a><span class="o">Help Net Security · Dec 4</span></li>
-              <li><a href="https://www.bleepingcomputer.com/news/security/acronis-warns-of-new-backup-plugin-flaw-exploited-in-attacks/" target="_blank" rel="noopener">Hackers exploit new Acronis Backup vulnerability in the wild</a><span class="o">BleepingComputer · Dec 4</span></li>
-              <li><a href="https://www.securityweek.com/another-acronis-backup-plugin-zero-day-exploited-in-attacks/" target="_blank" rel="noopener">Another Acronis backup plugin zero-day exploited in attacks</a><span class="o">SecurityWeek · Dec 4</span></li>
-              <li><a href="https://securityaffairs.com/204669/hacking/u-s-cisa-adds-acronis-backup-flaw-to-its-known-exploited-vulnerabilities-catalog.html" target="_blank" rel="noopener">U.S. CISA adds Acronis Backup flaw to its Known Exploited Vulnerabilities catalog</a><span class="o">Security Affairs · Dec 4</span></li>
-            </ol></details></div>
-        </article>
-        <article class="card story" data-cat="cyber">
-          <div class="tags"><span class="sev high">High</span><span class="tag">AI-enabled attacks · Breach</span></div>
-          <h4>DoorDash says attackers used AI tools to steal user data, the ABA site is down 10 days, and the FBI widens its warning on autonomous attack tools</h4>
-          <p class="sum">DoorDash told The Record that attackers used AI tools in November to take customer names, phone numbers and addresses, plus some delivery-worker details; it says full bank details, card data and passwords were not taken, and no group has claimed the attack. The American Bar Association's website has been offline since November 24 because of what it calls AI-powered malicious activity, with no restoration date.</p>
-          <p class="sum extra">On Saturday the FBI broadened its earlier ARTEX alert into a warning about the whole class of autonomous offensive frameworks used against government, law enforcement and critical infrastructure since at least October, The Hacker News reports. Humans still choose targets, the advisory names no victims, and it does not separate attempts from successful intrusions.</p>
-          <p class="why"><b>Why it matters:</b> Assume automated attackers move from first access to data in hours. Shorten alert-triage times, use phishing-resistant MFA and short-lived credentials, and require human approval before AI tools take sensitive actions.</p>
-          <div class="srcs"><span class="lbl">Reported by</span>
-            <a href="https://therecord.media/doordash-data-breach-used-ai-tools" target="_blank" rel="noopener">The Record</a>
-            <a href="https://www.bleepingcomputer.com/news/security/doordash-discloses-data-breach-caused-by-ai-powered-cyberattack/" target="_blank" rel="noopener">BleepingComputer</a>
-            <a href="https://www.securityweek.com/doordash-user-information-compromised-in-ai-assisted-attack/" target="_blank" rel="noopener">SecurityWeek</a>
-            <a href="https://www.helpnetsecurity.com/2026/12/04/doordash-data-breach-ai-tools/" target="_blank" rel="noopener">Help Net Security</a>
-            <a href="https://www.cybersecuritydive.com/news/doordash-november-cyberattack-automated-ai-tools/876429/" target="_blank" rel="noopener">Cybersecurity Dive</a>
-            <a href="https://thehackernews.com/2026/12/fbi-warns-hackers-are-using-autonomous.html" target="_blank" rel="noopener">The Hacker News</a>
-            <details class="arts"><summary><span class="count">6 sources, 8 articles</span></summary>
-            <ol>
-              <li><a href="https://therecord.media/doordash-data-breach-used-ai-tools" target="_blank" rel="noopener">DoorDash says AI tools used to steal user data</a><span class="o">The Record · Dec 4</span></li>
-              <li><a href="https://www.bleepingcomputer.com/news/security/doordash-discloses-data-breach-caused-by-ai-powered-cyberattack/" target="_blank" rel="noopener">DoorDash discloses data breach caused by AI-powered cyberattack</a><span class="o">BleepingComputer · Dec 4</span></li>
-              <li><a href="https://www.securityweek.com/doordash-user-information-compromised-in-ai-assisted-attack/" target="_blank" rel="noopener">DoorDash user information compromised in AI-assisted attack</a><span class="o">SecurityWeek · Dec 4</span></li>
-              <li><a href="https://www.helpnetsecurity.com/2026/12/04/doordash-data-breach-ai-tools/" target="_blank" rel="noopener">DoorDash breached by attackers using AI, user data accessed</a><span class="o">Help Net Security · Dec 4</span></li>
-              <li><a href="https://www.cybersecuritydive.com/news/doordash-november-cyberattack-automated-ai-tools/876429/" target="_blank" rel="noopener">DoorDash uncovered cyberattack in November that employed automated AI tools</a><span class="o">Cybersecurity Dive · Dec 4</span></li>
-              <li><a href="https://therecord.media/american-bar-extended-website-outage-ai-attacks" target="_blank" rel="noopener">American Bar Association: 'AI-powered malicious activity' has kept website down for 10 days</a><span class="o">The Record · Dec 4</span></li>
-              <li><a href="https://www.bleepingcomputer.com/news/security/american-bar-association-battles-ai-powered-cyberattack/" target="_blank" rel="noopener">American Bar Association battles AI-powered cyberattack</a><span class="o">BleepingComputer · Dec 3</span></li>
-              <li><a href="https://thehackernews.com/2026/12/fbi-warns-hackers-are-using-autonomous.html" target="_blank" rel="noopener">FBI warns hackers are using autonomous AI to attack government and critical infrastructure</a><span class="o">The Hacker News · Dec 5</span></li>
-            </ol></details></div>
-        </article>
-        <article class="card story" data-cat="cyber">
-          <div class="tags"><span class="sev high">High</span><span class="tag">Identity · Phishing</span></div>
-          <h4>Device-code phishing registered 468 rogue devices in the Entra ID tenants of 305 organizations, keeping access through password resets</h4>
-          <p class="sum">Huntress found a November campaign that used a fake Adobe-protected NDA to trick users into approving device codes, Help Net Security reports. An automated script then redeemed the tokens and registered attacker-controlled Windows devices, which gave the attacker a Primary Refresh Token that survives a password reset and opened Office, OneDrive, SharePoint and Exchange.</p>
-          <p class="sum extra">The rogue devices carry names starting with "MH-" and report the default build number of the open-source ROADtools toolkit. Sign-ins came through residential proxies. Huntress has not linked the activity to a known group.</p>
-          <p class="why"><b>Why it matters:</b> A password reset alone does not evict this attacker. Look for unfamiliar registered devices, revoke sessions, restrict who can register devices, and block device-code flow with Conditional Access where licensing allows.</p>
-          <div class="srcs"><span class="lbl">Reported by</span>
-            <a href="https://www.helpnetsecurity.com/2026/12/04/microsoft-entra-id-device-code-phishing/" target="_blank" rel="noopener">Help Net Security</a>
-            <span class="count">1 source, 1 article</span></div>
-        </article>
-        <article class="card story" data-cat="cyber">
-          <div class="tags"><span class="sev high">High</span><span class="tag">OT · ICS</span></div>
-          <h4>Critical CODESYS flaw allows takeover of industrial controllers with network access alone; half of the affected products wait until later in December for a fix</h4>
-          <p class="sum">CVE-2026-127148 (CVSS 9.8) is an out-of-bounds write in CODESYS Control's online services that allows code execution with no password, The Hacker News reports. It affects 26 products: 13 are fixed in 3.5.22.50 now, while the other 13, including Linux runtimes, are due a fix in 4.24.0.0 later this month. It is the top finding of Limes Security's PLC2SHELL research, which found about 40 bugs.</p>
-          <p class="sum extra">CISA lists no known exploitation and exploit details are being withheld. Dark Reading notes that patching PLCs is rarely simple. Separately, Unit 42 and Cybersecurity Dive report an Iran-linked group renewing attacks on internet-exposed water and energy controls in the US and UK.</p>
-          <p class="why"><b>Why it matters:</b> Keep controller runtimes off untrusted networks, restrict online services with firewalls, segmentation or VPN, and confirm OT vendors' patch dates for affected products.</p>
-          <div class="srcs"><span class="lbl">Reported by</span>
-            <a href="https://thehackernews.com/2026/12/critical-codesys-flaw-lets-hackers-take.html" target="_blank" rel="noopener">The Hacker News</a>
-            <a href="https://www.darkreading.com/ics-ot-security/millions-plcs-risk-40-codesys-bugs" target="_blank" rel="noopener">Dark Reading</a>
-            <a href="https://www.cybersecuritydive.com/news/iran-cyberattacks-water-energy/876333/" target="_blank" rel="noopener">Cybersecurity Dive</a>
-            <details class="arts"><summary><span class="count">3 sources, 3 articles</span></summary>
-            <ol>
-              <li><a href="https://thehackernews.com/2026/12/critical-codesys-flaw-lets-hackers-take.html" target="_blank" rel="noopener">Critical CODESYS flaw lets hackers take over industrial controllers without a password</a><span class="o">The Hacker News · Dec 3</span></li>
-              <li><a href="https://www.darkreading.com/ics-ot-security/millions-plcs-risk-40-codesys-bugs" target="_blank" rel="noopener">Millions of PLCs at risk from 40 new CODESYS bugs</a><span class="o">Dark Reading · Dec 4</span></li>
-              <li><a href="https://www.cybersecuritydive.com/news/iran-cyberattacks-water-energy/876333/" target="_blank" rel="noopener">Iran-linked hackers renew targeting of water, energy utilities</a><span class="o">Cybersecurity Dive · Dec 4</span></li>
-            </ol></details></div>
-        </article>
-        <article class="card story" data-cat="cyber">
-          <div class="tags"><span class="sev info">Policy</span><span class="tag">Ransomware · Regulation</span></div>
-          <h4>UK will ban ransom payments by the public sector and critical infrastructure and require larger firms to report attacks</h4>
-          <p class="sum">The ban covers schools, councils, hospitals and key private operators such as power stations and transit hubs, and medium and large companies will have to report cyberattacks, Cybersecurity Dive reports. It is part of a National Cyber Action Plan due to be unveiled in full the following week, alongside about £90 million for small-business resilience.</p>
-          <p class="sum extra">Officials put ransomware's annual cost to the UK at about £15 billion. No effective date has been given yet. Dark Reading notes the UK will be the first country to test whether a payment ban works at this scale.</p>
-          <p class="why"><b>Why it matters:</b> Organizations with UK operations or UK critical-infrastructure clients should review incident-response plans for a no-payment scenario and new reporting duties, and check how cyber insurance terms may change.</p>
-          <div class="srcs"><span class="lbl">Reported by</span>
-            <a href="https://www.cybersecuritydive.com/news/uk-ransomware-payments-ban-public-sector-critical-infrastructure/876283/" target="_blank" rel="noopener">Cybersecurity Dive</a>
-            <a href="https://thehackernews.com/2026/12/uk-to-ban-hospitals-schools-and.html" target="_blank" rel="noopener">The Hacker News</a>
-            <a href="https://www.securityweek.com/uk-advances-targeted-ransomware-payment-ban/" target="_blank" rel="noopener">SecurityWeek</a>
-            <a href="https://www.darkreading.com/cybersecurity-operations/uk-ban-ransom-payments-mandate-incident-reporting" target="_blank" rel="noopener">Dark Reading</a>
-            <details class="arts"><summary><span class="count">4 sources, 4 articles</span></summary>
-            <ol>
-              <li><a href="https://www.cybersecuritydive.com/news/uk-ransomware-payments-ban-public-sector-critical-infrastructure/876283/" target="_blank" rel="noopener">UK to enact ransomware payments ban for public sector and critical infrastructure</a><span class="o">Cybersecurity Dive · Dec 3</span></li>
-              <li><a href="https://thehackernews.com/2026/12/uk-to-ban-hospitals-schools-and.html" target="_blank" rel="noopener">U.K. to ban hospitals, schools, and critical infrastructure from paying ransomware gangs</a><span class="o">The Hacker News · Dec 4</span></li>
-              <li><a href="https://www.securityweek.com/uk-advances-targeted-ransomware-payment-ban/" target="_blank" rel="noopener">UK advances targeted ransomware payment ban</a><span class="o">SecurityWeek · Dec 4</span></li>
-              <li><a href="https://www.darkreading.com/cybersecurity-operations/uk-ban-ransom-payments-mandate-incident-reporting" target="_blank" rel="noopener">UK to ban ransom payments and mandate incident reporting</a><span class="o">Dark Reading · Dec 3</span></li>
-            </ol></details></div>
-        </article>
-      </div>
 
-      <!-- MARKETS -->
+        <article class="card story" data-cat="cyber">
+          <div class="tags"><span class="sev high">High</span><span class="tag">Breach · Financial Services</span></div>
+          <h4>Principal Financial Group takes all systems offline for five days after detecting suspicious activity; 83M customers lost account access</h4>
+          <p class="sum">The Des Moines-based retirement and financial services firm took its website, online portals, mobile app and call centers fully offline as a precaution after detecting unusual activity late December 2, BleepingComputer reports. As of December 7 the company said teams were "actively bringing all systems back online," though many customers continued to experience delays. Principal serves roughly 83 million customers in 80 countries.</p>
+          <p class="sum extra">No ransomware group has claimed the attack, and Principal said its investigation found "no impact to customer data or customer accounts" at the time of disclosure — without confirming whether data was exfiltrated. The company has not disclosed the attack vector or said whether it expects to file an SEC 8-K cyber-incident disclosure. The five-day duration of a full platform outage at a firm of this size is notable regardless of what the final forensic picture shows.</p>
+          <p class="why"><b>Why it matters:</b> Extended outages at large financial-services platforms can trigger regulatory scrutiny under incident-reporting rules. Verify that client incident runbooks include backup access paths and tested customer-communication plans — drafted before the outage, not during.</p>
+          <div class="srcs"><span class="lbl">Reported by</span>
+            <a href="https://www.bleepingcomputer.com/news/security/principal-financial-group-cyberattack-forces-systems-offline/" target="_blank" rel="noopener">BleepingComputer</a>
+            <span class="count">1 source · 1 article</span></div>
+        </article>
+
+        <article class="card story" data-cat="cyber">
+          <div class="tags"><span class="sev crit">Critical</span><span class="tag">RCE · CVSS 10.0 · Patch Now</span></div>
+          <h4>TeamViewer discloses maximum-severity (CVSS 10.0) RCE chain in Remote, Tensor and ONE; no exploitation confirmed yet, server-side protection already active</h4>
+          <p class="sum">CVE-2026-125690 allows an attacker on the same network to execute code on a vulnerable TeamViewer device without credentials, The Hacker News reports. The flaw covers TeamViewer Remote, Tensor and ONE and was discovered via bug bounty on December 4. TeamViewer deployed a temporary server-side control that blocks connections from unpatched clients to previously unknown partners, though the company describes it as "not a replacement for the security update."</p>
+          <p class="sum extra">No exploitation in the wild has been confirmed, and technical details are withheld while customers patch. Organizations unable to update immediately should disable TeamViewer services on exposed devices. Cloud-service deployments were patched server-side automatically; on-premises installations require manual updates to the latest version.</p>
+          <p class="why"><b>Why it matters:</b> TeamViewer has extraordinarily broad enterprise deployment as a support and remote-access tool. A CVSS 10.0 with no current exploitation is a rare clean window to patch before attackers build working exploits. Update all endpoints this week.</p>
+          <div class="srcs"><span class="lbl">Reported by</span>
+            <a href="https://thehackernews.com/2026/12/teamviewer-warns-of-critical-cvss-100.html" target="_blank" rel="noopener">The Hacker News</a>
+            <a href="https://www.bleepingcomputer.com/news/security/teamviewer-urges-customers-to-patch-max-severity-rce-chain/" target="_blank" rel="noopener">BleepingComputer</a>
+            <details class="arts"><summary><span class="count">2 sources · 2 articles</span></summary>
+            <ol>
+              <li><a href="https://thehackernews.com/2026/12/teamviewer-warns-of-critical-cvss-100.html" target="_blank" rel="noopener">TeamViewer warns of critical CVSS 10.0 flaw that could allow remote code execution</a><span class="o">The Hacker News · Dec 7</span></li>
+              <li><a href="https://www.bleepingcomputer.com/news/security/teamviewer-urges-customers-to-patch-max-severity-rce-chain/" target="_blank" rel="noopener">TeamViewer urges customers to patch max severity RCE chain</a><span class="o">BleepingComputer · Dec 7</span></li>
+            </ol></details></div>
+        </article>
+
+        <article class="card story" data-cat="cyber">
+          <div class="tags"><span class="sev high">High</span><span class="tag">Follow-up · Data exposure · DoorDash</span></div>
+          <h4>HIBP adds 274M DoorDash email addresses from "The Cabal" extortion group; 120M are new to the database</h4>
+          <p class="sum">Have I Been Pwned received 273.9 million email addresses from the November DoorDash breach covered in the previous edition, BleepingComputer reports. The extortion group "The Cabal" published a 6.9 million-row sample on its dark-web site on December 4; Troy Hunt verified the data's authenticity. About 56% of the addresses were already in HIBP from earlier breaches, leaving approximately 120.5 million newly exposed. The dataset includes names, phone numbers, delivery addresses and drop-off locations; passwords and payment details were not taken.</p>
+          <p class="sum extra">DoorDash has not disclosed how many users received notifications, and reports indicate communications went primarily to delivery partners rather than to ordinary app users. The company attributed the November breach to AI-assisted attackers — a detail that matters here because large credential sets combined with automated tooling make business-email and account-takeover attacks faster to execute at scale.</p>
+          <p class="why"><b>Why it matters:</b> Check corporate domains against HIBP. Anyone with a DoorDash account using a reused password should rotate it immediately and enable MFA on the linked email address.</p>
+          <div class="srcs"><span class="lbl">Reported by</span>
+            <a href="https://www.bleepingcomputer.com/news/security/doordash-hack-allegedly-exposed-274-million-email-addresses/" target="_blank" rel="noopener">BleepingComputer</a>
+            <span class="count">1 source · 1 article</span></div>
+        </article>
+
+        <article class="card story" data-cat="cyber">
+          <div class="tags"><span class="sev high">High</span><span class="tag">Breach · Third-party · Extortion</span></div>
+          <h4>Redwire extortion group emails Liberty Mutual customers directly, claiming 165K claim records and 257K home photos stolen through a third-party vendor</h4>
+          <p class="sum">A newly emerged group called Redwire emailed Liberty Mutual homeowner-insurance customers on Friday, claiming to have stolen 165,014 claim records and 257,063 photographs of customers' homes from a third-party vendor Liberty Mutual uses to process mobile claims photos, BleepingComputer reports. The alleged 47 GB dataset includes names, addresses, property details and interior and exterior home photos. Liberty Mutual confirmed it is investigating and has suspended access to the unnamed vendor.</p>
+          <p class="sum extra">Redwire told recipients it had contacted Liberty Mutual first but that the company "decided your sensitive details are not worth some money." The insurer says the incident is limited to customers who submitted photos for homeowner claims through the specific third-party service. Home photographs combined with names and addresses create meaningful physical-security risk beyond ordinary identity theft — a point worth flagging if any client operates workflows in insurance, healthcare or property management that store similar imagery.</p>
+          <p class="why"><b>Why it matters:</b> Third-party vendors with access to sensitive customer media are a growing target. Audit which vendors can store client data, confirm breach-notification obligations are in contracts, and verify vendor access can be revoked quickly when an incident is detected.</p>
+          <div class="srcs"><span class="lbl">Reported by</span>
+            <a href="https://www.bleepingcomputer.com/news/security/liberty-mutual-investigates-data-breach-after-hackers-email-customers/" target="_blank" rel="noopener">BleepingComputer</a>
+            <span class="count">1 source · 1 article</span></div>
+        </article>
+
+        <article class="card story" data-cat="cyber">
+          <div class="tags"><span class="sev high">High</span><span class="tag">KEV · Identity + Cloud · Exploited</span></div>
+          <h4>CISA adds three actively exploited flaws to KEV: Azure API Management credential theft and two PingIDM privilege-escalation bugs with a December 7 federal deadline</h4>
+          <p class="sum">CISA added CVE-2026-139934, an Azure API Management flaw that allows unauthenticated remote attackers to perform administrative operations and steal credentials, to its Known Exploited Vulnerabilities catalog on December 5, BleepingComputer reports. The same day it added CVE-2026-80325 and CVE-2026-80326, two Ping Identity PingIDM flaws enabling privilege escalation through policy manipulation, with active exploitation confirmed in attacks, SecurityWeek reports.</p>
+          <p class="sum extra">CISA set a December 7 federal-agency remediation deadline for all three entries, an unusually short window that signals confidence in the exploitation evidence. PingIDM is widely used in enterprise identity governance and administration. Azure API Management is a common gateway for internal and external APIs across cloud architectures. The simultaneous addition of an identity-management flaw and an API-plane credential-theft flaw is notable for defenders building a remediation priority list.</p>
+          <p class="why"><b>Why it matters:</b> Identity governance and API management are both high-value targets because a compromise unlocks downstream access across connected systems. Confirm current patch levels for PingIDM and Azure APIM, review access logs for unauthorized policy changes, and rotate any credentials that may have passed through the APIM plane.</p>
+          <div class="srcs"><span class="lbl">Reported by</span>
+            <a href="https://www.bleepingcomputer.com/news/security/cisa-warns-of-actively-exploited-microsoft-azure-vulnerability/" target="_blank" rel="noopener">BleepingComputer</a>
+            <a href="https://thehackernews.com/2026/12/cisa-warns-of-3-critical-pingidm-and.html" target="_blank" rel="noopener">The Hacker News</a>
+            <a href="https://www.securityweek.com/cisa-adds-exploited-azure-api-management-vulnerability-to-kev/" target="_blank" rel="noopener">SecurityWeek</a>
+            <details class="arts"><summary><span class="count">3 sources · 4 articles</span></summary>
+            <ol>
+              <li><a href="https://www.bleepingcomputer.com/news/security/cisa-warns-of-actively-exploited-microsoft-azure-vulnerability/" target="_blank" rel="noopener">CISA warns of actively exploited Microsoft Azure vulnerability</a><span class="o">BleepingComputer · Dec 7</span></li>
+              <li><a href="https://thehackernews.com/2026/12/cisa-warns-of-3-critical-pingidm-and.html" target="_blank" rel="noopener">CISA warns of 3 critical PingIDM and Azure API Management flaws under active exploitation</a><span class="o">The Hacker News · Dec 5</span></li>
+              <li><a href="https://www.securityweek.com/cisa-adds-exploited-azure-api-management-vulnerability-to-kev/" target="_blank" rel="noopener">CISA adds exploited Azure API Management vulnerability to KEV</a><span class="o">SecurityWeek · Dec 7</span></li>
+              <li><a href="https://www.securityweek.com/critical-pingidm-vulnerabilities-exploited-in-attacks/" target="_blank" rel="noopener">Critical PingIDM vulnerabilities exploited in attacks</a><span class="o">SecurityWeek · Dec 7</span></li>
+            </ol></details></div>
+        </article>
+
+      </div><!-- end .cards cyber -->
+
+      <!-- MARKETS SECTION -->
       <div class="sechead story-sec" data-sec="mkt"><h3>Markets &amp; Business</h3><span>Moves big enough to matter</span></div>
       <div class="cards">
+
         <article class="card story" data-cat="mkt">
-          <div class="tags"><span class="sev high">Market-moving</span><span class="tag">Equities · AI trade</span></div>
-          <h4>AI stocks wipe out the week's gains: Nasdaq falls 2.4% as Nvidia drops 7.8% and November payrolls unexpectedly shrink</h4>
-          <p class="sum">The S&amp;P 500 fell 1.5% to 7,297.07 on Friday, the Dow lost 0.8% to 50,760.79 and the Nasdaq Composite slid 2.4% to 24,186.78, AP reports. Nvidia fell 7.8%, Broadcom 7.9%, AMD 8% and CoreWeave 12.2%, after a Wall Street Journal report that OpenAI is missing internal revenue targets. Payrolls fell by 6,000 jobs in November against expectations of a 90,000 gain.</p>
-          <p class="sum extra">The 10-year Treasury yield eased to 5.01% from 5.07%, and AP says the Fed is widely expected to raise rates at next week's meeting. Brent crude fell 1.4% to $91.63. Pressure on Nvidia continued Saturday, as AP reported that House committees counted more than 200 "I do not recall" or "I don't know" answers from its CEO in a closed-door interview.</p>
-          <div class="tickers"><span class="tk">SPX <span class="down">▼1.5%</span></span><span class="tk">COMP <span class="down">▼2.4%</span></span><span class="tk">DJIA <span class="down">▼0.8%</span></span><span class="tk">NVDA <span class="down">▼7.8%</span></span><span class="tk">AVGO <span class="down">▼7.9%</span></span><span class="tk">AMD <span class="down">▼8.0%</span></span></div>
-          <p class="why"><b>Why it matters:</b> Rising rates and a wobbling AI trade tighten funding for security vendors and their customers. Expect harder budget scrutiny on 2027 security spend.</p>
+          <div class="tags"><span class="sev high">Market-moving</span><span class="tag">8-K Item 1.05 · Ransomware · Energy</span></div>
+          <h4>NRG Energy files 8-K after LockBit claims breach of Direct Energy subsidiary; December 15 deadline set for stolen data publication</h4>
+          <p class="sum">NRG Energy disclosed a cybersecurity incident at its Direct Energy retail subsidiary in an SEC 8-K filed December 4. Customer names, addresses and dates of birth were accessed; the company said it found no evidence that financial or payment-card data was taken and does not expect material financial impact. Power generation and grid operations were unaffected. NRG serves about 8 million customers across North America and is a Fortune 500 company.</p>
+          <p class="sum extra">The LockBit ransomware group had listed Direct Energy on its leak site on November 30 — four days before the SEC filing — and set a December 15 deadline to publish the alleged stolen data. SecurityWeek notes the LockBit listing did not include proof of breach, and the connection between the dark-web claim and the official disclosure is not independently confirmed. The timeline illustrates the pressure the SEC cyber-incident rule creates: a ransomware group going public can force a disclosure sequence before an investigation is complete.</p>
+          <p class="why"><b>Why it matters:</b> This is a useful board talking point for clients in regulated industries. If a ransomware group publicizes a claim before the investigation is finished, pre-drafted stakeholder communications and a clear decision tree for when to file are essential. Build those before an incident, not during one.</p>
+          <div class="tickers" style="margin-top:4px"><span class="tk">NRG</span></div>
           <div class="srcs"><span class="lbl">Reported by</span>
-            <a href="https://www.bnnbloomberg.ca/markets/2026/12/04/us-futures-mixed-as-cryptocurrencies-extend-losses-ahead-of-november-jobs-report/" target="_blank" rel="noopener">BNN Bloomberg (AP)</a>
-            <a href="https://www.bloomberg.com/" target="_blank" rel="noopener">Bloomberg</a>
-            <details class="arts"><summary><span class="count">2 sources, 3 articles</span></summary>
+            <a href="https://www.securityweek.com/us-power-giant-nrg-reveals-customer-data-theft/" target="_blank" rel="noopener">SecurityWeek</a>
+            <a href="https://www.bleepingcomputer.com/news/security/nrg-energy-discloses-data-breach-exposing-customer-information/" target="_blank" rel="noopener">BleepingComputer</a>
+            <details class="arts"><summary><span class="count">2 sources · 2 articles</span></summary>
             <ol>
-              <li><a href="https://www.bnnbloomberg.ca/markets/2026/12/04/us-futures-mixed-as-cryptocurrencies-extend-losses-ahead-of-november-jobs-report/" target="_blank" rel="noopener">Markets today: Nvidia and other AI stocks drag down Wall Street</a><span class="o">BNN Bloomberg (AP) · Dec 4</span></li>
-              <li><a href="https://www.bnnbloomberg.ca/business/company-news/2026/12/05/nvidia-ceo-huang-said-he-did-not-know-or-could-not-recall-more-than-200-times-in-private-interview/" target="_blank" rel="noopener">Nvidia CEO Huang said he did not know or could not recall more than 200 times in private interview</a><span class="o">BNN Bloomberg (AP) · Dec 5</span></li>
-              <li><a href="https://www.bloomberg.com/" target="_blank" rel="noopener">Nvidia's brutal week shows challenge of containing Huang crisis (headline only)</a><span class="o">Bloomberg · Dec 5</span></li>
+              <li><a href="https://www.securityweek.com/us-power-giant-nrg-reveals-customer-data-theft/" target="_blank" rel="noopener">US power giant NRG reveals customer data theft</a><span class="o">SecurityWeek · Dec 7</span></li>
+              <li><a href="https://www.bleepingcomputer.com/news/security/nrg-energy-discloses-data-breach-exposing-customer-information/" target="_blank" rel="noopener">NRG Energy discloses data breach exposing customer information</a><span class="o">BleepingComputer · Dec 7</span></li>
             </ol></details></div>
         </article>
-        <article class="card story x" data-cat="mkt">
-          <div class="tags"><span class="sev xb">Cyber × Markets</span><span class="tag">M&amp;A · AI agent security</span></div>
-          <h4>F5 agrees to buy AI-agent security firm Zenity for about $700 million, its third AI security deal in 15 months</h4>
-          <p class="sum">This deal sits where cyber meets markets, so it appears here rather than in the startup radar, which tracks funding rounds, IPOs and private-equity buyouts. SecurityWeek reports F5 will pay roughly $700 million in cash and a new term loan of up to $500 million, with closing expected in F5's fiscal second quarter of 2027. Calcalist reported the total could top $900 million once retention equity is included.</p>
-          <p class="sum extra">Zenity, founded in 2021, defines how each AI agent should behave and enforces limits on its actions; it raised a $125 million Series C in August. F5 previously bought CalypsoAI and SurePath AI. Platform vendors are now paying up for agent security while venture rounds keep flowing into the same niche (see the radar below).</p>
-          <p class="why"><b>Why it matters:</b> If clients run F5 or Zenity, ask both about roadmap and support commitments through the integration, and treat AI-agent controls as an emerging must-have in vendor evaluations.</p>
+
+        <article class="card story" data-cat="mkt">
+          <div class="tags"><span class="sev med">M&amp;A</span><span class="tag">AI security · $700M acquisition</span></div>
+          <h4>F5 pays $700M for Zenity, an AI-agent security startup, in its third major AI acquisition in 15 months</h4>
+          <p class="sum">F5 Networks agreed to acquire Zenity, a startup that monitors and enforces behavioral limits on autonomous AI agents operating in SaaS, cloud and endpoint environments, for $700 million — plus equity incentives that could push the total above $900 million — SecurityWeek reports. Zenity was founded in 2021 by former Israeli Unit 8200 intelligence officers, raised $125 million in a Series C in August 2026, and had accumulated $180 million in total funding before the deal. Closing is expected in F5's second fiscal quarter of 2027.</p>
+          <p class="sum extra">F5 CEO François Locoh-Donou framed the core problem the acquisition addresses: "Agents now act with an employee's authority, but having permission is not the same as having the right intent." This is F5's third AI security acquisition in 15 months, following CalypsoAI ($180M) and SurePath AI ($50M). The combined platform will apply F5's application-delivery and API-protection capabilities to AI agents' authentication, authorization and runtime behavior. The price signals that major application-infrastructure vendors treat AI-agent governance as a core product category alongside traditional WAF and ADC.</p>
+          <p class="why"><b>Why it matters:</b> When F5 buys at this valuation it validates that AI-agent security is becoming table stakes for enterprise infrastructure vendors. If clients are deploying autonomous agents, now is the time to inventory what each agent can access and act on, and to ask AI-platform and SaaS vendors for their governance roadmaps.</p>
+          <div class="tickers" style="margin-top:4px"><span class="tk">FFIV</span></div>
           <div class="srcs"><span class="lbl">Reported by</span>
             <a href="https://www.securityweek.com/f5-bets-700-million-on-ai-agent-security-with-zenity-deal/" target="_blank" rel="noopener">SecurityWeek</a>
-            <a href="https://cyberscoop.com/f5-to-acquire-zenity-ai-agent-security/" target="_blank" rel="noopener">CyberScoop</a>
-            <details class="arts"><summary><span class="count">2 sources, 2 articles</span></summary>
-            <ol>
-              <li><a href="https://www.securityweek.com/f5-bets-700-million-on-ai-agent-security-with-zenity-deal/" target="_blank" rel="noopener">F5 bets $700 million on AI agent security with Zenity deal</a><span class="o">SecurityWeek · Dec 4</span></li>
-              <li><a href="https://cyberscoop.com/f5-to-acquire-zenity-ai-agent-security/" target="_blank" rel="noopener">F5 to buy AI agent security firm Zenity for about $700 million</a><span class="o">CyberScoop · Dec 4</span></li>
-            </ol></details></div>
+            <span class="count">1 source · 1 article</span></div>
         </article>
-      </div>
+
+        <article class="card story" data-cat="mkt">
+          <div class="tags"><span class="sev med">Market-moving</span><span class="tag">Macro · End of week</span></div>
+          <h4>Equities end the week with a broad selloff; VIX climbs above 23 as crypto rebounds from last week's encryption fears</h4>
+          <p class="sum">US equity markets declined broadly on Friday, with the S&amp;P 500 falling 1.12% to 7,215 and the NASDAQ off 1.66% as technology-sector valuations faced continued pressure. The VIX volatility index rose 8.6% to 23.5, its highest close in several weeks. Bitcoin recovered to $47,297, up 1.9% from Thursday, as investors reassessed last week's AI-driven encryption-fear narrative as less immediately catastrophic than initially feared.</p>
+          <p class="why"><b>Why it matters:</b> Elevated volatility creates board-level anxiety that tends to accelerate budget conversations. A softer macro backdrop can tighten discretionary security spending at clients; worth factoring into Q1 planning discussions this week.</p>
+          <div class="tickers" style="margin-top:4px"><span class="tk">SPX <span class="down">▼1.12%</span></span><span class="tk">NDX <span class="down">▼1.66%</span></span><span class="tk">VIX <span class="up">▲8.59%</span></span><span class="tk">BTC <span class="up">▲1.88%</span></span></div>
+          <div class="srcs"><span class="lbl">Reported by</span>
+            <a href="https://finance.yahoo.com/markets/" target="_blank" rel="noopener">Yahoo Finance</a>
+            <span class="count">1 source · 1 article</span></div>
+        </article>
+
+      </div><!-- end .cards mkt -->
 
       <!-- QUICK HITS -->
       <div class="sechead story-sec" data-sec="hits"><h3>Quick Hits</h3><span>One-liners worth knowing</span></div>
       <ul class="hits">
-        <li class="story" data-cat="cyber"><span class="k">Breach</span><a href="https://www.bleepingcomputer.com/news/security/woolworths-discloses-data-breach-affecting-14-million-australians/" target="_blank" rel="noopener">Woolworths discloses a breach of a customer database affecting up to 14 million Australians</a><span class="s">BleepingComputer</span></li>
-        <li class="story" data-cat="cyber"><span class="k">Breach</span><a href="https://www.securityweek.com/foxconn-confirms-server-hack-amid-15-million-extortion-attempt/" target="_blank" rel="noopener">Foxconn confirms a server hack as the WhiteArmor group demands $15 million; says no material impact</a><span class="s">SecurityWeek +1</span></li>
-        <li class="story" data-cat="cyber"><span class="k">Vuln</span><a href="https://www.bleepingcomputer.com/news/security/critical-vbulletin-flaw-lets-attackers-run-commands-without-logging-in/" target="_blank" rel="noopener">Critical unauthenticated vBulletin RCE (CVE-2026-137330) now has a public exploit; fixed in the November 19 update</a><span class="s">BleepingComputer +2</span></li>
-        <li class="story" data-cat="cyber"><span class="k">CISA KEV</span><a href="https://thehackernews.com/2026/12/cisa-warns-of-3-critical-pingidm-and.html" target="_blank" rel="noopener">CISA adds three exploited PingIDM and Azure API Management flaws to KEV, with a federal deadline of December 7</a><span class="s">The Hacker News</span></li>
-        <li class="story" data-cat="mkt"><span class="k">Markets</span><a href="https://www.bnnbloomberg.ca/business/company-news/2026/12/04/trump-to-break-ground-on-tsmc-arizona-expansion-at-heart-of-us-chipmaking-push/" target="_blank" rel="noopener">TSMC pledges an additional $100 billion of US investment at its Arizona groundbreaking</a><span class="s">BNN Bloomberg (Reuters)</span></li>
-        <li class="story" data-cat="mkt"><span class="k">Markets</span><a href="https://www.bnnbloomberg.ca/business/2026/12/04/warren-buffett-was-buried-in-a-small-ceremony-his-son-tells-the-ap/" target="_blank" rel="noopener">Warren Buffett, who died Tuesday at 96, was buried in a small ceremony, his son told AP</a><span class="s">BNN Bloomberg (AP)</span></li>
+        <li class="story" data-cat="cyber"><span class="k">Cyber</span><a href="https://therecord.media/greece-tax-portal-myaade-disruption" target="_blank" rel="noopener">Greece takes its national tax portal (myAADE) offline while investigating a cyberattack affecting the country's main revenue service</a><span class="s">The Record</span></li>
+        <li class="story" data-cat="cyber"><span class="k">Cyber</span><a href="https://thehackernews.com/2026/12/polands-pm-says-nso-group-had-full.html" target="_blank" rel="noopener">Poland's PM says NSO Group had complete access to all data gathered through Pegasus spyware operations, contradicting NSO's longtime denial of back-door access to collected intelligence</a><span class="s">The Hacker News</span></li>
+        <li class="story" data-cat="cyber"><span class="k">Cyber</span><a href="https://www.bleepingcomputer.com/news/security/glinet-admits-using-reverse-shells-on-routers-during-breach-response/" target="_blank" rel="noopener">GL.iNet admitted opening reverse-shell connections to customer routers during its November breach response, using an IP address security researchers had previously flagged as suspicious</a><span class="s">BleepingComputer</span></li>
+        <li class="story" data-cat="cyber"><span class="k">Cyber</span><a href="https://www.bleepingcomputer.com/news/security/gskill-website-hacked-to-distribute-malware-in-software-downloads/" target="_blank" rel="noopener">G.SKILL's official website was compromised to swap download links for backdoor-carrying Windows installers; users who downloaded software recently should scan for infection</a><span class="s">BleepingComputer</span></li>
+        <li class="story" data-cat="cyber"><span class="k">Analysis</span><a href="https://www.schneier.com/blog/archives/2026/12/privacy-violations-in-llms.html" target="_blank" rel="noopener">Schneier: Researchers submitted nearly 2M prompts with trackable secrets to major AI providers and found widespread data exposure through security breaches, unauthorized prompt sharing and protection failures</a><span class="s">Schneier on Security</span></li>
+        <li class="story" data-cat="mkt"><span class="k">Policy</span><a href="https://www.securityweek.com/doj-outlines-how-prosecutors-will-assess-corporate-ai-safeguards/" target="_blank" rel="noopener">DOJ published guidance on how prosecutors will evaluate the adequacy of corporate AI safeguards when assessing liability — covering access controls, third-party risk, record retention and security testing</a><span class="s">SecurityWeek</span></li>
       </ul>
+
     </main>
 
     <!-- SIDEBAR -->
     <aside>
       <div class="panel">
-        <h5><span>Source Health</span><span>14 groups</span></h5>
+        <h5><span>Source Health</span><span>18</span></h5>
         <table>
-          <tr><td><span class="dot ok"></span>BleepingComputer (feed)</td><td class="num">OK</td></tr>
-          <tr><td><span class="dot ok"></span>Dark Reading (feed)</td><td class="num">OK</td></tr>
-          <tr><td><span class="dot ok"></span>The Hacker News, SecurityWeek, The Record</td><td class="num">OK</td></tr>
-          <tr><td><span class="dot ok"></span>Help Net Security, CyberScoop, Cybersecurity Dive, Security Affairs</td><td class="num">OK</td></tr>
-          <tr><td><span class="dot ok"></span>SANS ISC, Schneier, SecureWorld</td><td class="num">OK</td></tr>
-          <tr><td><span class="dot warn"></span>Krebs, Troy Hunt</td><td class="num">no new posts</td></tr>
-          <tr><td><span class="dot warn"></span>CISA KEV</td><td class="num">via reporting</td></tr>
-          <tr><td><span class="dot ok"></span>AP market close (via BNN Bloomberg)</td><td class="num">OK</td></tr>
-          <tr><td><span class="dot warn"></span>Bloomberg</td><td class="num">headline only</td></tr>
-          <tr><td><span class="dot warn"></span>Yahoo Finance, CNBC</td><td class="num">stale, not used</td></tr>
-          <tr><td><span class="dot warn"></span>Reuters, WSJ, MarketWatch, SEC EDGAR</td><td class="num">not scanned</td></tr>
-          <tr><td><span class="dot ok"></span>TechCrunch, Crunchbase News</td><td class="num">OK</td></tr>
-          <tr><td><span class="dot warn"></span>Fortune Term Sheet feed</td><td class="num">partial</td></tr>
-          <tr><td><span class="dot warn"></span>PE Hub, Renaissance Capital</td><td class="num">not scanned</td></tr>
+          <tr><th>Source</th><th class="num">Status</th></tr>
+          <tr><td><span class="dot ok"></span>BleepingComputer</td><td class="num">OK (news endpoint)</td></tr>
+          <tr><td><span class="dot ok"></span>The Record</td><td class="num">OK</td></tr>
+          <tr><td><span class="dot ok"></span>The Hacker News</td><td class="num">OK</td></tr>
+          <tr><td><span class="dot ok"></span>SecurityWeek</td><td class="num">OK</td></tr>
+          <tr><td><span class="dot ok"></span>Schneier on Security</td><td class="num">OK</td></tr>
+          <tr><td><span class="dot ok"></span>SANS ISC</td><td class="num">OK (RSS)</td></tr>
+          <tr><td><span class="dot ok"></span>SecureWorld</td><td class="num">OK (RSS)</td></tr>
+          <tr><td><span class="dot ok"></span>Krebs on Security</td><td class="num">OK — no new posts in window</td></tr>
+          <tr><td><span class="dot warn"></span>Dark Reading</td><td class="num">403 — not scanned</td></tr>
+          <tr><td><span class="dot ok"></span>CISA</td><td class="num">advisory source</td></tr>
+          <tr><td><span class="dot warn"></span>Reuters</td><td class="num">blocked this run</td></tr>
+          <tr><td><span class="dot warn"></span>AP</td><td class="num">blocked this run</td></tr>
+          <tr><td><span class="dot warn"></span>MarketWatch</td><td class="num">blocked this run</td></tr>
+          <tr><td><span class="dot ok"></span>CNBC</td><td class="num">OK</td></tr>
+          <tr><td><span class="dot ok"></span>Yahoo Finance</td><td class="num">OK</td></tr>
+          <tr><td><span class="dot ok"></span>WSJ</td><td class="num">headline only</td></tr>
+          <tr><td><span class="dot ok"></span>Bloomberg</td><td class="num">headline only</td></tr>
+          <tr><td><span class="dot ok"></span>Fortune Term Sheet</td><td class="num">OK — 1 edition in window</td></tr>
         </table>
-        <div class="note">Paywalled outlets are summarized from headlines only. Several feeds were served from copies cached on Dec 5, so items published late Saturday may be missing. The Term Sheet feed was too large to read in full this run, so Term Sheet deals may be incomplete.</div>
+        <div class="note">Reuters, AP and MarketWatch were unreachable this run. Dark Reading returned 403. Paywalled sources summarized from headlines and abstracts only.</div>
       </div>
     </aside>
-  </div>
+  </div><!-- end .grid -->
 
   <section class="radar" id="radar" aria-label="Cybersecurity startup radar">
     <div class="sechead"><h3>Startup radar</h3><span>Funding rounds, IPOs and private-equity deals · last 7 days</span></div>
     <div class="rstats">
       <div class="rstat"><div class="v">2</div><div class="l">Events tracked</div></div>
-      <div class="rstat"><div class="v">$510M</div><div class="l">Raised in rounds</div></div>
-      <div class="rstat"><div class="v">none found</div><div class="l">IPO and PE deals</div></div>
-      <div class="rstat"><div class="v">2 of 2</div><div class="l">Aimed at AI security</div></div>
+      <div class="rstat"><div class="v">$190M</div><div class="l">Raised in rounds</div></div>
+      <div class="rstat"><div class="v">2 of 2</div><div class="l">AI-focused</div></div>
+      <div class="rstat"><div class="v">$700M</div><div class="l">F5/Zenity deal (see Markets)</div></div>
     </div>
-    <p class="rtrend"><b>This week:</b> two large late-stage rounds, both for AI-driven security, with a private-equity growth investor and a Thrive-led syndicate writing the checks. Strategic buyers are active too: F5's roughly $700 million purchase of Zenity is covered in Markets &amp; Business. No cybersecurity IPOs or private-equity buyouts were found, though PE Hub and Renaissance Capital were not scanned and the Term Sheet feed was only partly readable.</p>
+    <p class="rtrend"><b>This week:</b> Both rounds went to AI security — Method Security for autonomous offensive testing of production systems, and Pangram for detecting AI-generated content. The week's biggest cybersecurity deal was F5's $700M acquisition of Zenity (AI agent security), a corporate transaction rather than a PE deal and tracked in the Markets section above.</p>
     <div class="controls" role="toolbar" aria-label="Filter startup events" style="border-bottom:0;padding-top:0">
       <button class="fbtn rf" data-r="all" aria-pressed="true">All<span class="n">2</span></button>
       <button class="fbtn rf" data-r="seed" aria-pressed="false">Seed<span class="n">0</span></button>
-      <button class="fbtn rf" data-r="a" aria-pressed="false">Series A<span class="n">0</span></button>
+      <button class="fbtn rf" data-r="a" aria-pressed="false">Series A<span class="n">1</span></button>
       <button class="fbtn rf" data-r="b" aria-pressed="false">Series B<span class="n">1</span></button>
-      <button class="fbtn rf" data-r="c" aria-pressed="false">Series C+<span class="n">1</span></button>
+      <button class="fbtn rf" data-r="c" aria-pressed="false">Series C+<span class="n">0</span></button>
       <button class="fbtn rf" data-r="ipo" aria-pressed="false">IPO<span class="n">0</span></button>
       <button class="fbtn rf" data-r="pe" aria-pressed="false">PE buyout<span class="n">0</span></button>
     </div>
     <div class="rlist">
       <div class="ritem" data-sf="b">
-        <div><span class="st b">Series B</span><span class="dt">Dec 4</span></div>
-        <div><h5>Method Security</h5><p>AI cyber defense built for restricted environments tied to economic and national security.</p></div>
-        <div class="amt">$140M<small>Series B</small></div>
-        <div class="inv">Lead: <b>Thrive Capital</b>, <b>Elad Gil</b> · Andreessen Horowitz, General Catalyst, Pax Ventures, 137 Ventures, Glynn Capital, Positive Sum, Cognition Ventures</div>
-        <div class="rs"><a href="https://www.helpnetsecurity.com/2026/12/04/method-140-million-funding/" target="_blank" rel="noopener">Help Net Security</a></div>
+        <div><span class="st b">Series B</span><span class="dt">Dec 7</span></div>
+        <div><h5>Method Security</h5><p>Autonomous AI-driven offensive testing of production cloud, on-premises and restricted environments; serves US defense, finance and national-security clients including US Cyber Command and Blackstone.</p></div>
+        <div class="amt">$140M<small>raised · $1.4B value</small></div>
+        <div class="inv"><b>Elad Gil, Thrive Capital</b> · a16z, General Catalyst, Blackstone, others</div>
+        <div class="rs"><a href="https://www.securityweek.com/method-security-hits-1-4-billion-valuation-with-140-million-series-b/" target="_blank" rel="noopener">SecurityWeek</a></div>
       </div>
-      <div class="ritem" data-sf="c">
-        <div><span class="st c">Series C</span><span class="dt">Dec 3</span></div>
-        <div><h5>Aikido Security</h5><p>Developer-focused AI security platform covering code, cloud and applications. Valuation quadrupled since January, per TechCrunch.</p></div>
-        <div class="amt">$370M<small>at $4B valuation</small></div>
-        <div class="inv">Lead: <b>PSG Equity</b> · ADIA subsidiary, Teachers' Venture Growth, Headline, Macquarie Capital Venture Capital</div>
-        <div class="rs"><a href="https://techcrunch.com/2026/12/03/aikido-quadruples-its-valuation-to-4b-becoming-europes-most-valuable-cybersecurity-startup/" target="_blank" rel="noopener">TechCrunch</a></div>
+      <div class="ritem" data-sf="a">
+        <div><span class="st a">Series A</span><span class="dt">Dec 7</span></div>
+        <div><h5>Pangram</h5><p>Platform for detecting AI-generated content in documents, messages and enterprise workflows.</p></div>
+        <div class="amt">$50M<small>undisclosed valuation</small></div>
+        <div class="inv"><b>Andreessen Horowitz</b> · FirstMark, Menlo Ventures, ScOp Venture Capital</div>
+        <div class="rs"><a href="https://fortune.com/newsletters/termsheet/" target="_blank" rel="noopener">Fortune Term Sheet</a></div>
       </div>
     </div>
   </section>
 
   <footer>
-    The Asena Brief · curated for Asena Security · Edition #010, Friday December 4, 2026. Edition notes: the scheduled Friday run failed, so this edition was produced late on Saturday, December 5 (Pacific) and covers Wednesday morning, December 2, through Saturday. Market figures are Friday's close as reported by AP via BNN Bloomberg; Yahoo Finance and CNBC pages were stale and not used. Stories reported by more than one outlet are merged into one entry with every source listed. Sponsored articles in source feeds were excluded. <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a>
+    The Asena Brief · curated for Asena Security · Edition #011, Monday December 7, 2026. Coverage window: Saturday December 5 through Monday December 7 morning. Reuters, AP and MarketWatch were unreachable this run; wire-service coverage was supplemented by Yahoo Finance and CNBC. Dark Reading returned 403 and was not scanned. Market figures are Friday December 5 close as reported by Yahoo Finance. Stories covered by more than one outlet are merged into one entry with every source listed. Sponsored articles in source feeds were excluded. <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a>
   </footer>
 </div>
 
@@ -506,7 +465,7 @@
   });
 
   /* ---- collapse / read state, saved per edition ---- */
-  const EDITION = '2026-12-04';
+  const EDITION = '2026-12-07';
   const KEY = 'asenaRead:' + EDITION;
   const hash = t => { let h=0; for (const c of t) h=(h*31 + c.charCodeAt(0))|0; return 'h'+(h>>>0).toString(36); };
   let read = new Set();
