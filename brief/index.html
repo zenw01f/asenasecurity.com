@@ -181,17 +181,10 @@
 
 <!-- MARKET TAPE -->
 <div class="tape"><div class="wrap">
-  <span><b>S&amp;P 500</b>6,974.08 <span class="up">▲1.17%</span></span>
-  <span><b>NASDAQ</b>23,448.50 <span class="up">▲1.48%</span></span>
-  <span><b>DOW</b>47,916.42 <span class="up">▲0.43%</span></span>
-  <span><b>RUSSELL 2000</b>2,606.77 <span class="up">▲0.82%</span></span>
-  <span><b>VIX</b>23.77 <span class="down">▼6.42%</span></span>
-  <span><b>US10Y</b>4.89% <span class="up">▲6bp</span></span>
-  <span><b>WTI</b>79.99 <span class="up">▲2.11%</span></span>
-  <span><b>GOLD</b>3,699.60 <span class="up">▲1.67%</span></span>
-  <span><b>CYBER ETF (CIBR)</b>108.51 <span class="up">▲1.63%</span></span>
-  <span><b>BTC</b>45,029 <span class="up">▲0.74%</span></span>
-  <span class="stamp">Yahoo Finance · Dec 16 close</span>
+  <span><b>S&amp;P 500</b>Wed <span class="up">▲1.2%</span></span>
+  <span><b>MICRON</b>Wed <span class="up">▲~8%</span></span>
+  <span><b>BANK ETF (KBE)</b>Wed <span class="up">▲0.66%</span></span>
+  <span class="stamp">Wednesday Dec 16 moves as reported by CNBC · index levels unavailable this run</span>
 </div></div>
 
 <div class="wrap">
@@ -201,17 +194,17 @@
     <h1 class="title">The Asena Brief</h1>
     <div class="kicker">Cyber &nbsp;·&nbsp; Markets &nbsp;·&nbsp; Where they collide</div>
     <div class="mastmeta">
-      <span><strong>Wednesday, December 16, 2026</strong> · Edition #015</span>
-      <span><strong>39</strong> articles from <strong>9</strong> sources, merged into <strong>14</strong> stories</span>
+      <span><strong>Thursday, December 17, 2026</strong> · Edition #016</span>
+      <span><strong>22</strong> articles from <strong>7</strong> sources, merged into <strong>13</strong> stories</span>
       <span>Next edition: Mon, Wed, Fri · 6:00 AM PT</span>
     </div>
   </header>
 
   <!-- CONTROLS -->
   <div class="controls" role="toolbar" aria-label="Filter stories">
-    <button class="fbtn" data-f="all" aria-pressed="true">All<span class="n">14</span></button>
+    <button class="fbtn" data-f="all" aria-pressed="true">All<span class="n">13</span></button>
     <button class="fbtn" data-f="cyber" aria-pressed="false">Cyber<span class="n">9</span></button>
-    <button class="fbtn" data-f="mkt" aria-pressed="false">Markets<span class="n">5</span></button>
+    <button class="fbtn" data-f="mkt" aria-pressed="false">Markets<span class="n">4</span></button>
     <span class="spacer"></span>
     <span class="readcount" id="readcount">0 read</span>
     <button class="fbtn" id="hideread" aria-pressed="false">Hide read</button>
@@ -225,31 +218,24 @@
 
       <!-- LEAD STORY -->
       <article class="lead story" data-cat="cyber">
-        <div class="tags"><span class="sev xb">Lead story</span><span class="sev crit">Critical</span><span class="tag">Ransomware · KEV · Worm</span></div>
-        <h2>NemesIIS goes from break-in to ransomware: a self-spreading worm, sub-minute encryptions and a security vendor among the victims</h2>
-        <p class="dek">A week after Microsoft's December fix, the critical ASP.NET/IIS flaw is being used by ransomware crews, cryptominers and automated AI attack tools at the same time.</p>
+        <div class="tags"><span class="sev xb">Lead story</span><span class="sev crit">Critical</span><span class="tag">Government breach · NemesIIS campaign</span></div>
+        <h2>Hackers breach a Justice Department emergency-alert system as the NemesIIS campaign reaches federal targets</h2>
+        <p class="dek">Staff phone numbers and text messages may have been copied from a legacy system the department was already retiring; it is now offline.</p>
         <div class="body">
-          <p>CVE-2026-142748, nicknamed NemesIIS (CVSS 9.8), lets an attacker run code on Microsoft IIS servers running classic ASP.NET without credentials or user interaction. The Record reports that ransomware groups including Weaxor and Sorry are now using it, with one intrusion documented by ThreatDown reaching ransomware deployment in under a minute. Huntress counts at least 3,700 exploited servers across roughly 3,300 organizations, mostly small and mid-sized and about two-thirds in the U.S., and CISA has flagged the bug as used in ransomware campaigns.</p>
-          <p>The Hacker News, citing ESET, describes a worm dubbed "NemesIIS Autohunt" that scans random country ranges on ports 80 and 443 and exploits vulnerable hosts on its own, sometimes dropping a Monero miner. Microsoft says the loader creates SYSTEM scheduled tasks named WinDefUpd and WinDefUpdBoot and tries to add Defender exclusions. Victims named this week include Etherscan, which said some servers were breached, and Trend Micro, which SecurityWeek reports lost partner-portal credentials and contact details from an IIS server.</p>
-          <p>Krebs on Security ties much of the speed to ARTEX, an AI-driven autonomous attack framework whose forks still circulate after its developer pulled the code. He cites Censys finding nearly 1.5 million internet-facing Microsoft servers exposed to the flaw, and reports that web shells were planted on dozens of U.S. government servers within hours. Dark Reading also reports attacks on U.S. agencies tied to the same tooling.</p>
+          <p>The Hacker News reports that attackers got into a legacy U.S. Justice Department system used to send emergency alerts to federal personnel. The department says the system was being decommissioned and has taken it offline. Gambit Security spotted the intrusion through logs the attackers left behind on a server running ARTEX, the easy-to-use AI attack platform. Files holding employee phone numbers and text messages are believed to have been copied on December 10. The DOJ has not confirmed what was taken or how many people are affected.</p>
+          <p>SecurityWeek, citing reports, says the entry point was NemesIIS, the unauthenticated remote-code-execution flaw in IIS and classic ASP.NET that drove last edition's lead, and that backups of eight databases were stolen. The Hacker News is more cautious: it says the exact flaw used against the alert system has not been publicly identified. Infrawatch has tied the wider campaign to a Chinese-speaking actor using ARTEX and found web shells on 81 U.S. government servers, but no public account links that actor to the DOJ break-in.</p>
+          <p>Krebs on Security framed the bigger trend on Tuesday: tools like ARTEX are driving a wave of breaches by finding forgotten, neglected systems rather than by using zero-days. A legacy alert server waiting to be retired fits that pattern.</p>
         </div>
-        <p class="why" style="margin-top:12px"><b>Why it matters:</b> Treat any internet-facing IIS server left unpatched after December 8 as possibly compromised. Patch, then hunt for web shells and the named scheduled tasks, keep IIS logs, rotate machine keys and credentials stored on the host, and remove public exposure that isn't needed. Ask managed providers and vendors with partner portals to confirm they have done the same.</p>
-        <div class="tickers" style="margin-top:10px"><span class="tk">MSFT</span><span class="tk">4704.T (Trend Micro)</span></div>
+        <p class="why" style="margin-top:12px"><b>Why it matters:</b> Systems "being decommissioned" are often the least watched and the easiest to reach. Inventory every internet-facing IIS and ASP.NET host, including ones scheduled for retirement. Apply Microsoft's December 8 .NET Framework and December 10 Windows/IIS updates, reboot, and rotate machine keys anywhere compromise is possible.</p>
         <div class="srcs"><span class="lbl">Reported by</span>
-          <a href="https://therecord.media/cisa-researchers-warn-of-ransomware-gangs-exploiting-nemesIIS" target="_blank" rel="noopener">The Record</a>
-          <a href="https://thehackernews.com/2026/12/self-spreading-worm-exploits-critical.html" target="_blank" rel="noopener">The Hacker News<sup>2</sup></a>
+          <a href="https://thehackernews.com/2026/12/hackers-breach-us-justice-department.html" target="_blank" rel="noopener">The Hacker News</a>
+          <a href="https://www.securityweek.com/us-justice-department-reportedly-hacked-via-nemesiis-vulnerability/" target="_blank" rel="noopener">SecurityWeek</a>
           <a href="https://krebsonsecurity.com/2026/12/ai-attack-tools-are-making-margin-calls-on-tech-debt/" target="_blank" rel="noopener">Krebs on Security</a>
-          <a href="https://www.securityweek.com/trend-micro-hacked-via-nemesiis-vulnerability/" target="_blank" rel="noopener">SecurityWeek</a>
-          <a href="https://www.darkreading.com/vulnerabilities-threats/self-spreading-nemesiis-worm-vulnerable-servers" target="_blank" rel="noopener">Dark Reading<sup>2</sup></a>
-          <details class="arts"><summary><span class="count">5 sources · 7 articles</span></summary>
+          <details class="arts"><summary><span class="count">3 sources · 3 articles</span></summary>
             <ol>
-              <li><a href="https://www.darkreading.com/cyberattacks-data-breaches/us-government-agencies-hit-nemesiis-attacks" target="_blank" rel="noopener">US Government Agencies Hit by AI-Driven NemesIIS Attacks</a><span class="o">Dark Reading · Dec 14</span></li>
-              <li><a href="https://thehackernews.com/2026/12/etherscan-says-attackers-exploited.html" target="_blank" rel="noopener">Etherscan Says Attackers Exploited ASP.NET and IIS Flaws to Breach Some Servers</a><span class="o">The Hacker News · Dec 14</span></li>
-              <li><a href="https://thehackernews.com/2026/12/self-spreading-worm-exploits-critical.html" target="_blank" rel="noopener">Self-Spreading Worm Exploits Critical ASP.NET RCE Flaw to Infect Microsoft IIS Servers</a><span class="o">The Hacker News · Dec 15</span></li>
-              <li><a href="https://www.darkreading.com/vulnerabilities-threats/self-spreading-nemesiis-worm-vulnerable-servers" target="_blank" rel="noopener">Self-Spreading NemesIIS Worm Targeting Vulnerable Servers</a><span class="o">Dark Reading · Dec 15</span></li>
-              <li><a href="https://krebsonsecurity.com/2026/12/ai-attack-tools-are-making-margin-calls-on-tech-debt/" target="_blank" rel="noopener">AI Attack Tools are Making Margin Calls on Tech Debt</a><span class="o">Krebs on Security · Dec 15</span></li>
-              <li><a href="https://www.securityweek.com/trend-micro-hacked-via-nemesiis-vulnerability/" target="_blank" rel="noopener">Trend Micro Hacked via NemesIIS Vulnerability</a><span class="o">SecurityWeek · Dec 16</span></li>
-              <li><a href="https://therecord.media/cisa-researchers-warn-of-ransomware-gangs-exploiting-nemesIIS" target="_blank" rel="noopener">CISA, cyber researchers warn of ransomware gangs using 'NemesIIS' bug</a><span class="o">The Record · Dec 16</span></li>
+              <li><a href="https://krebsonsecurity.com/2026/12/ai-attack-tools-are-making-margin-calls-on-tech-debt/" target="_blank" rel="noopener">AI Attack Tools are Making Margin Calls on Tech Debt</a><span class="o">Krebs on Security · Dec 16, 03:00 UTC</span></li>
+              <li><a href="https://thehackernews.com/2026/12/hackers-breach-us-justice-department.html" target="_blank" rel="noopener">Hackers Breach U.S. Justice Department Emergency Alert System Using AI-Assisted Attack Tools</a><span class="o">The Hacker News · Dec 17, 08:01 UTC</span></li>
+              <li><a href="https://www.securityweek.com/us-justice-department-reportedly-hacked-via-nemesiis-vulnerability/" target="_blank" rel="noopener">US Justice Department Reportedly Hacked via NemesIIS Vulnerability</a><span class="o">SecurityWeek · Dec 17, 12:34 UTC</span></li>
             </ol></details>
         </div>
       </article>
@@ -258,89 +244,55 @@
       <div class="sechead story-sec" data-sec="cyber"><h3>Cybersecurity</h3><span>Threats, vulnerabilities, breaches</span></div>
       <div class="cards">
         <article class="card story" data-cat="cyber">
-          <div class="tags"><span class="sev crit">Critical</span><span class="tag">Edge devices · KEV</span></div>
-          <h4>Cisco confirms a CVSS 10.0 firewall VPN flaw was exploited before disclosure, as FortiWeb attacks begin and CISA adds 22 bugs to KEV</h4>
-          <p class="sum">Cisco disclosed CVE-2026-131524 in the VPN web server of its ASA and FTD firewalls, which lets an unauthenticated attacker run code as root or crash the device. The Hacker News reports that Cisco learned of exploitation in November, that the fix actually shipped in a September hardening release, and that the advisory only appeared on December 15. More than 130 ASA and 60 FTD releases are listed as affected, and there is no workaround.</p>
-          <p class="sum extra">Separately, SecurityWeek reports attackers are exploiting a recently patched FortiWeb flaw (CVE-2026-142383) to create admin accounts, steal TLS keys and credentials, and move deeper into networks. CISA added both to its Known Exploited Vulnerabilities catalog on December 16 in a batch of 22 entries that also includes F5 BIG-IP, Veeam Service Provider Console, Grafana, Apache Tomcat and Zyxel firewall bugs.</p>
-          <p class="why"><b>Why it matters:</b> Confirm firewall and WAF firmware versions directly rather than trusting patch-cycle reports, since Cisco's fix predates its advisory. Where devices ran vulnerable builds after November, review admin accounts and rotate VPN and TLS secrets. Scan the full 22-entry KEV list against your asset inventory.</p>
-          <div class="tickers"><span class="tk">CSCO</span><span class="tk">FTNT</span></div>
+          <div class="tags"><span class="sev crit">Critical</span><span class="tag">Exploited · KEV</span></div>
+          <h4>Barracuda email gateways and Drupal sites are under active attack, and CISA adds both flaws to KEV</h4>
+          <p class="sum">Attackers are exploiting CVE-2026-151754 (CVSS 4.0 score 9.2) in Barracuda's Email Security Gateway, a command-injection bug in a mail-log web component that skips the login check. According to The Hacker News, Barracuda has seen it used against "a limited number" of appliances to gain root, plant persistent files and wipe log entries. Mandiant disclosed the flaw. Firmware before 9.4.0.033 is affected; 9.1 and older get no patch and must upgrade.</p>
+          <p class="sum extra">Separately, Drupal's security team says CVE-2026-154269, a critical access-check flaw in core's JSON:API module, is being exploited to read restricted site data without logging in. Fixed releases are 12.0.1, 11.5.1 and 11.4.15, plus a one-off 10.6.24 for end-of-life Drupal 10; sites that cannot patch can uninstall the module. CISA added both CVEs to its Known Exploited Vulnerabilities list on December 17.</p>
+          <p class="why"><b>Why it matters:</b> On the Barracuda units, patching does not evict an intruder. Look for unexpected files, scheduled tasks and gaps in the logs, and limit the web interface to trusted networks. Drupal sites that expose JSON:API should be patched today.</p>
           <div class="srcs"><span class="lbl">Reported by</span>
-            <a href="https://thehackernews.com/2026/12/cisco-discloses-actively-exploited-cvss.html" target="_blank" rel="noopener">The Hacker News</a>
-            <a href="https://www.securityweek.com/recently-patched-fortiweb-vulnerability-comes-under-attack/" target="_blank" rel="noopener">SecurityWeek</a>
-            <a href="https://www.cisa.gov/news-events/alerts/2026/12/16/cisa-adds-22-known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener">CISA</a>
-            <details class="arts"><summary><span class="count">3 sources · 3 articles</span></summary>
-            <ol>
-              <li><a href="https://thehackernews.com/2026/12/cisco-discloses-actively-exploited-cvss.html" target="_blank" rel="noopener">Cisco Discloses Actively Exploited CVSS 10.0 VPN RCE Flaw in ASA and FTD Firewalls</a><span class="o">The Hacker News · Dec 16</span></li>
-              <li><a href="https://www.securityweek.com/recently-patched-fortiweb-vulnerability-comes-under-attack/" target="_blank" rel="noopener">Recently Patched FortiWeb Vulnerability Comes Under Attack</a><span class="o">SecurityWeek · Dec 16</span></li>
-              <li><a href="https://www.cisa.gov/news-events/alerts/2026/12/16/cisa-adds-22-known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener">CISA Adds 22 Known Exploited Vulnerabilities to Catalog</a><span class="o">CISA · Dec 16</span></li>
-            </ol></details></div>
-        </article>
-        <article class="card story" data-cat="cyber">
-          <div class="tags"><span class="sev crit">Critical</span><span class="tag">Enterprise apps · KEV</span></div>
-          <h4>SAP NetWeaver max-severity bug, VMware vCenter and ONLYOFFICE flaws all confirmed exploited</h4>
-          <p class="sum">Both SecurityWeek and The Hacker News report that attackers are exploiting CVE-2026-120017, a CVSS 10.0 missing-authentication flaw in SAP NetWeaver that SAP has already patched. Citing Onapsis, The Hacker News says the attacks go after privileged accounts, and SecurityWeek says an unauthenticated attacker could fully compromise an affected system. CISA added it to KEV on December 16.</p>
-          <p class="sum extra">CISA also flagged a critical VMware vCenter flaw (CVE-2026-123903, CVSS 9.8) and an ONLYOFFICE flaw exploited as a zero-day that allows unauthenticated command execution. SecurityWeek reports one actor copied public proof-of-concept code and began hitting vCenter on November 29, five days after disclosure, in what it describes as an AI-assisted attack.</p>
-          <p class="why"><b>Why it matters:</b> These systems hold finance, virtualization and document data, and the window from disclosure to exploitation is now days. Make sure ERP and hypervisor patching isn't stuck behind quarterly change windows, and keep vCenter management interfaces off the internet.</p>
-          <div class="tickers"><span class="tk">SAP</span><span class="tk">AVGO</span></div>
-          <div class="srcs"><span class="lbl">Reported by</span>
-            <a href="https://www.securityweek.com/max-severity-sap-netweaver-vulnerability-exploited-in-attacks/" target="_blank" rel="noopener">SecurityWeek<sup>3</sup></a>
-            <a href="https://thehackernews.com/2026/12/hackers-exploit-cvss-100-sap-netweaver.html" target="_blank" rel="noopener">The Hacker News<sup>2</sup></a>
-            <details class="arts"><summary><span class="count">2 sources · 5 articles</span></summary>
-            <ol>
-              <li><a href="https://www.securityweek.com/critical-vmware-vcenter-flaw-exploited-in-ai-assisted-attack/" target="_blank" rel="noopener">Critical VMware vCenter Flaw Exploited in AI-Assisted Attack</a><span class="o">SecurityWeek · Dec 16</span></li>
-              <li><a href="https://www.securityweek.com/cisa-urges-immediate-patching-of-onlyoffice-flaw-exploited-as-zero-day/" target="_blank" rel="noopener">CISA Urges Immediate Patching of OnlyOffice Flaw Exploited as Zero-Day</a><span class="o">SecurityWeek · Dec 16</span></li>
-              <li><a href="https://thehackernews.com/2026/12/cisa-flags-critical-vmware-vcenter-and.html" target="_blank" rel="noopener">CISA Flags Critical VMware vCenter and ONLYOFFICE Flaws Exploited in Real-World Attacks</a><span class="o">The Hacker News · Dec 16</span></li>
-              <li><a href="https://www.securityweek.com/max-severity-sap-netweaver-vulnerability-exploited-in-attacks/" target="_blank" rel="noopener">Max-Severity SAP NetWeaver Vulnerability Exploited in Attacks</a><span class="o">SecurityWeek · Dec 16</span></li>
-              <li><a href="https://thehackernews.com/2026/12/hackers-exploit-cvss-100-sap-netweaver.html" target="_blank" rel="noopener">Hackers Exploit CVSS 10.0 SAP NetWeaver Flaw to Target Privileged Accounts</a><span class="o">The Hacker News · Dec 16</span></li>
-            </ol></details></div>
-        </article>
-        <article class="card story" data-cat="cyber">
-          <div class="tags"><span class="sev high">High</span><span class="tag">Supply chain · CI/CD</span></div>
-          <h4>CI pipelines under siege: Redis, Julia and Bex lose build secrets, and a Shai-Hulud variant targets AI coding agents</h4>
-          <p class="sum">The Hacker News reports that an attacker used stolen GitHub tokens to push 26 secret-dumping workflows to nine Redis repositories in about 15 minutes, two of which reached the key that signs Redis's APT package indexes. Redis says backup data from 26 entry-level customer databases was taken but no tampered packages have been found. The Julia language project separately lost AWS keys, PyPI tokens and other CI secrets, which it traced to a sealing key reused after an earlier compromise.</p>
-          <p class="sum extra">In a third case, malicious commits to the open-source Bex deployment tool altered its log redactor so production secrets printed into public GitHub Actions logs. Dark Reading reports a new Shai-Hulud worm variant that goes after AI coding-agent configuration files and has hit more than 400 repositories. The common thread is that build pipelines now hold production-grade credentials with far less protection than production itself.</p>
-          <p class="why"><b>Why it matters:</b> Treat CI/CD tokens and workflow permissions as privileged identities: short-lived credentials, branch protection that blocks direct pushes, and alerts on new workflow files. If you install Redis from its APT repo, watch for key-rotation guidance.</p>
-          <div class="srcs"><span class="lbl">Reported by</span>
-            <a href="https://thehackernews.com/2026/12/two-redis-engineers-github-accounts.html" target="_blank" rel="noopener">The Hacker News<sup>3</sup></a>
-            <a href="https://www.darkreading.com/cyberattacks-data-breaches/shai-hulud-returns-targeting-ai-agents" target="_blank" rel="noopener">Dark Reading</a>
-            <details class="arts"><summary><span class="count">2 sources · 4 articles</span></summary>
-            <ol>
-              <li><a href="https://www.darkreading.com/cyberattacks-data-breaches/shai-hulud-returns-targeting-ai-agents" target="_blank" rel="noopener">Shai-Hulud Returns, This Time Targeting AI Agents</a><span class="o">Dark Reading · Dec 14</span></li>
-              <li><a href="https://thehackernews.com/2026/12/bex-supply-chain-attack-dumps.html" target="_blank" rel="noopener">Bex Supply Chain Attack Dumps Production Secrets Into Public GitHub Actions Logs</a><span class="o">The Hacker News · Dec 15</span></li>
-              <li><a href="https://thehackernews.com/2026/12/two-redis-engineers-github-accounts.html" target="_blank" rel="noopener">Two Redis Engineers' GitHub Accounts Hijacked in Attack Targeting Linux Package-Signing Key</a><span class="o">The Hacker News · Dec 16</span></li>
-              <li><a href="https://thehackernews.com/2026/12/hackers-breach-julia-programming.html" target="_blank" rel="noopener">Hackers Breach Julia Programming Language CI Systems, Steal AWS Keys and PyPI Tokens</a><span class="o">The Hacker News · Dec 16</span></li>
-            </ol></details></div>
-        </article>
-        <article class="card story" data-cat="cyber">
-          <div class="tags"><span class="sev high">High</span><span class="tag">Public sector · Disruption</span></div>
-          <h4>Omaha and Douglas County close offices after a cyberattack, as several states' unemployment portals come under attack</h4>
-          <p class="sum">The Record reports that a cyberattack that began Sunday knocked out phones and internet for the city of Omaha and Douglas County, Nebraska, closing health, general assistance and veterans offices on Wednesday. Police were booking suspects by hand, and the county's IT chief called it an active criminal investigation, saying restoration could take days or weeks. Officials have not said what kind of attack it was.</p>
-          <p class="sum extra">Separately, SecurityWeek, carrying an AP report, says attacks have hit unemployment insurance portals in several states, and the governors of Missouri and Virginia announced responses. The Record also reports that Australia is dealing with dozens of cyber incidents, with a national cabinet meeting planned to discuss AI and recent attacks.</p>
-          <p class="why"><b>Why it matters:</b> Local governments are getting hit with outages that last for weeks. Check that critical services have manual fallback procedures, that phone systems don't depend on the same network that goes down, and that incident contacts with state and federal partners are current.</p>
-          <div class="srcs"><span class="lbl">Reported by</span>
-            <a href="https://therecord.media/omaha-and-county-offices-closed-cyberattack" target="_blank" rel="noopener">The Record<sup>2</sup></a>
-            <a href="https://www.securityweek.com/governors-of-missouri-and-virginia-announce-actions-over-cyberattacks-on-unemployment-systems/" target="_blank" rel="noopener">SecurityWeek (AP)</a>
+            <a href="https://thehackernews.com/2026/12/hackers-exploit-critical-barracuda-flaw.html" target="_blank" rel="noopener">The Hacker News<sup>2</sup></a>
+            <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener">CISA KEV</a>
             <details class="arts"><summary><span class="count">2 sources · 3 articles</span></summary>
             <ol>
-              <li><a href="https://www.securityweek.com/governors-of-missouri-and-virginia-announce-actions-over-cyberattacks-on-unemployment-systems/" target="_blank" rel="noopener">Governors of Missouri and Virginia Announce Actions Over Cyberattacks on Unemployment Systems</a><span class="o">SecurityWeek (AP) · Dec 16</span></li>
-              <li><a href="https://therecord.media/omaha-and-county-offices-closed-cyberattack" target="_blank" rel="noopener">City of Omaha and surrounding county government offices closed after cyberattack</a><span class="o">The Record · Dec 16</span></li>
-              <li><a href="https://therecord.media/australia-grapples-with-cyberattacks-as-pm-blames-ai" target="_blank" rel="noopener">Australia grapples with dozens of cyberattacks as PM blames AI</a><span class="o">The Record · Dec 16</span></li>
+              <li><a href="https://thehackernews.com/2026/12/drupal-warns-of-actively-exploited.html" target="_blank" rel="noopener">Drupal Warns of Actively Exploited Critical JSON:API Flaw That Can Expose Restricted Data</a><span class="o">The Hacker News · Dec 17</span></li>
+              <li><a href="https://thehackernews.com/2026/12/hackers-exploit-critical-barracuda-flaw.html" target="_blank" rel="noopener">Hackers Exploit Critical Barracuda Flaw to Hijack Email Security Gateways and Erase Logs</a><span class="o">The Hacker News · Dec 17</span></li>
+              <li><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener">Known Exploited Vulnerabilities Catalog (entries added Dec 17)</a><span class="o">CISA</span></li>
             </ol></details></div>
         </article>
         <article class="card story" data-cat="cyber">
-          <div class="tags"><span class="sev med">Medium</span><span class="tag">Email security · Phishing</span></div>
-          <h4>"SoftSeal": researchers show how chained Microsoft 365 features let attackers spoof 100+ brands past email authentication</h4>
-          <p class="sum">The Hacker News and Dark Reading report on a campaign Guardio calls SoftSeal, in which attackers chained four legitimate Microsoft 365 features to send email that impersonated more than 100 brands. Because the messages came through Microsoft's own infrastructure, they passed the authentication checks that filters and users rely on to separate real mail from fake.</p>
-          <p class="sum extra">The research is a reminder that SPF, DKIM and DMARC passing only proves which system sent a message, not who is behind it. Both outlets describe the technique as abusing intended features rather than a single bug, so blocking it depends on tenant configuration and detection tuning, not just a vendor patch.</p>
-          <p class="why"><b>Why it matters:</b> Don't let "passed DMARC" stand in for trust in security awareness training or mail-flow rules. Review Microsoft 365 tenant settings for external sending features, and keep out-of-band verification for payment and credential requests.</p>
-          <div class="tickers"><span class="tk">MSFT</span></div>
+          <div class="tags"><span class="sev high">High</span><span class="tag">Breach · Government</span></div>
+          <h4>Alberta warns more than five million residents that a cyberattack exposed personal data</h4>
+          <p class="sum">The Canadian province's government told residents on Wednesday evening that an attack on its systems exposed personal information, The Record reports. Technology Minister Nate Glubish said some Albertans' personal information "was accessed" and that the full scope is still being assessed. He had denied there was an incident when asked about it on Monday.</p>
+          <p class="sum extra">A group calling itself Azur claims to have taken 523 GB, including employee records and wildfire-response information, and has threatened officials. The government has not confirmed those claims, and no technical cause has been made public.</p>
+          <p class="why"><b>Why it matters:</b> Expect phishing that uses the breach as a lure, aimed at anyone with ties to Alberta. The early denial is also a reminder to keep first public statements narrow until the facts are known.</p>
           <div class="srcs"><span class="lbl">Reported by</span>
-            <a href="https://thehackernews.com/2026/12/microsoft-365-flaw-let-attackers-spoof.html" target="_blank" rel="noopener">The Hacker News</a>
-            <a href="https://www.darkreading.com/perimeter/softseal-flaw-hackers-spoof-100-brands-microsoft-365" target="_blank" rel="noopener">Dark Reading</a>
-            <details class="arts"><summary><span class="count">2 sources · 2 articles</span></summary>
+            <a href="https://therecord.media/canada-alberta-cyberattack-data" target="_blank" rel="noopener">The Record</a>
+            <span class="count">1 source · 1 article</span></div>
+        </article>
+        <article class="card story" data-cat="cyber">
+          <div class="tags"><span class="sev high">High</span><span class="tag">Ransomware · Luxury retail</span></div>
+          <h4>Brunello Cucinelli and LVMH's Loro Piana investigate ransomware claims as a gang demands $1.55 million from four brands</h4>
+          <p class="sum">A ransomware group called Emperador says it stole data from four major Italian fashion houses and is demanding a combined $1.55 million, according to The Record. Brunello Cucinelli, which is listed in Milan, says it found evidence on Tuesday of an attack on a server hosting its investor-relations site and that operations are unaffected. Loro Piana, owned by LVMH, says it has seen no sign that sensitive information was compromised.</p>
+          <p class="sum extra">The group also claims data from Gucci and Prada Group, plus Loro Piana employee records with password hashes; those claims are unverified, and neither Gucci nor Prada has commented. Symantec says, with low confidence, that the developers may be based in Russia or nearby, and that the operation has claimed more than 70 victims. How the attackers got in is not known. This sits where cyber meets markets because one victim is publicly traded and another belongs to LVMH.</p>
+          <p class="why"><b>Why it matters:</b> Investor-relations and marketing sites are often hosted outside core IT controls. Include them in asset inventories and in incident-response plans.</p>
+          <div class="srcs"><span class="lbl">Reported by</span>
+            <a href="https://therecord.media/italy-fashion-ransomware-cyberattacks" target="_blank" rel="noopener">The Record</a>
+            <span class="count">1 source · 1 article</span></div>
+        </article>
+        <article class="card story" data-cat="cyber">
+          <div class="tags"><span class="sev med">Patch</span><span class="tag">Web platform · PHP</span></div>
+          <h4>PHP fixes 15 flaws, five of them critical, including two Apache-module bugs dating to 2003 and 2005</h4>
+          <p class="sum">The PHP project released 8.2.37, 8.3.38, 8.4.29, 8.5.14 and 8.6.1 on December 17. The Hacker News says the critical issues include a SQL-injection bypass of mysqli_real_escape_string() and PDO::quote() through the gb18030 character set (CVE-2026-151070), two use-after-free bugs in Apache's mod_php, a shell-escaping injection in legacy multibyte locales, and an OPcache JIT flaw.</p>
+          <p class="sum extra">No attacks have been reported so far, and the critical bugs need uncommon or non-default setups. Interim steps include keeping the JIT off, using C or UTF-8 locales, and avoiding virtual() and server-side includes. PHP 8.2 loses security support on December 31, so anything still on it needs an upgrade plan.</p>
+          <p class="why"><b>Why it matters:</b> PHP runs a large share of the web, including many vendor and marketing sites. Ask hosting providers and agencies when they will patch, and flag any remaining 8.2 installs.</p>
+          <div class="srcs"><span class="lbl">Reported by</span>
+            <a href="https://thehackernews.com/2026/12/php-patches-four-potential-rce-flaws.html" target="_blank" rel="noopener">The Hacker News<sup>2</sup></a>
+            <a href="https://www.securityweek.com/php-security-updates-resolve-critical-code-execution-vulnerabilities/" target="_blank" rel="noopener">SecurityWeek</a>
+            <details class="arts"><summary><span class="count">2 sources · 3 articles</span></summary>
             <ol>
-              <li><a href="https://thehackernews.com/2026/12/microsoft-365-flaw-let-attackers-spoof.html" target="_blank" rel="noopener">Microsoft 365 Flaw Let Attackers Spoof Over 100 Brands and Bypass Email Authentication</a><span class="o">The Hacker News · Dec 14</span></li>
-              <li><a href="https://www.darkreading.com/perimeter/softseal-flaw-hackers-spoof-100-brands-microsoft-365" target="_blank" rel="noopener">'SoftSeal' Flaw Let Hackers Spoof 100+ Brands via Microsoft 365</a><span class="o">Dark Reading · Dec 15</span></li>
+              <li><a href="https://thehackernews.com/2026/12/to-me-my-php-admins-get-ready-for.html" target="_blank" rel="noopener">To Me, My PHP Admins! Get Ready for a Critical Security Release Coming December 17</a><span class="o">The Hacker News · Dec 17</span></li>
+              <li><a href="https://thehackernews.com/2026/12/php-patches-four-potential-rce-flaws.html" target="_blank" rel="noopener">PHP Patches 5 Critical Flaws, Including Decades-Old Command Execution Bugs in Its Apache Module</a><span class="o">The Hacker News · Dec 17</span></li>
+              <li><a href="https://www.securityweek.com/php-security-updates-resolve-critical-code-execution-vulnerabilities/" target="_blank" rel="noopener">PHP Security Updates Resolve Critical Code Execution Vulnerabilities</a><span class="o">SecurityWeek · Dec 17</span></li>
             </ol></details></div>
         </article>
       </div>
@@ -349,85 +301,82 @@
       <div class="sechead story-sec" data-sec="mkt"><h3>Markets &amp; Business</h3><span>Moves big enough to matter</span></div>
       <div class="cards">
         <article class="card story" data-cat="mkt">
-          <div class="tags"><span class="sev high">Cyber × Markets</span><span class="tag">8-K · Insurance</span></div>
-          <h4>MetLife, Athene and Allstate disclose intrusions as a cyberattack wave reaches U.S. insurers</h4>
-          <p class="sum">SecurityWeek reports that three large U.S. insurers have now disclosed cyber incidents, with MetLife and Athene reporting exposed data and Allstate attributing its incident to AI. MetLife's 8-K, signed December 15 and filed under Item 8.01 (Other Events) rather than Item 1.05, says a security event hit its U.S. Group Benefits portals on November 18, that certain portal data was exposed, and that it does not consider the incident material to its finances.</p>
-          <p class="sum extra">This item sits where cyber meets markets, so it is filed here: these are public-company disclosures in a sector already under pressure. Dark Reading describes insurers as prime targets for AI-enabled attackers because of the personal and health data they hold. Athene, owned by Apollo, also filed an 8-K reporting unauthorized access detected December 9; no figure has been given for the number of people affected.</p>
-          <div class="tickers"><span class="tk">MET</span><span class="tk">APO</span><span class="tk">ALL</span></div>
-          <p class="why"><b>Why it matters:</b> Organizations whose employee benefits or annuities run through these carriers should ask their brokers what data was involved. The Item 8.01 choice is also a useful example of how companies disclose incidents they judge immaterial.</p>
+          <div class="tags"><span class="sev high">Market-moving</span><span class="tag">Brokerage outage · Cyber review</span></div>
+          <h4>Schwab keeps Thinkorswim desktop offline for a second day after security monitoring flags "activity that warranted further review"</h4>
+          <p class="sum">Charles Schwab took its Thinkorswim desktop trading app offline on Wednesday after routine security monitoring found suspicious activity, CNBC reports. As of Thursday morning, Schwab had not said whether the cause was a software failure, an infrastructure problem or a cybersecurity incident. It says client assets are safe and that clients can still trade through Thinkorswim mobile and web, Schwab.com and the Schwab app. It expected to begin restoring desktop access as early as Thursday.</p>
+          <p class="sum extra">This sits where cyber meets markets: a publicly traded broker has an active trading platform down on security grounds. CNBC reported no SCHW stock move. Thinkorswim came to Schwab with its roughly $26 billion purchase of TD Ameritrade. Last edition listed the outage as a Quick Hit with no cause given.</p>
+          <div class="tickers"><span class="tk">SCHW <span>no move reported</span></span></div>
+          <p class="why"><b>Why it matters:</b> Taking a revenue-generating platform offline on a security signal is the kind of decision boards should rehearse. Confirm who has the authority to make that call, and have a fallback channel ready for customers.</p>
           <div class="srcs"><span class="lbl">Reported by</span>
-            <a href="https://www.securityweek.com/cyberattack-wave-hits-us-insurers-as-metlife-athene-allstate-come-forward/" target="_blank" rel="noopener">SecurityWeek</a>
-            <a href="https://www.darkreading.com/cyber-risk/insurance-sector-cybersecurity-challenges-attacks" target="_blank" rel="noopener">Dark Reading</a>
-            <a href="https://www.sec.gov/Archives/edgar/data/0001099219/000109921926000069/met-20261118.htm" target="_blank" rel="noopener">SEC EDGAR</a>
-            <details class="arts"><summary><span class="count">3 sources · 3 articles</span></summary>
+            <a href="https://www.cnbc.com/2026/12/17/schwab-says-thinkorswim-outage-is-due-to-suspicious-activity-found-during-cybersecurity-review.html" target="_blank" rel="noopener">CNBC<sup>2</sup></a>
+            <details class="arts"><summary><span class="count">1 source · 2 articles</span></summary>
             <ol>
-              <li><a href="https://www.sec.gov/Archives/edgar/data/0001099219/000109921926000069/met-20261118.htm" target="_blank" rel="noopener">MetLife, Inc. Form 8-K, Item 8.01</a><span class="o">SEC EDGAR · Dec 15</span></li>
-              <li><a href="https://www.securityweek.com/cyberattack-wave-hits-us-insurers-as-metlife-athene-allstate-come-forward/" target="_blank" rel="noopener">Cyberattack Wave Hits US Insurers as MetLife, Athene, Allstate Disclose Incidents</a><span class="o">SecurityWeek · Dec 16</span></li>
-              <li><a href="https://www.darkreading.com/cyber-risk/insurance-sector-cybersecurity-challenges-attacks" target="_blank" rel="noopener">Insurance Sector's Cybersecurity Challenges Spiral Amid Spate of Attacks</a><span class="o">Dark Reading · Dec 16</span></li>
+              <li><a href="https://www.cnbc.com/2026/12/16/charles-schwab-thinkorswim-trading-platform-issue.html" target="_blank" rel="noopener">Schwab's Thinkorswim trading platform hit by outage</a><span class="o">CNBC · Dec 16</span></li>
+              <li><a href="https://www.cnbc.com/2026/12/17/schwab-says-thinkorswim-outage-is-due-to-suspicious-activity-found-during-cybersecurity-review.html" target="_blank" rel="noopener">Charles Schwab says Thinkorswim outage caused by suspicious activity found during cybersecurity review</a><span class="o">CNBC · Dec 17</span></li>
             </ol></details></div>
         </article>
         <article class="card story" data-cat="mkt">
-          <div class="tags"><span class="sev high">Market-moving</span><span class="tag">Banks · Cyber risk</span></div>
-          <h4>Bank stocks fall for a record 12 straight sessions and enter a bear market, with cyber risk cited alongside a flat yield curve</h4>
-          <p class="sum">CNBC reports that the SPDR S&amp;P Bank ETF (KBE) fell for a record 12th straight session, losing about 13% over the run, and the regional bank ETF (KRE) matched the streak. Strategists quoted by CNBC point to two worries: a flattening yield curve, with the 2-year/10-year spread near 0.20 percentage point, and rising cybersecurity risk.</p>
-          <p class="sum extra">CNBC also notes that more frequent technology outages are pushing banks to spend on cyber safeguards. The losing streak came even as the wider market rallied on Wednesday, with the S&amp;P 500 up 1.17% and the cyber ETF CIBR up 1.63%. Schwab's thinkorswim trading platform also had an outage Wednesday, cause not stated (see Quick Hits).</p>
-          <div class="tickers"><span class="tk">KBE</span><span class="tk">KRE</span><span class="tk">CIBR <span class="up">▲1.63%</span></span></div>
-          <p class="why"><b>Why it matters:</b> Investors are starting to price cyber risk into whole sectors, not just the companies that get breached. That gives bank and fintech boards one more reason to fund resilience work and to rehearse how they would communicate during an outage.</p>
+          <div class="tags"><span class="sev med">Industry</span><span class="tag">AI · Cyber vendors</span></div>
+          <h4>Google launches Gemini Titanium, a restricted cyber model that finds and patches flaws, sold through Wiz</h4>
+          <p class="sum">Google unveiled Gemini Titanium, a model built to find software vulnerabilities, test whether they can be exploited and write fixes. CNBC says it will not be generally available: a small group of partners get direct access through a new tier, and enterprises reach it through products such as Wiz's Red Agent, now in private preview. The WSJ (headline and abstract only) says partners must meet stricter review standards and that Google claims it beats other frontier models on cyber benchmarks.</p>
+          <p class="sum extra">In Google's testing, Titanium found more flaws in 10 hours than an earlier Gemini model did in over 400 hours. CNBC cites a Wells Fargo forecast that AI spending on cybersecurity will grow sixfold by 2031. This is a markets story because it puts Google, through Wiz, its $32 billion acquisition, in direct competition with established security vendors. Neither outlet reported moves in cyber stocks. Pricing was not disclosed.</p>
+          <div class="tickers"><span class="tk">GOOGL</span></div>
+          <p class="why"><b>Why it matters:</b> Expect a wave of AI-found vulnerabilities and faster patch cycles in 2027. Make sure patch SLAs and vendor contracts can keep up.</p>
           <div class="srcs"><span class="lbl">Reported by</span>
-            <a href="https://www.cnbc.com/2026/12/16/bank-stocks-fall-for-12-days-as-yield-and-cyber-risks-mount.html" target="_blank" rel="noopener">CNBC</a>
+            <a href="https://www.cnbc.com/2026/12/16/google-gemini-titanium-cybersecurity-ai-wiz.html" target="_blank" rel="noopener">CNBC</a>
+            <a href="https://www.wsj.com/tech/ai/google-rolls-out-new-gemini-cybersecurity-model-to-select-cyber-partners-1b5d6353" target="_blank" rel="noopener">WSJ</a>
+            <details class="arts"><summary><span class="count">2 sources · 2 articles</span></summary>
+            <ol>
+              <li><a href="https://www.cnbc.com/2026/12/16/google-gemini-titanium-cybersecurity-ai-wiz.html" target="_blank" rel="noopener">Google launches its most powerful cyber AI model as rival labs weigh hacking risks</a><span class="o">CNBC · Dec 16</span></li>
+              <li><a href="https://www.wsj.com/tech/ai/google-rolls-out-new-gemini-cybersecurity-model-to-select-cyber-partners-1b5d6353" target="_blank" rel="noopener">Google Rolls Out New Gemini Cybersecurity Model to Select Cyber Partners</a><span class="o">WSJ · Dec 16 · headline only</span></li>
+            </ol></details></div>
+        </article>
+        <article class="card story" data-cat="mkt">
+          <div class="tags"><span class="sev med">Market-moving</span><span class="tag">Stocks · Chips · Banks</span></div>
+          <h4>Stocks rebound on AI optimism as Micron jumps about 8% on an Apple deal and banks end a record losing streak</h4>
+          <p class="sum">After a sell-off earlier in the week, the S&amp;P 500 rose 1.2% on Wednesday, CNBC reports. Micron led the chip stocks, rising nearly 8% after Apple announced an $8.5 billion memory-chip deal with it. Chip stocks moved higher again before Commerce Secretary Howard Lutnick's Thursday Senate testimony on Nvidia chips reaching China.</p>
+          <p class="sum extra">Bank stocks closed slightly higher on Wednesday, ending a record 12-session losing streak that last edition linked partly to cyber risk among financial firms. The SPDR S&amp;P Bank ETF rose 0.66%, trailing the wider market. We could not confirm index levels for this run.</p>
+          <div class="tickers"><span class="tk">S&amp;P 500 <span class="up">▲1.2%</span></span><span class="tk">MU <span class="up">▲~8%</span></span><span class="tk">KBE <span class="up">▲0.66%</span></span></div>
+          <div class="srcs"><span class="lbl">Reported by</span>
+            <a href="https://www.cnbc.com/2026/12/17/nvidia-lutnick-testimony-chips-tech-rebound.html" target="_blank" rel="noopener">CNBC</a>
             <span class="count">1 source · 1 article</span></div>
-        </article>
-        <article class="card story" data-cat="mkt">
-          <div class="tags"><span class="sev med">Private markets</span><span class="tag">Funding · Valuations</span></div>
-          <h4>Cyera raises $1 billion at a $20 billion valuation, and AI security lab Irregular adds $200 million, as private cyber valuations climb</h4>
-          <p class="sum">SecurityWeek reports that data security company Cyera raised $1 billion in a round that values it at $20 billion. SecurityWeek says Cyera has raised $2.4 billion this year and plans to push further into securing AI agents. Earlier reports this year put Cyera at $9 billion in January and $12 billion by mid-year, so the valuation has more than doubled in under a year.</p>
-          <p class="sum extra">This is a cyber deal with market weight, so it is filed here as well as in the startup radar below. SecurityWeek and CNBC also report that Irregular, which tests frontier AI models for offensive cyber capability, raised $200 million at a $1.5 billion valuation. Both rounds point the same way: investors are paying up for security tied to AI adoption, even as public software stocks face pressure.</p>
-          <p class="why"><b>Why it matters:</b> Fast-growing private vendors are good at shipping features but can be weak on long-term support. When evaluating data security or AI-security tools from heavily funded startups, ask about roadmap stability, contract exit terms and data handling if the company is acquired.</p>
-          <div class="srcs"><span class="lbl">Reported by</span>
-            <a href="https://www.securityweek.com/1-billion-funding-round-lifts-cyera-valuation-to-20-billion/" target="_blank" rel="noopener">SecurityWeek<sup>2</sup></a>
-            <a href="https://www.cnbc.com/2026/12/15/irregular-ai-funding-round.html" target="_blank" rel="noopener">CNBC</a>
-            <details class="arts"><summary><span class="count">2 sources · 3 articles</span></summary>
-            <ol>
-              <li><a href="https://www.cnbc.com/2026/12/15/irregular-ai-funding-round.html" target="_blank" rel="noopener">Irregular AI funding round</a><span class="o">CNBC · Dec 15</span></li>
-              <li><a href="https://www.securityweek.com/1-billion-funding-round-lifts-cyera-valuation-to-20-billion/" target="_blank" rel="noopener">$1 Billion Funding Round Lifts Cyera Valuation to $20 Billion</a><span class="o">SecurityWeek · Dec 16</span></li>
-              <li><a href="https://www.securityweek.com/irregular-bags-200-million-at-1-5-billion-valuation/" target="_blank" rel="noopener">Irregular Bags $200 Million at $1.5 Billion Valuation</a><span class="o">SecurityWeek · Dec 16</span></li>
-            </ol></details></div>
         </article>
       </div>
 
       <!-- QUICK HITS -->
       <div class="sechead story-sec" data-sec="hits"><h3>Quick Hits</h3><span>One-liners worth knowing</span></div>
       <ul class="hits">
-        <li class="story" data-cat="cyber"><span class="k">Cyber</span><a href="https://www.securityweek.com/oracle-patches-797-vulnerabilities-with-december-2026-cspu/" target="_blank" rel="noopener">Oracle's December update fixes 797 flaws, including "Oracle24Shell," a 24-year-old XML DB bug that allows OS commands with no database login</a><span class="s">SecurityWeek +1</span></li>
-        <li class="story" data-cat="cyber"><span class="k">Cyber</span><a href="https://thehackernews.com/2026/12/new-linux-dirty-wrap-exploit-lets.html" target="_blank" rel="noopener">"Dirty Wrap" Linux kernel kTLS exploit gives unprivileged local users root on major distributions</a><span class="s">The Hacker News</span></li>
-        <li class="story" data-cat="cyber"><span class="k">Cyber</span><a href="https://thehackernews.com/2026/12/new-randreaper-uefi-wiper-targets.html" target="_blank" rel="noopener">ESET: Iran-aligned group hits an Israeli defense-linked firm with "RandReaper," a new UEFI disk wiper</a><span class="s">The Hacker News +1</span></li>
-        <li class="story" data-cat="mkt"><span class="k">Markets</span><a href="https://www.cnbc.com/2026/12/16/charles-schwab-thinkorswim-trading-platform-issue.html" target="_blank" rel="noopener">Schwab's thinkorswim trading platform suffers an outage; no cause given</a><span class="s">CNBC +1</span></li>
-        <li class="story" data-cat="mkt"><span class="k">Markets</span><a href="https://www.cnbc.com/2026/12/15/rate-hikes-ai-new-york-fed-williams.html" target="_blank" rel="noopener">New York Fed's Williams points to more rate hikes, citing AI's effect on the economy</a><span class="s">CNBC</span></li>
+        <li class="story" data-cat="cyber"><span class="k">Cyber</span><a href="https://www.securityweek.com/abbott-data-breach-reportedly-impacts-14-5-million-people/" target="_blank" rel="noopener">Abbott (ABT) begins notifying people affected by the attack on its Cancer Diagnostics unit, formerly Exact Sciences; reports put the total at 14.5 million</a><span class="s">SecurityWeek</span></li>
+        <li class="story" data-cat="cyber"><span class="k">Cyber</span><a href="https://www.securityweek.com/microsoft-flags-in-the-wild-exploitation-of-iis2bleed-vulnerability/" target="_blank" rel="noopener">Microsoft says "IIS2Bleed" (CVE-2026-145705), an HTTP.sys memory leak that needs no login, is being exploited; CISA has added it to KEV</a><span class="s">SecurityWeek</span></li>
+        <li class="story" data-cat="cyber"><span class="k">Cyber</span><a href="https://thehackernews.com/2026/12/candiru-linked-wechat-exploit-enabled.html" target="_blank" rel="noopener">Citizen Lab reconstructs a Candiru-linked zero-click WeChat exploit for Android that fired on a friend request alone; Tencent patched it in October</a><span class="s">The Hacker News</span></li>
+        <li class="story" data-cat="cyber"><span class="k">Cyber</span><a href="https://therecord.media/house-votes-to-extend-powerful-surveillance-law-but-faces-obstacles-senate" target="_blank" rel="noopener">House votes 333-88 for a six-month extension of FISA Section 702; the Senate path is harder</a><span class="s">The Record</span></li>
+        <li class="story" data-cat="mkt"><span class="k">Markets</span><a href="https://therecord.media/google-ai-overview-ftc" target="_blank" rel="noopener">Google (GOOGL) agrees to a $1 billion FTC settlement over AI search for under-13 users, the largest COPPA amount on record</a><span class="s">The Record +1</span></li>
       </ul>
     </main>
 
     <!-- SIDEBAR -->
     <aside>
       <div class="panel">
-        <h5><span>Source Health</span><span>26</span></h5>
+        <h5><span>Source Health</span><span>25</span></h5>
         <table>
           <tr><td><span class="dot ok"></span>The Record, THN, Krebs, Schneier, Troy Hunt</td><td class="num">OK</td></tr>
-          <tr><td><span class="dot warn"></span>SecurityWeek, Dark Reading</td><td class="num">feed OK · articles blocked</td></tr>
+          <tr><td><span class="dot warn"></span>SecurityWeek</td><td class="num">feed OK · articles blocked</td></tr>
+          <tr><td><span class="dot ok"></span>Dark Reading, SecureWorld</td><td class="num">OK · nothing used</td></tr>
           <tr><td><span class="dot warn"></span>BleepingComputer</td><td class="num">failed · 403</td></tr>
-          <tr><td><span class="dot ok"></span>SANS ISC (newest 5)</td><td class="num">OK</td></tr>
-          <tr><td><span class="dot ok"></span>SecureWorld</td><td class="num">OK · nothing used</td></tr>
+          <tr><td><span class="dot ok"></span>SANS ISC (newest 5)</td><td class="num">OK · nothing used</td></tr>
           <tr><td><span class="dot ok"></span>CISA advisories &amp; KEV</td><td class="num">OK</td></tr>
-          <tr><td><span class="dot ok"></span>Yahoo Finance, CNBC, MarketWatch</td><td class="num">OK</td></tr>
+          <tr><td><span class="dot ok"></span>CNBC, MarketWatch</td><td class="num">OK</td></tr>
+          <tr><td><span class="dot warn"></span>Yahoo Finance</td><td class="num">failed · 401</td></tr>
           <tr><td><span class="dot warn"></span>Reuters, AP</td><td class="num">not scanned directly</td></tr>
-          <tr><td><span class="dot warn"></span>WSJ / Bloomberg</td><td class="num">headline only · not scanned</td></tr>
-          <tr><td><span class="dot ok"></span>SEC EDGAR 8-K</td><td class="num">OK · via search</td></tr>
-          <tr><td><span class="dot ok"></span>Crunchbase News, TechCrunch, Renaissance</td><td class="num">OK</td></tr>
+          <tr><td><span class="dot warn"></span>WSJ / Bloomberg</td><td class="num">headline only</td></tr>
+          <tr><td><span class="dot warn"></span>SEC EDGAR 8-K</td><td class="num">not scanned</td></tr>
+          <tr><td><span class="dot ok"></span>Crunchbase News, TechCrunch, Renaissance</td><td class="num">OK · no new deals</td></tr>
           <tr><td><span class="dot warn"></span>SecurityWeek funding page</td><td class="num">failed · 403</td></tr>
           <tr><td><span class="dot warn"></span>PE Hub</td><td class="num">redirected · not scanned</td></tr>
           <tr><td><span class="dot warn"></span>SEC Form D / S-1</td><td class="num">not scanned</td></tr>
-          <tr><td><span class="dot warn"></span>Fortune Term Sheet</td><td class="num">failed · file missing</td></tr>
+          <tr><td><span class="dot ok"></span>Fortune Term Sheet</td><td class="num">OK · 4 editions</td></tr>
         </table>
-        <div class="note">SecurityWeek and Dark Reading cards are written from their feed summaries because article pages refused automated access. Paywalled outlets would be summarized from headlines and abstracts only.</div>
+        <div class="note">Paywalled stories are summarized from headlines and abstracts. SecurityWeek items are written from its feed summaries. Click through to read in full.</div>
       </div>
     </aside>
   </div>
@@ -435,41 +384,69 @@
   <section class="radar" id="radar" aria-label="Cybersecurity startup radar">
     <div class="sechead"><h3>Startup radar</h3><span>Funding rounds, IPOs and private-equity deals · last 7 days</span></div>
     <div class="rstats">
-      <div class="rstat"><div class="v">2</div><div class="l">Events tracked</div></div>
-      <div class="rstat"><div class="v">$1.2B</div><div class="l">Raised in rounds</div></div>
-      <div class="rstat"><div class="v">none found</div><div class="l">IPO and PE deals</div></div>
-      <div class="rstat"><div class="v">2 of 2</div><div class="l">Aimed at AI or identity</div></div>
+      <div class="rstat"><div class="v">6</div><div class="l">Events tracked</div></div>
+      <div class="rstat"><div class="v">$1.42B</div><div class="l">Raised in rounds</div></div>
+      <div class="rstat"><div class="v">1 · undisclosed</div><div class="l">IPO and PE deals</div></div>
+      <div class="rstat"><div class="v">5 of 6</div><div class="l">Aimed at AI or identity</div></div>
     </div>
-    <p class="rtrend"><b>This week:</b> two large late-stage rounds, both tied to AI. Cyera's $1 billion raise at a $20 billion valuation targets data and AI-agent security, and Irregular's $200 million backs testing of frontier AI models. We found no seed through Series B rounds, IPOs or private-equity buyouts in the window, but coverage is thin: the SecurityWeek funding page was blocked, PE Hub and SEC Form D filings were not scanned, and the Term Sheet file was unavailable.</p>
+    <p class="rtrend"><b>This week:</b> AI security is taking almost all of the money. Cyera's $1 billion round makes up most of the $1.42 billion total, and five of the six deals target AI models, AI agents or AI-driven fraud. The rounds cover every stage, from Dante Security's $10 million seed to Doppel's $150 million Series D. The only private-equity item is an add-on acquisition: PSG-backed CTERA bought ITsMine. No cybersecurity IPOs are scheduled.</p>
     <div class="controls" role="toolbar" aria-label="Filter startup events" style="border-bottom:0;padding-top:0">
-      <button class="fbtn rf" data-r="all" aria-pressed="true">All<span class="n">2</span></button>
-      <button class="fbtn rf" data-r="seed" aria-pressed="false">Seed<span class="n">0</span></button>
+      <button class="fbtn rf" data-r="all" aria-pressed="true">All<span class="n">6</span></button>
+      <button class="fbtn rf" data-r="seed" aria-pressed="false">Seed<span class="n">1</span></button>
       <button class="fbtn rf" data-r="a" aria-pressed="false">Series A<span class="n">0</span></button>
-      <button class="fbtn rf" data-r="b" aria-pressed="false">Series B<span class="n">0</span></button>
-      <button class="fbtn rf" data-r="c" aria-pressed="false">Series C+<span class="n">0</span></button>
+      <button class="fbtn rf" data-r="b" aria-pressed="false">Series B<span class="n">2</span></button>
+      <button class="fbtn rf" data-r="c" aria-pressed="false">Series C+<span class="n">1</span></button>
       <button class="fbtn rf" data-r="ipo" aria-pressed="false">IPO<span class="n">0</span></button>
-      <button class="fbtn rf" data-r="pe" aria-pressed="false">PE buyout<span class="n">0</span></button>
+      <button class="fbtn rf" data-r="pe" aria-pressed="false">PE buyout<span class="n">1</span></button>
     </div>
     <div class="rlist">
+      <div class="ritem" data-sf="c">
+        <div><span class="st c">Series D</span><span class="dt">Dec 17</span></div>
+        <div><h5>Doppel</h5><p>San Francisco company that uses AI to protect businesses from phishing, impersonation and fraud.</p></div>
+        <div class="amt">$150M<small>Series D</small></div>
+        <div class="inv">Lead: <b>9Yards Capital</b> · Sony Innovation Fund, 1789 Capital, Demeter Group</div>
+        <div class="rs"><a href="https://fortune.com/newsletters/termsheet/" target="_blank" rel="noopener">Fortune Term Sheet</a></div>
+      </div>
+      <div class="ritem" data-sf="pe">
+        <div><span class="st pe">PE add-on</span><span class="dt">Dec 17</span></div>
+        <div><h5>ITsMine (acquired by CTERA)</h5><p>Israeli software that tracks sensitive files and can revoke access to them remotely. The buyer, CTERA, is backed by PSG Equity.</p></div>
+        <div class="amt">undisclosed<small>terms not disclosed</small></div>
+        <div class="inv">Buyer: <b>CTERA</b> (PSG Equity-backed)</div>
+        <div class="rs"><a href="https://fortune.com/newsletters/termsheet/" target="_blank" rel="noopener">Fortune Term Sheet</a></div>
+      </div>
       <div class="ritem" data-sf="other">
         <div><span class="st c">Round</span><span class="dt">Dec 16</span></div>
-        <div><h5>Cyera</h5><p>Data security platform expanding into security for AI agents. Round stage not reported; SecurityWeek says it has raised $2.4B this year.</p></div>
+        <div><h5>Cyera</h5><p>Data security platform expanding into security for AI agents. The round's stage was not reported; SecurityWeek says Cyera has raised $2.4B this year.</p></div>
         <div class="amt">$1B<small>at $20B valuation</small></div>
         <div class="inv">Investors: <b>undisclosed</b></div>
         <div class="rs"><a href="https://www.securityweek.com/1-billion-funding-round-lifts-cyera-valuation-to-20-billion/" target="_blank" rel="noopener">SecurityWeek</a></div>
       </div>
-      <div class="ritem" data-sf="other">
-        <div><span class="st c">Round</span><span class="dt">Dec 15</span></div>
-        <div><h5>Irregular</h5><p>Tel Aviv lab that runs closed test environments where frontier AI models attempt simulated cyberattacks. Round stage not reported.</p></div>
+      <div class="ritem" data-sf="seed">
+        <div><span class="st seed">Seed</span><span class="dt">Dec 16</span></div>
+        <div><h5>Dante Security</h5><p>Tel Aviv startup building software to monitor and secure companies' AI agents.</p></div>
+        <div class="amt">$10M<small>seed</small></div>
+        <div class="inv">Lead: <b>NFX</b> · Alpha Drive, Inovia Capital, private investors</div>
+        <div class="rs"><a href="https://fortune.com/newsletters/termsheet/" target="_blank" rel="noopener">Fortune Term Sheet</a></div>
+      </div>
+      <div class="ritem" data-sf="b">
+        <div><span class="st b">Series B</span><span class="dt">Dec 15</span></div>
+        <div><h5>Irregular</h5><p>AI security research lab that tests frontier AI models for weaknesses and builds defenses against emerging AI-driven threats.</p></div>
         <div class="amt">$200M<small>at $1.5B valuation</small></div>
-        <div class="inv">Lead: <b>Greenoaks</b> · Thrive Capital, Sequoia, Redpoint Ventures</div>
-        <div class="rs"><a href="https://www.cnbc.com/2026/12/15/irregular-ai-funding-round.html" target="_blank" rel="noopener">CNBC</a><a href="https://www.securityweek.com/irregular-bags-200-million-at-1-5-billion-valuation/" target="_blank" rel="noopener">SecurityWeek</a></div>
+        <div class="inv">Lead: <b>Greenoaks</b> · Thrive Capital, Sequoia Capital, Redpoint Ventures, Swish Ventures, angels</div>
+        <div class="rs"><a href="https://www.cnbc.com/2026/12/15/irregular-ai-funding-round.html" target="_blank" rel="noopener">CNBC</a><a href="https://www.securityweek.com/irregular-bags-200-million-at-1-5-billion-valuation/" target="_blank" rel="noopener">SecurityWeek</a><a href="https://fortune.com/newsletters/termsheet/" target="_blank" rel="noopener">Fortune Term Sheet</a></div>
+      </div>
+      <div class="ritem" data-sf="b">
+        <div><span class="st b">Series B</span><span class="dt">Dec 15</span></div>
+        <div><h5>Aurascape</h5><p>AI-era network security platform founded by former Palo Alto Networks staff. Total funding is now over $100M; the money goes to hiring and go-to-market.</p></div>
+        <div class="amt">$55M<small>Series B</small></div>
+        <div class="inv">Co-leads: <b>Seligman Ventures</b>, <b>Mayfield</b> · Menlo Ventures, Celesta, CrossPoint Capital</div>
+        <div class="rs"><a href="https://fortune.com/newsletters/termsheet/" target="_blank" rel="noopener">Fortune Term Sheet</a></div>
       </div>
     </div>
   </section>
 
   <footer>
-    The Asena Brief · Edition #015 · Wednesday, December 16, 2026 · Covers Tuesday morning through Wednesday evening PT. <b>Notes from this run:</b> this edition ran late on Wednesday, so the market tape shows Wednesday's closing values from Yahoo Finance rather than a morning snapshot, and some items carry Wednesday-evening timestamps. BleepingComputer returned "forbidden" and was not used. SecurityWeek and Dark Reading articles also refused automated access, so cards citing them are written from their feed summaries; this includes the Trend Micro, FortiWeb, SAP, vCenter, ONLYOFFICE, insurer and Cyera details. Reuters, AP, WSJ and Bloomberg were not scanned directly; the unemployment-portal item is an AP story carried by SecurityWeek. The MetLife 8-K was read directly. Athene's 8-K is described from secondary reporting, and Allstate's disclosure only from SecurityWeek's headline and summary. The Term Sheet file (termsheet-latest.txt) was missing at the expected path; only sync-conflict copies exist, and they were not read. Cyera's and Irregular's round stages were not reported, so they show only under "All" in the radar filter. Stories reported by more than one outlet are merged into one entry with every source listed. <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a>
+    The Asena Brief · Edition #016 · Thursday, December 17, 2026 · Covers Wednesday evening through Thursday late morning PT. <b>Notes from this run:</b> this edition ran on Thursday, outside the usual Mon/Wed/Fri schedule, so it picks up where the late Wednesday edition (#015) stopped. Stories that edition already covered (Cisco ASA/FTD, FortiWeb, SAP NetWeaver, vCenter, the Redis and Julia CI breaches, the insurer intrusions) are not repeated. Yahoo Finance refused automated access (401), so the market tape shows only Wednesday's moves as reported by CNBC, with no index levels. BleepingComputer returned "forbidden" and was not used. SecurityWeek articles were blocked, so the items citing it (the DOJ entry point, Abbott, IIS2Bleed, PHP and Cyera) are written from its feed summaries. Reuters, AP and SEC EDGAR 8-K filings were not scanned directly this run. PE Hub redirected to another domain and was not scanned. Four startup-radar deals (Doppel, ITsMine, Dante Security, Aurascape) come only from the Fortune Term Sheet extract, which has no public links, so they point to the Term Sheet homepage. The ITsMine deal is an add-on acquisition by a PE-backed company and is filed under PE buyout. Cyera's round stage was not reported, so it shows only under "All." Stories reported by more than one outlet are merged into one entry with every source listed. <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a>
   </footer>
 </div>
 
@@ -493,7 +470,7 @@
   });
 
   /* ---- collapse / read state, saved per edition ---- */
-  const EDITION = '2026-12-16';
+  const EDITION = '2026-12-17';
   const KEY = 'asenaRead:' + EDITION;
   const hash = t => { let h=0; for (const c of t) h=(h*31 + c.charCodeAt(0))|0; return 'h'+(h>>>0).toString(36); };
   let read = new Set();
