@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Asena Security — Security Consulting</title>
-  <meta name="description" content="Asena Security: product security for IoT and consumer electronics, including device hardening and auditing, embedded AI analysis, SOC 2 readiness, AI governance reviews for startups, and vCISO services.">
+  <meta name="description" content="Asena Security: product security and risk prioritization, including vulnerability prioritization, quantum readiness, embedded AI analysis, SOC 2 readiness, AI governance reviews for startups, and vCISO services.">
   <link rel="icon" href="/assets/asena-shield.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -116,14 +116,31 @@
     }
     .hero-grid { position: relative; display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 4rem; align-items: center; }
     @keyframes blink { 50% { opacity: 0; } }
-    .hero h1 { font-size: clamp(2.4rem, 5.4vw, 4.2rem); font-weight: 900; margin-bottom: 1.5rem; }
+    .hero h1 { font-size: clamp(2rem, 3.8vw, 2.8rem); font-weight: 900; margin-bottom: 1.5rem; }
     .hero h1 .accent { display: block; }
+    .hero h1 .hl { color: var(--blue); text-shadow: 0 0 40px var(--blue-glow-strong); }
     .hero-sub { color: var(--muted); font-size: 1.2rem; max-width: 600px; margin-bottom: 2.4rem; }
     .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
     .hero-stats { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 2.8rem; margin-top: 3.2rem; padding-top: 2rem; border-top: 1px solid var(--border); }
     .stat-num { font-family: var(--font-display); font-weight: 800; font-size: 2rem; color: var(--text); line-height: 1; }
     .stat-num span { color: var(--blue); }
     .stat-label { font-family: var(--font-ui); font-weight: 400; font-size: .68rem; color: var(--muted); letter-spacing: .15em; text-transform: uppercase; margin-top: .5rem; }
+
+    /* ── hero risk tiles ─────────────────────────── */
+    .risk-tiles { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); margin-top: clamp(40px, 6vw, 72px); }
+    .risk-tile { background: var(--card); padding: 2rem 2rem 2.2rem; display: flex; flex-direction: column; }
+    .risk-kicker { font-family: var(--font-ui); font-weight: 600; font-size: .8rem; letter-spacing: .16em; text-transform: uppercase; color: var(--blue); margin-bottom: .6rem; }
+    .risk-tile h3 { font-size: 1.3rem; font-weight: 700; margin-bottom: 1rem; }
+    .risk-proof { color: var(--text); margin-bottom: .9rem; }
+    .risk-proof b { font-family: var(--font-display); color: var(--blue); }
+    .risk-proof sup, .risk-sources sup { font-size: .65em; color: var(--steel); }
+    .risk-tile .offer { color: var(--muted); }
+    .risk-cta { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; flex-wrap: wrap; margin-top: 2rem; }
+    .risk-cta p { font-size: 1.15rem; max-width: 640px; }
+    .risk-sources { position: relative; margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--border); color: var(--steel); font-size: .8rem; line-height: 1.5; }
+    .risk-sources span { display: block; }
+    .risk-sources a { text-decoration: underline; text-underline-offset: 2px; }
+    .risk-sources a:hover { color: var(--blue); }
 
     .hero-visual { position: relative; display: flex; justify-content: center; align-items: center; aspect-ratio: 1; }
     .hero-visual .ring { position: absolute; inset: 0; animation: spin 60s linear infinite; }
@@ -258,7 +275,7 @@
       .hero-visual { max-width: 420px; width: 100%; margin: 0 auto; order: -1; }
     }
     @media (max-width: 640px) {
-      .services-grid, .tiers, .steps { grid-template-columns: 1fr; }
+      .services-grid, .tiers, .steps, .risk-tiles { grid-template-columns: 1fr; }
       .foot-grid { grid-template-columns: 1fr; }
       .cred { grid-template-columns: 1fr; gap: .2rem; }
       .hud { font-size: .58rem; }
@@ -277,7 +294,7 @@
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M4 12.5l5 5L20 6.5"/></symbol>
   <symbol id="i-soc2" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 6h18l8 8v28H12z"/><path d="M30 6v8h8"/><path d="M18 24h14M18 30h14M18 36h8"/><circle cx="35" cy="37" r="6" fill="#07090c"/><path d="M32.5 37l2 2 3.5-4"/></symbol>
-  <symbol id="i-iot" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="14" y="14" width="20" height="20"/><rect x="20" y="20" width="8" height="8"/><path d="M19 14V8M24 14V8M29 14V8M19 40v-6M24 40v-6M29 40v-6M14 19H8M14 24H8M14 29H8M40 19h-6M40 24h-6M40 29h-6"/></symbol>
+  <symbol id="i-vuln" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="24" cy="24" r="16"/><circle cx="24" cy="24" r="7"/><path d="M24 4v10M24 34v10M4 24h10M34 24h10"/></symbol>
   <symbol id="i-ai" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="14" r="3"/><circle cx="10" cy="34" r="3"/><circle cx="24" cy="10" r="3"/><circle cx="24" cy="24" r="3"/><circle cx="24" cy="38" r="3"/><circle cx="38" cy="24" r="3"/><path d="M13 14l8-3M13 14l8 9M13 34l8-9M13 34l8 3M27 10l8 12M27 24h8M27 38l8-12"/></symbol>
   <symbol id="i-gov" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M24 6v36M10 42h28"/><path d="M8 14h32"/><path d="M14 14l-6 14h12zM34 14l-6 14h12z"/><path d="M8 28a6 4 0 0012 0M28 28a6 4 0 0012 0"/></symbol>
   <symbol id="i-ciso" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M24 5l15 6v11c0 10-6.5 17-15 21-8.5-4-15-11-15-21V11z"/><circle cx="24" cy="20" r="5"/><path d="M15 34c2-5 5.5-7 9-7s7 2 9 7"/></symbol>
@@ -292,7 +309,6 @@
       <li><a href="#ai-governance">AI for Startups</a></li>
       <li><a href="#vciso">vCISO</a></li>
       <li><a href="#approach">Approach</a></li>
-      <li><a href="https://blog.asenasecurity.com">Insights</a></li>
       <li><a class="nav-cta" href="#contact">Book a Briefing</a></li>
     </ul>
     <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">☰</button>
@@ -303,15 +319,10 @@
 <header class="hero" id="top">
   <div class="wrap hero-grid">
     <div>
-      <div class="label"><span class="cap"></span><span class="txt">IoT &amp; Product Security</span><span class="rule"></span><span class="slashes">/</span></div>
-      <h1>Security that clears the way.<span class="accent">Not one that slows you down.</span></h1>
-      <p class="hero-sub">Senior, practitioner-led product security for companies shipping connected devices and consumer electronics. We harden and audit your products, including the AI running on embedded chips and sub-processors, and guide you through SOC 2, governance, and risk reduction so compliance supports your sales instead of stalling them.</p>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="#contact">Book a Briefing</a>
-        <a class="btn btn-secondary" href="#services">Explore Services</a>
-      </div>
+      <div class="label"><span class="cap"></span><span class="txt">Security Consulting</span><span class="rule"></span><span class="slashes">/</span></div>
+      <h1>Know your <span class="hl">AI security</span> risk.<br><span class="hl">Fix</span> what matters first.<br>Be <span class="hl">post-quantum</span> ready.</h1>
       <div class="hero-stats">
-        <div><div class="stat-num">20<span>+</span></div><div class="stat-label">Years in IT &amp; InfoSec</div></div>
+        <div><div class="stat-num">25<span>+</span></div><div class="stat-label">Years in IT &amp; InfoSec</div></div>
         <div><div class="stat-num">Fin<span>Serv</span></div><div class="stat-label">Regulated-industry roots</div></div>
         <div><div class="stat-num">1<span>:</span>1</div><div class="stat-label">Senior lead on every job</div></div>
       </div>
@@ -329,10 +340,44 @@
         <circle cx="30" cy="298" r="4" fill="#5b8def"/>
       </svg>
       <img src="/assets/asena-shield.png" alt="">
-      <div class="hud h1"><span class="dot"></span>SOC 2 · <b>Type II</b> on track</div>
-      <div class="hud h2">IoT Device · <b>Hardened</b></div>
-      <div class="hud h3">AI RMF · <b>Mapped</b></div>
+      <div class="hud h1"><span class="dot"></span><b>PQC</b></div>
+      <div class="hud h2"><b>Shadow AI</b></div>
+      <div class="hud h3"><b>Risk Prioritization</b></div>
     </div>
+  </div>
+  <div class="wrap">
+    <div class="risk-tiles">
+      <article class="risk-tile">
+        <div class="risk-kicker">AI security risk</div>
+        <h3>Governed before it ships</h3>
+        <p class="risk-proof"><b>81%</b> of organizations reported an AI agent-related security incident in the past year.<sup>1</sup></p>
+        <p class="offer">We inventory your AI systems, map the data flows and build the governance package your buyers and board will ask for.</p>
+      </article>
+      <article class="risk-tile">
+        <div class="risk-kicker">Vulnerabilities</div>
+        <h3>Prioritized, not panicked</h3>
+        <p class="risk-proof">Google observed exploitation of only <b>0.23%</b> of the vulnerabilities disclosed in 2026 through August.<sup>2</sup></p>
+        <p class="offer">We separate the few that threaten revenue from the noise, so you fix what matters without breaking production.</p>
+      </article>
+      <article class="risk-tile">
+        <div class="risk-kicker">Post-quantum</div>
+        <h3>Mapped before the deadline</h3>
+        <p class="risk-proof">A June 2026 executive order moved the federal migration deadline from 2035 to <b>2031</b>.<sup>3</sup></p>
+        <p class="offer">Quantum readiness starts with a vulnerability assessment. We find where outdated encryption puts your data at risk and prioritize it alongside your other vulnerabilities, so the fixes land in a plan you can budget for.</p>
+      </article>
+    </div>
+    <div class="risk-cta">
+      <p>Book a 30-minute briefing with a senior practitioner for an honest read on your risk.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#contact">Book a Briefing</a>
+        <a class="btn btn-secondary" href="#services">Explore Services</a>
+      </div>
+    </div>
+    <p class="risk-sources">
+      <span><sup>1</sup> Harness, <a href="https://sdtimes.com/agentic-ai/enterprises-face-growing-threat-as-ai-agents-repeat-security-incidents-harness-report-finds/">State of AI Agent Security 2026</a>, vendor survey of 700 security professionals (Sept. 2026), via SD Times.</span>
+      <span><sup>2</sup> Google Threat Intelligence Group, 2026 vulnerability analysis, <a href="https://www.securityweek.com/google-ai-is-changing-the-pace-and-profile-of-vulnerability-discovery/">as reported by SecurityWeek</a>.</span>
+      <span><sup>3</sup> Executive Order, <a href="https://www.whitehouse.gov/presidential-actions/2026/06/securing-the-nation-against-advanced-cryptographic-attacks/">Securing the Nation Against Advanced Cryptographic Attacks</a> (June 2026). Deadlines are 2030 for key establishment and 2031 for digital signatures.</span>
+    </p>
   </div>
 </header>
 
@@ -352,10 +397,10 @@
         <div class="tags"><span class="tag">Gap Assessment</span><span class="tag">Type I / II</span><span class="tag">Auditor Liaison</span></div>
       </article>
       <article class="service-card">
-        <div class="service-top"><svg class="service-icon"><use href="#i-iot"/></svg><span class="service-num">02</span></div>
-        <h3>IoT Hardening</h3>
-        <p>Secure connected devices before they ship. We cover firmware review, update and patching practices, network attack-surface reduction, and alignment with ETSI EN 303 645 and NIST IR 8259.</p>
-        <div class="tags"><span class="tag">Firmware</span><span class="tag">Network Exposure</span><span class="tag">Threat Modeling</span></div>
+        <div class="service-top"><svg class="service-icon"><use href="#i-vuln"/></svg><span class="service-num">02</span></div>
+        <h3>Vulnerability Prioritization &amp; Quantum Readiness</h3>
+        <p>We separate the few vulnerabilities that threaten revenue from the noise, and find where outdated encryption puts your data at risk, so you fix what matters first and budget for what comes next.</p>
+        <div class="tags"><span class="tag">Risk Ranking</span><span class="tag">Cryptographic Inventory</span><span class="tag">Phased Plan</span></div>
       </article>
       <article class="service-card">
         <div class="service-top"><svg class="service-icon"><use href="#i-ai"/></svg><span class="service-num">03</span></div>
@@ -494,10 +539,9 @@
       <p class="quote">Forged inside financial institutions, where a misstep costs <span class="accent">regulatory action and lost trust</span>, not just downtime.</p>
     </div>
     <div class="creds">
-      <div class="cred"><b>Experience</b><span>20+ years across IT operations and information security leadership.</span></div>
+      <div class="cred"><b>Experience</b><span>25+ years across IT operations and information security leadership.</span></div>
       <div class="cred"><b>Industries</b><span>Financial services, SaaS, consumer electronics, connected devices, and AI-native startups.</span></div>
       <div class="cred"><b>Delivery</b><span>Senior-led engagements. The person you meet is the person doing the work.</span></div>
-      <div class="cred"><b>Mentorship</b><span>We invest in the next generation through the <a href="https://blog.asenasecurity.com" style="color:var(--blue)">Asena blog</a>.</span></div>
     </div>
   </div>
 </section>
@@ -510,7 +554,6 @@
     <p class="lede">Tell us what you're up against. We'll tell you, plainly, what it will take.</p>
     <div class="hero-actions">
       <a class="btn btn-primary" href="mailto:info@asenasecurity.com">Book a Briefing</a>
-      <a class="btn btn-secondary" href="https://blog.asenasecurity.com">Read the Blog</a>
     </div>
   </div>
 </section>
@@ -526,7 +569,7 @@
         <h4>Services</h4>
         <ul>
           <li><a href="#services">SOC 2 Readiness</a></li>
-          <li><a href="#services">IoT Hardening</a></li>
+          <li><a href="#services">Vulnerability Prioritization</a></li>
           <li><a href="#services">Embedded AI Analysis</a></li>
           <li><a href="#ai-governance">AI Governance for PoC</a></li>
           <li><a href="#vciso">vCISO</a></li>
