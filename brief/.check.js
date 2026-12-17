@@ -18,7 +18,7 @@
   });
 
   /* ---- collapse / read state, saved per edition ---- */
-  const EDITION = '2026-12-15';
+  const EDITION = '2026-12-17';
   const KEY = 'asenaRead:' + EDITION;
   const hash = t => { let h=0; for (const c of t) h=(h*31 + c.charCodeAt(0))|0; return 'h'+(h>>>0).toString(36); };
   let read = new Set();
