@@ -36,6 +36,8 @@
   .tape .up{color:#38d27f} .tape .down{color:#ff6b62}
   .tape .stamp{margin-left:auto;color:#7d8794}
 
+  .sample{background:#2a2410;color:#e8c96a;font-size:14px;text-align:center;padding:6px 12px;border-bottom:1px solid #4a3d16}
+
   /* ---------- masthead (editorial) ---------- */
   header.mast{border-bottom:3px double var(--ink);padding:26px 0 14px;text-align:center}
   .kicker{font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
@@ -180,11 +182,12 @@
 
 <!-- MARKET TAPE -->
 <div class="tape"><div class="wrap">
-  <span><b>S&amp;P 500</b>6,974.08 <span class="up">▲1.2%</span></span>
-  <span><b>NASDAQ</b>23,448.50 <span class="up">▲1.5%</span></span>
-  <span><b>DOW</b>47,916.42 <span class="up">▲0.4%</span></span>
-  <span class="stamp">Wed 12/16 close · Thu close not found · 6:00 AM PT run</span>
+  <span><b>S&amp;P 500</b>7,301.33 <span class="up">▲1.5%</span></span>
+  <span><b>NASDAQ</b>24,888.18 <span class="up">▲1.9%</span></span>
+  <span><b>DOW</b>49,574.63 <span class="up">▲1.2%</span></span>
+  <span class="stamp">Fri Dec 18 close</span>
 </div></div>
+
 
 <div class="wrap">
   <!-- MASTHEAD -->
@@ -193,8 +196,8 @@
     <h1 class="title">The Asena Brief</h1>
     <div class="kicker">Cyber &nbsp;·&nbsp; Markets &nbsp;·&nbsp; Where they collide</div>
     <div class="mastmeta">
-      <span><strong>Friday, December 18, 2026</strong> · Edition #017</span>
-      <span><strong>18</strong> articles from <strong>13</strong> sources, merged into <strong>8</strong> stories</span>
+      <span><strong>Monday, December 21, 2026</strong> · Edition #018</span>
+      <span><strong>13</strong> articles from <strong>9</strong> sources, merged into <strong>8</strong> stories</span>
       <span>Next edition: Mon, Wed, Fri · 6:00 AM PT</span>
     </div>
   </header>
@@ -217,25 +220,26 @@
 
       <!-- LEAD STORY -->
       <article class="lead story" data-cat="cyber">
-        <div class="tags"><span class="sev xb">Lead story</span><span class="sev crit">Critical</span><span class="tag">Public sector · Fraud-driven attacks</span></div>
-        <h2>Social Security cuts its links to state unemployment systems as cyberattacks spread across states</h2>
-        <p class="dek">The agency paused data connections to protect its own systems, and no restoration date has been given.</p>
+        <div class="tags"><span class="sev xb">Lead story</span><span class="sev crit">Critical</span><span class="tag">Ransomware · Exploited flaw</span></div>
+        <h2>NemesIIS, the Microsoft IIS flaw exploited within a day of its patch, is now fueling several ransomware strains</h2>
+        <p class="dek">CISA flags the bug as used by ransomware gangs, and Sophos says restarting IIS does not remove an intruder who has already stolen the server's keys.</p>
         <div class="body">
-          <p>The Social Security Administration said it temporarily suspended its connections to state unemployment insurance systems as a preventive step, so that an incident at a state cannot spread into federal data. SecurityWeek and other reports say attacks that reportedly began December 4 have hit 17 state systems, and at least seven states took their systems offline entirely.</p>
-          <p>States rely on Social Security data to verify the identity of people filing unemployment claims, so the cutoff may slow new claims in the affected states. The agency says it will restore access only for systems that were not affected or are confirmed secure, and it has not given a timeline. The reports also describe a federal criminal investigation, a presidential order for a federal cybersecurity review, and a plan to tie some grant funding to state security requirements. We could not independently confirm those details.</p>
+          <p>NemesIIS (CVE-2026-142748) is an unauthenticated remote-code-execution flaw in classic ASP.NET on the .NET Framework when hosted on IIS. Microsoft patched it on December 8, and according to the reporting, mass exploitation began within about 24 hours. CISA added it to its Known Exploited Vulnerabilities catalog on December 9 and has since tagged it as used in ransomware campaigns.</p>
+          <p>Sophos traced attacks leading to Weaxor ransomware and a strain that appends a ".sorry" extension, and described one software company where at least six servers were hit. Outlets report the pace varies a lot: one chain reached encryption in 57 seconds, another took about 22 hours. Dark Reading covers a self-spreading worm variant and attackers hunting for ASP.NET machine keys, which let them keep access after a patch.</p>
+          <p>Sophos advises that servers confirmed as exploited should have their ASP.NET machine keys regenerated, since a restart alone is not enough. A separate IIS flaw got an emergency Microsoft update on December 10, so teams should check both. Details such as victim counts differ between outlets.</p>
         </div>
-        <p class="why" style="margin-top:12px"><b>Why it matters:</b> This is a clear example of a trusted connection becoming a risk to the party at the other end. Review which third parties and agencies have standing data links into your environment, and make sure you can cut one off quickly without breaking critical operations.</p>
+        <p class="why" style="margin-top:12px"><b>Why it matters:</b> Confirm every internet-facing IIS and Exchange server is patched, then look for signs of earlier compromise and rotate machine keys rather than assuming the patch closed the door. Time between patch and exploitation is now measured in hours.</p>
         <div class="srcs"><span class="lbl">Reported by</span>
-          <a href="https://therecord.media/social-security-cuts-links-to-state-systems-unemployment" target="_blank" rel="noopener">The Record</a>
-          <a href="https://www.securityweek.com/social-security-administration-cuts-off-some-computer-connections-from-states-amid-cyberattacks/" target="_blank" rel="noopener">SecurityWeek</a>
-          <a href="https://pbs.org/newshour/nation/social-security-administration-cuts-off-some-computer-connections-from-states-amid-cyberattacks" target="_blank" rel="noopener">PBS NewsHour</a>
-          <a href="https://www.ctvnews.ca/sci-tech/article/us-social-security-administration-cuts-off-some-computer-connections-from-states-amid-cyberattacks/" target="_blank" rel="noopener">CTV News</a>
+          <a href="https://bleepingcomputer.com/news/security/nemesiis-exploitation-from-reconnaissance-to-ransomware" target="_blank" rel="noopener">BleepingComputer</a>
+          <a href="https://therecord.media/cisa-researchers-warn-of-ransomware-gangs-exploiting-nemesIIS" target="_blank" rel="noopener">The Record</a>
+          <a href="https://darkreading.com/vulnerabilities-threats/self-spreading-nemesiis-worm-vulnerable-servers" target="_blank" rel="noopener">Dark Reading</a>
+          <a href="https://www.sophos.com/en-us/blog/nemesiis-leads-to-multiple-strains-of-ransomware" target="_blank" rel="noopener">Sophos</a>
           <details class="arts"><summary><span class="count">4 sources · 4 articles</span></summary>
             <ol>
-              <li><a href="https://therecord.media/social-security-cuts-links-to-state-systems-unemployment" target="_blank" rel="noopener">Social Security Administration cuts links to state systems</a><span class="o">The Record</span></li>
-              <li><a href="https://www.securityweek.com/social-security-administration-cuts-off-some-computer-connections-from-states-amid-cyberattacks/" target="_blank" rel="noopener">Social Security Administration cuts off some computer connections from states amid cyberattacks</a><span class="o">SecurityWeek</span></li>
-              <li><a href="https://pbs.org/newshour/nation/social-security-administration-cuts-off-some-computer-connections-from-states-amid-cyberattacks" target="_blank" rel="noopener">Social Security Administration cuts off some computer connections from states amid cyberattacks</a><span class="o">PBS NewsHour</span></li>
-              <li><a href="https://www.ctvnews.ca/sci-tech/article/us-social-security-administration-cuts-off-some-computer-connections-from-states-amid-cyberattacks/" target="_blank" rel="noopener">US Social Security Administration cuts off some computer connections from states amid cyberattacks</a><span class="o">CTV News</span></li>
+              <li><a href="https://bleepingcomputer.com/news/security/nemesiis-exploitation-from-reconnaissance-to-ransomware" target="_blank" rel="noopener">NemesIIS exploitation: from reconnaissance to ransomware</a><span class="o">BleepingComputer</span></li>
+              <li><a href="https://therecord.media/cisa-researchers-warn-of-ransomware-gangs-exploiting-nemesIIS" target="_blank" rel="noopener">CISA and researchers warn of ransomware gangs exploiting NemesIIS</a><span class="o">The Record</span></li>
+              <li><a href="https://darkreading.com/vulnerabilities-threats/self-spreading-nemesiis-worm-vulnerable-servers" target="_blank" rel="noopener">Self-spreading NemesIIS worm targeting vulnerable servers</a><span class="o">Dark Reading</span></li>
+              <li><a href="https://www.sophos.com/en-us/blog/nemesiis-leads-to-multiple-strains-of-ransomware" target="_blank" rel="noopener">NemesIIS leads to multiple strains of ransomware</a><span class="o">Sophos</span></li>
             </ol></details>
         </div>
       </article>
@@ -244,38 +248,34 @@
       <div class="sechead story-sec" data-sec="cyber"><h3>Cybersecurity</h3><span>Threats, vulnerabilities, breaches</span></div>
       <div class="cards">
         <article class="card story" data-cat="cyber">
-          <div class="tags"><span class="sev crit">Critical</span><span class="tag">Exploited vulnerability · Government</span></div>
-          <h4>NemesIIS campaign: victim counts keep climbing, and patching alone does not clear intruders</h4>
-          <p class="sum">The critical remote-code-execution flaw in ASP.NET on Microsoft IIS was fixed on December 8 and added to CISA's exploited-vulnerabilities list the next day, with a December 12 federal patch deadline. Researchers' tallies differ: Infrawatch reported web shells on roughly 80 internet-facing sites across 65 government entities, while SOCRadar described a second operator that planted loaders on 532 IIS servers in 56 countries.</p>
-          <p class="sum extra">Both Dark Reading and SecurityWeek tie the activity to AI-driven tooling used by a Chinese-speaking actor, and eSecurityPlanet reports backdoors on 81 U.S. government servers. Analysts warn that a patch does not remove web shells or stolen machine keys, and that a patched server can keep running an attacker's loader until its application pool recycles. We found no official CISA statement with final victim numbers.</p>
-          <p class="why"><b>Why it matters:</b> After patching, rotate ASP.NET machine keys, hunt for web shells, and recycle application pools. Treat any internet-facing IIS server unpatched before December 8 as potentially compromised.</p>
+          <div class="tags"><span class="sev high">High</span><span class="tag">Breach · Developer platform</span></div>
+          <h4>GitHub reportedly confirms exposure of about 4,300 internal repositories, including enterprise customer data</h4>
+          <p class="sum">The Hacker News reports that GitHub disclosed an incident on December 11 in which roughly 4,300 internal repositories were exposed and some enterprise customer data was among the material. Details on how access was gained were not in the snippet reviewed, so treat the specifics as unconfirmed until read in the original article.</p>
+          <p class="sum extra">Code repositories often contain tokens, API keys and configuration that outlive the incident itself. Together with other recent breaches of developer-facing vendors, it keeps source-hosting platforms on the list of supply-chain risks.</p>
+          <p class="why"><b>Why it matters:</b> Rotate any secret that could have been shared with a hosting provider, and ask critical vendors how they scan their own repositories for credentials.</p>
           <div class="srcs"><span class="lbl">Reported by</span>
-            <a href="https://darkreading.com/cyberattacks-data-breaches/us-government-agencies-hit-nemesiis-attacks" target="_blank" rel="noopener">Dark Reading</a>
-            <a href="https://securityweek.com/us-government-servers-hacked-via-nemesiis-flaw-in-ai-driven-attacks" target="_blank" rel="noopener">SecurityWeek</a>
-            <a href="https://bleepingcomputer.com/news/security/critical-nemesiis-microsoft-flaw-now-widely-exploited-in-attacks" target="_blank" rel="noopener">BleepingComputer</a>
-            <a href="https://www.esecurityplanet.com/threats/news-nemesiis-us-government-server-backdoors/" target="_blank" rel="noopener">eSecurityPlanet</a>
-            <details class="arts"><summary><span class="count">4 sources · 4 articles</span></summary>
-            <ol>
-              <li><a href="https://darkreading.com/cyberattacks-data-breaches/us-government-agencies-hit-nemesiis-attacks" target="_blank" rel="noopener">US Government Agencies Hit by AI-Driven NemesIIS Attacks</a><span class="o">Dark Reading</span></li>
-              <li><a href="https://securityweek.com/us-government-servers-hacked-via-nemesiis-flaw-in-ai-driven-attacks" target="_blank" rel="noopener">US government servers hacked via NemesIIS flaw in AI-driven attacks</a><span class="o">SecurityWeek</span></li>
-              <li><a href="https://bleepingcomputer.com/news/security/critical-nemesiis-microsoft-flaw-now-widely-exploited-in-attacks" target="_blank" rel="noopener">Critical NemesIIS Microsoft flaw now widely exploited in attacks</a><span class="o">BleepingComputer</span></li>
-              <li><a href="https://www.esecurityplanet.com/threats/news-nemesiis-us-government-server-backdoors/" target="_blank" rel="noopener">NemesIIS: Researchers report backdoors on 81 U.S. government servers</a><span class="o">eSecurityPlanet</span></li>
-            </ol></details></div>
+            <a href="https://thehackernews.com" target="_blank" rel="noopener">The Hacker News</a>
+            <span class="count">1 source · 1 article</span></div>
         </article>
         <article class="card story" data-cat="cyber">
-          <div class="tags"><span class="sev high">High</span><span class="tag">Ransomware · Corporate breach</span></div>
-          <h4>Accenture and Foxconn confirm breaches after ransomware groups claim stolen data</h4>
-          <p class="sum">The Record reports that both companies confirmed separate incidents after ransomware gangs listed them. Accenture said its incident was limited to a single environment and that it is investigating, without commenting on the gang's claim about how much data was taken. Foxconn said it knows of dark-web claims and that it has found no malicious encryption of host systems.</p>
-          <p class="sum extra">BleepingComputer's report on Foxconn says the group WhiteArmor demanded $15 million and that the company confirmed its servers were compromised without saying what data was involved. Dates and attribution vary between outlets, and the groups' claims are unverified. Foxconn also had a separate incident earlier this year.</p>
-          <p class="why"><b>Why it matters:</b> Both are large suppliers to other companies, so their customers should ask what data of theirs sat in the affected environments. Review what you share with big vendors and what each contract says about breach notice.</p>
+          <div class="tags"><span class="sev high">High</span><span class="tag">Ransomware · VMware</span></div>
+          <h4>CISA flags a critical VMware vCenter remote-code-execution flaw as used by ransomware gangs</h4>
+          <p class="sum">BleepingComputer reports that CISA updated its Known Exploited Vulnerabilities entry for a critical vCenter remote-code-execution bug (CVE-2026-59310) to show that ransomware groups are using it. The flaw was patched in July, so the exposure is mainly organizations that have not updated their management servers.</p>
+          <p class="sum extra">The exact date of the CISA update was not clear from the search result, so this may predate the coverage window. vCenter controls entire virtual environments, which makes it a high-value target once an attacker has a foothold.</p>
+          <p class="why"><b>Why it matters:</b> Check that vCenter is patched and not reachable from the internet, and restrict management interfaces to a separate administrative network.</p>
           <div class="srcs"><span class="lbl">Reported by</span>
-            <a href="https://therecord.media/accenture-foxconn-ransomware-cyber" target="_blank" rel="noopener">The Record</a>
-            <a href="https://bleepingcomputer.com/news/security/foxconn-confirms-security-breach-after-hackers-demand-15-million" target="_blank" rel="noopener">BleepingComputer</a>
-            <details class="arts"><summary><span class="count">2 sources · 2 articles</span></summary>
-            <ol>
-              <li><a href="https://therecord.media/accenture-foxconn-ransomware-cyber" target="_blank" rel="noopener">Accenture, Foxconn confirm breaches after ransomware groups claim attacks</a><span class="o">The Record</span></li>
-              <li><a href="https://bleepingcomputer.com/news/security/foxconn-confirms-security-breach-after-hackers-demand-15-million" target="_blank" rel="noopener">Foxconn confirms security breach after hackers demand $15 million</a><span class="o">BleepingComputer</span></li>
-            </ol></details></div>
+            <a href="https://www.bleepingcomputer.com/news/security/cisa-critical-vmware-vcenter-rce-flaw-now-exploited-by-ransomware-gangs/amp/" target="_blank" rel="noopener">BleepingComputer</a>
+            <span class="count">1 source · 1 article</span></div>
+        </article>
+        <article class="card story" data-cat="cyber">
+          <div class="tags"><span class="sev med">Medium</span><span class="tag">Breach · Stored credentials</span></div>
+          <h4>easyDNS breach reportedly exposed AWS keys that customers had stored with the registrar</h4>
+          <p class="sum">The Hacker News reports that a breach at the Canadian domain registrar and DNS provider exposed AWS keys customers had stored there, plus customer contact details and password hashes from its email service. This surfaced in late November, so it is older than the usual window, but it appeared again in this scan.</p>
+          <p class="sum extra">Customers of the service who kept cloud credentials in their DNS or registrar account should assume those keys are compromised. DNS control is also a route to email interception and certificate abuse.</p>
+          <p class="why"><b>Why it matters:</b> Rotate cloud keys held in third-party accounts, enable MFA on registrar and DNS logins, and review who can change DNS records.</p>
+          <div class="srcs"><span class="lbl">Reported by</span>
+            <a href="https://thehackernews.com" target="_blank" rel="noopener">The Hacker News</a>
+            <span class="count">1 source · 1 article</span></div>
         </article>
       </div>
 
@@ -283,58 +283,48 @@
       <div class="sechead story-sec" data-sec="mkt"><h3>Markets &amp; Business</h3><span>Moves big enough to matter</span></div>
       <div class="cards">
         <article class="card story" data-cat="mkt">
-          <div class="tags"><span class="sev high">Market-moving</span><span class="tag">Cyber meets markets · Luxury</span></div>
-          <h4>Italian luxury houses investigate suspected ransomware attacks, with a listed company among them</h4>
-          <p class="sum">The Record reports that Brunello Cucinelli and Loro Piana are investigating suspected attacks after a ransomware group called Emperador claimed to have taken data from several fashion brands and asked for a combined $1.55 million. Euronext's news feed says Brunello Cucinelli, which is listed in Milan, is probing the reported attack.</p>
-          <p class="sum extra">This sits where cyber meets markets: a listed company is under a public extortion claim. FinanceFeeds says the company has not independently confirmed data theft, and the authenticity of the data is unproven. We did not find a reported share-price reaction.</p>
-          <p class="why"><b>Why it matters:</b> Public extortion claims against listed firms can force disclosure decisions before facts are known. Have a plan for what to say, and when, if a gang names your company.</p>
+          <div class="tags"><span class="sev med">Market-moving</span><span class="tag">Equities</span></div>
+          <h4>US stocks close Friday higher for a third session, with the Nasdaq back out of correction territory</h4>
+          <p class="sum">All three major indexes finished Friday, December 18 higher. The S&amp;P 500 closed at 7,301.33 (up about 1.5%), the Dow at 49,574.63 (up about 600 points) and the Nasdaq at 24,888.18 (up about 1.9%). Roundups say about 92% of S&amp;P stocks rose and all 11 sectors advanced.</p>
+          <p class="sum extra">For the week, the S&amp;P gained more than 3% and the Nasdaq about 5%. Micron fell after a cautious outlook weighed on the chip rally. Markets were closed over the weekend, so these are the latest closes.</p>
+          <div class="tickers"><span class="tk">S&amp;P 500 <span class="up">▲1.5%</span></span><span class="tk">NDX <span class="up">▲1.9%</span></span><span class="tk">DOW <span class="up">▲1.2%</span></span></div>
+          <p class="why"><b>Why it matters:</b> A risk-on tape helps private security vendors seeking funding or an exit, which fits the AI-security rounds in the startup radar below.</p>
           <div class="srcs"><span class="lbl">Reported by</span>
-            <a href="https://therecord.media/italy-fashion-ransomware-cyberattacks" target="_blank" rel="noopener">The Record</a>
-            <a href="https://live.euronext.com/en/financial-news/brunello-cucinelli-loro-piana-probe-reported-cyberattack-italian-luxury-firms" target="_blank" rel="noopener">Euronext</a>
-            <a href="https://financefeeds.com/brunello-cucinelli-investigates-emperador-ransomware-claim-as-cyberattack-targets-luxury-sector/" target="_blank" rel="noopener">FinanceFeeds</a>
+            <a href="https://www.lanacion.com.ar/usa/how-major-us-stock-indexes-fared-friday-12182026-nid18122026/" target="_blank" rel="noopener">La Nacion</a>
+            <a href="https://finviz.com/news/435352/dow-adds-600-points-as-stocks-secure-weekly-wins" target="_blank" rel="noopener">Finviz</a>
+            <a href="https://www.thestar.com.my/news/world/2026/12/19/us-stocks-close-higher-extending-rebound-for-3rd-session" target="_blank" rel="noopener">The Star</a>
             <details class="arts"><summary><span class="count">3 sources · 3 articles</span></summary>
             <ol>
-              <li><a href="https://therecord.media/italy-fashion-ransomware-cyberattacks" target="_blank" rel="noopener">Italian luxury fashion houses investigating suspected ransomware attacks</a><span class="o">The Record</span></li>
-              <li><a href="https://live.euronext.com/en/financial-news/brunello-cucinelli-loro-piana-probe-reported-cyberattack-italian-luxury-firms" target="_blank" rel="noopener">Brunello Cucinelli, Loro Piana probe reported cyberattack on Italian luxury firms</a><span class="o">Euronext</span></li>
-              <li><a href="https://financefeeds.com/brunello-cucinelli-investigates-emperador-ransomware-claim-as-cyberattack-targets-luxury-sector/" target="_blank" rel="noopener">Brunello Cucinelli investigates Emperador ransomware claim</a><span class="o">FinanceFeeds</span></li>
+              <li><a href="https://www.lanacion.com.ar/usa/how-major-us-stock-indexes-fared-friday-12182026-nid18122026/" target="_blank" rel="noopener">How major US stock indexes fared Friday 12/18/2026</a><span class="o">La Nacion</span></li>
+              <li><a href="https://finviz.com/news/435352/dow-adds-600-points-as-stocks-secure-weekly-wins" target="_blank" rel="noopener">Dow adds 600 points as stocks secure weekly wins</a><span class="o">Finviz</span></li>
+              <li><a href="https://www.thestar.com.my/news/world/2026/12/19/us-stocks-close-higher-extending-rebound-for-3rd-session" target="_blank" rel="noopener">U.S. stocks close higher, extending rebound for 3rd session</a><span class="o">The Star</span></li>
             </ol></details></div>
-        </article>
-        <article class="card story" data-cat="mkt">
-          <div class="tags"><span class="sev med">Markets</span><span class="tag">US stocks</span></div>
-          <h4>Wall Street rebounds Wednesday after a sharp Tuesday sell-off tied to AI-profit worries</h4>
-          <p class="sum">Per a wire recap, the S&amp;P 500 rose 1.2% to 6,974.08 on Wednesday, the Nasdaq gained 1.5% and the Dow rose 0.4%. The day before, one report says the Dow fell 786 points, or 1.62%, on concerns about the profitability of AI investment and further Federal Reserve rate hikes.</p>
-          <p class="sum extra">We could not find a reliable Thursday close, so the tape above shows Wednesday's levels. Treat the cause of Tuesday's drop as one outlet's reading.</p>
-          <div class="tickers"><span class="tk">S&amp;P 500 <span class="up">▲1.2%</span></span><span class="tk">NASDAQ <span class="up">▲1.5%</span></span><span class="tk">DOW <span class="up">▲0.4%</span></span></div>
-          <div class="srcs"><span class="lbl">Reported by</span>
-            <a href="https://www.lanacion.com.ar/usa/how-major-us-stock-indexes-fared-wednesday-12162026-nid16122026/" target="_blank" rel="noopener">AP via La Nación</a>
-            <a href="https://www.newstribune.com/news/2026/dec/16/oracle-jumps-but-us-stocks-close-down-as-energy/" target="_blank" rel="noopener">News Tribune</a>
-            <span class="count">2 sources · 2 articles</span></div>
         </article>
       </div>
 
       <!-- QUICK HITS -->
       <div class="sechead story-sec" data-sec="hits"><h3>Quick Hits</h3><span>One-liners worth knowing</span></div>
       <ul class="hits">
-        <li class="story" data-cat="cyber"><span class="k">Cyber</span><a href="https://therecord.media/poland-airline-cyberattack-europe" target="_blank" rel="noopener">LOT Polish Airlines confirms data theft after an outside service provider was compromised</a><span class="s">The Record</span></li>
-        <li class="story" data-cat="cyber"><span class="k">Cyber</span><a href="https://therecord.media" target="_blank" rel="noopener">Mississippi DOT reports a cyberattack after the Pear ransomware gang claimed 164 TB</a><span class="s">The Record</span></li>
-        <li class="story" data-cat="cyber"><span class="k">Cyber</span><a href="https://fortune.com/newsletters/termsheet/" target="_blank" rel="noopener">Cognition, maker of Devin, acquires security research firm Zellic; terms not disclosed</a><span class="s">Fortune Term Sheet</span></li>
+        <li class="story" data-cat="cyber"><span class="k">Cyber</span><a href="https://fortune.com/newsletters/termsheet/" target="_blank" rel="noopener">Cognition, the AI lab behind Devin, buys security research firm Zellic (terms undisclosed)</a><span class="s">Fortune Term Sheet</span></li>
+        <li class="story" data-cat="cyber"><span class="k">Cyber</span><a href="https://fortune.com/newsletters/termsheet/" target="_blank" rel="noopener">Term Sheet readers predict a major grid cyberattack in 2027 will drive grid-security investment</a><span class="s">Fortune Term Sheet</span></li>
+        <li class="story" data-cat="mkt"><span class="k">Markets</span><a href="https://www.thestar.com.my/news/world/2026/12/19/us-stocks-close-higher-extending-rebound-for-3rd-session" target="_blank" rel="noopener">Micron falls after a cautious outlook, even as chip stocks rally</a><span class="s">The Star</span></li>
       </ul>
     </main>
 
     <!-- SIDEBAR -->
     <aside>
       <div class="panel">
-        <h5><span>Source Health</span><span>search only</span></h5>
+        <h5><span>Source Health</span><span>7</span></h5>
         <table>
-          <tr><td><span class="dot ok"></span>The Record, SecurityWeek, Dark Reading</td><td class="num">via search</td></tr>
-          <tr><td><span class="dot ok"></span>BleepingComputer</td><td class="num">via search</td></tr>
+          <tr><td><span class="dot warn"></span>Cyber news (BleepingComputer, The Record, Dark Reading, Sophos)</td><td class="num">via search</td></tr>
           <tr><td><span class="dot warn"></span>Krebs, Hacker News, Troy Hunt, Schneier, SANS, SecureWorld, CISA</td><td class="num">not scanned</td></tr>
-          <tr><td><span class="dot warn"></span>Reuters, AP, CNBC, Yahoo, MarketWatch</td><td class="num">not scanned</td></tr>
+          <tr><td><span class="dot warn"></span>Market roundups</td><td class="num">via search</td></tr>
+          <tr><td><span class="dot warn"></span>Reuters, AP, CNBC, MarketWatch, Yahoo, SEC EDGAR</td><td class="num">not scanned</td></tr>
           <tr><td><span class="dot warn"></span>WSJ / Bloomberg</td><td class="num">headline only</td></tr>
-          <tr><td><span class="dot warn"></span>SEC EDGAR, Crunchbase, TechCrunch, PE Hub</td><td class="num">not scanned</td></tr>
-          <tr><td><span class="dot ok"></span>Fortune Term Sheet</td><td class="num">OK · 4 editions</td></tr>
+          <tr><td><span class="dot ok"></span>Fortune Term Sheet</td><td class="num">OK · 3 editions</td></tr>
+          <tr><td><span class="dot warn"></span>Crunchbase, TechCrunch, PE Hub, SecurityWeek funding</td><td class="num">not scanned</td></tr>
         </table>
-        <div class="note">This run could use web search only, not direct page fetches, so listed outlets were checked through search results rather than their feeds.</div>
+        <div class="note">Paywalled stories are summarized from headlines and abstracts. Click through to read in full.</div>
       </div>
     </aside>
   </div>
@@ -343,11 +333,11 @@
     <div class="sechead"><h3>Startup radar</h3><span>Funding rounds, IPOs and private-equity deals · last 7 days</span></div>
     <div class="rstats">
       <div class="rstat"><div class="v">5</div><div class="l">Events tracked</div></div>
-      <div class="rstat"><div class="v">$415M</div><div class="l">Raised in rounds</div></div>
-      <div class="rstat"><div class="v">1</div><div class="l">PE buyout, price undisclosed</div></div>
+      <div class="rstat"><div class="v">$412M</div><div class="l">Raised in rounds</div></div>
+      <div class="rstat"><div class="v">undisclosed</div><div class="l">IPO and PE deals</div></div>
       <div class="rstat"><div class="v">4 of 5</div><div class="l">Aimed at AI security</div></div>
     </div>
-    <p class="rtrend"><b>This week:</b> the money is going to AI-related security: testing AI models, monitoring AI agents and network security built for AI traffic. Doppel's Series D targets AI-driven phishing and impersonation. The one buyout, ITsMine, was an add-on purchase by a PE-backed company, with terms undisclosed.</p>
+    <p class="rtrend"><b>This week:</b> money is going to AI-focused security, from frontier-model testing (Irregular) to brand-fraud defense (Doppel) and agent identity (Aurascape). The only buyout-style deal was a PE-backed add-on for file-access software. No IPOs were found.</p>
     <div class="controls" role="toolbar" aria-label="Filter startup events" style="border-bottom:0;padding-top:0">
       <button class="fbtn rf" data-r="all" aria-pressed="true">All<span class="n">5</span></button>
       <button class="fbtn rf" data-r="seed" aria-pressed="false">Seed<span class="n">1</span></button>
@@ -359,45 +349,44 @@
     </div>
     <div class="rlist">
       <div class="ritem" data-sf="seed">
-        <div><span class="st seed">Seed</span><span class="dt">Dec 16</span></div>
-        <div><h5>Dante Security</h5><p>Tel Aviv company whose software monitors and secures AI agents.</p></div>
-        <div class="amt">$10M<small>seed</small></div>
-        <div class="inv">Lead: <b>NFX</b> · Alpha Drive, Inovia Capital</div>
-        <div class="rs"><a href="https://fortune.com/newsletters/termsheet/" target="_blank" rel="noopener">Fortune Term Sheet</a></div>
-      </div>
-      <div class="ritem" data-sf="pe">
-        <div><span class="st pe">PE buyout</span><span class="dt">Dec 15</span></div>
-        <div><h5>ITsMine</h5><p>Israeli maker of software that tracks sensitive files and can revoke access to them. Bought by CTERA, which is backed by PSG Equity.</p></div>
-        <div class="amt">undisclosed<small></small></div>
-        <div class="inv">Buyer: <b>CTERA</b> (PSG Equity-backed)</div>
+        <div><span class="st seed">Seed</span><span class="dt">Dec 21</span></div>
+        <div><h5>Sablefell</h5><p>London-based developer of AI-powered security technology for enterprises and government. Pre-seed round.</p></div>
+        <div class="amt">$7M<small>pre-seed</small></div>
+        <div class="inv">Lead: <b>Balderton Capital</b> · Revent, Seedcamp, Entrepreneurs First, angels</div>
         <div class="rs"><a href="https://fortune.com/newsletters/termsheet/" target="_blank" rel="noopener">Fortune Term Sheet</a></div>
       </div>
       <div class="ritem" data-sf="b">
-        <div><span class="st b">Series B</span><span class="dt">Dec 15</span></div>
-        <div><h5>Irregular</h5><p>AI security lab that tests frontier AI models for vulnerabilities. Reported valuation $1.5B.</p></div>
+        <div><span class="st b">Series B</span><span class="dt">Dec 17</span></div>
+        <div><h5>Irregular</h5><p>San Francisco AI security research lab that tests frontier AI models for vulnerabilities and builds defenses.</p></div>
         <div class="amt">$200M<small>Series B</small></div>
-        <div class="inv">Lead: <b>Greenoaks</b> · Thrive, Sequoia, Redpoint, Swish Ventures</div>
-        <div class="rs"><a href="https://siliconangle.com/2026/12/15/ai-safety-specialist-irregular-closes-200m-investment/" target="_blank" rel="noopener">SiliconANGLE</a><a href="https://fortune.com/newsletters/termsheet/" target="_blank" rel="noopener">Fortune Term Sheet</a></div>
+        <div class="inv">Lead: <b>Greenoaks</b> · Thrive Capital, Sequoia Capital, Redpoint Ventures, Swish Ventures</div>
+        <div class="rs"><a href="https://fortune.com/newsletters/termsheet/" target="_blank" rel="noopener">Fortune Term Sheet</a></div>
       </div>
       <div class="ritem" data-sf="c">
-        <div><span class="st c">Series D</span><span class="dt">Dec 15</span></div>
-        <div><h5>Doppel</h5><p>San Francisco developer of AI-powered software against phishing, impersonation and fraud.</p></div>
+        <div><span class="st c">Series D</span><span class="dt">Dec 17</span></div>
+        <div><h5>Doppel</h5><p>AI-powered protection against phishing, impersonation and fraud for businesses.</p></div>
         <div class="amt">$150M<small>Series D</small></div>
         <div class="inv">Lead: <b>9Yards Capital</b> · Sony Innovation Fund, 1789 Capital, Demeter Group</div>
         <div class="rs"><a href="https://fortune.com/newsletters/termsheet/" target="_blank" rel="noopener">Fortune Term Sheet</a></div>
       </div>
-      <div class="ritem" data-sf="b">
-        <div><span class="st b">Series B</span><span class="dt">Dec 15</span></div>
-        <div><h5>Aurascape</h5><p>Network security startup built for AI-era traffic, founded by former Palo Alto Networks staff. Total funding above $100M.</p></div>
-        <div class="amt">$55M<small>Series B</small></div>
-        <div class="inv">Co-leads: <b>Seligman Ventures</b>, <b>Mayfield</b> · Menlo, Celesta, CrossPoint</div>
+      <div class="ritem" data-sf="pe">
+        <div><span class="st pe">PE-backed buy</span><span class="dt">Dec 17</span></div>
+        <div><h5>ITsMine</h5><p>Israeli software that tracks sensitive files and lets companies revoke access remotely. Bought by CTERA, which is backed by PSG Equity.</p></div>
+        <div class="amt">undisclosed<small></small></div>
+        <div class="inv">Buyer: <b>CTERA</b> (PSG Equity portfolio)</div>
         <div class="rs"><a href="https://fortune.com/newsletters/termsheet/" target="_blank" rel="noopener">Fortune Term Sheet</a></div>
       </div>
-    </div>
+      <div class="ritem" data-sf="b">
+        <div><span class="st b">Series B</span><span class="dt">Dec 15</span></div>
+        <div><h5>Aurascape</h5><p>Santa Clara AI security platform covering agent identity, data security and threat detection.</p></div>
+        <div class="amt">$55M<small>Series B</small></div>
+        <div class="inv">Lead: <b>Seligman Ventures</b>, <b>Mayfield</b> · Menlo Ventures, Celesta, CrossPoint Capital</div>
+        <div class="rs"><a href="https://letsdatascience.com/news/aurascape-raises-55-million-series-b-launches-zero-bypass-ai-663d87bb" target="_blank" rel="noopener">Let's Data Science</a><a href="https://beinsure.com/news/aurascape-raises-55mn-series-b/" target="_blank" rel="noopener">Beinsure</a></div>
+      </div>
   </section>
 
   <footer>
-    The Asena Brief · Edition #017 · Friday, December 18, 2026 · curated for Asena Security. <b>Notes from this run:</b> this run had web search only, with no direct page fetching, so stories come from search results and each card links the articles found; several are a few days old because fresher items were not surfaced. Most listed sources (Krebs, The Hacker News, Troy Hunt, Schneier, SANS ISC, SecureWorld, CISA, Reuters, AP, CNBC, Yahoo Finance, MarketWatch, SEC EDGAR, Crunchbase, TechCrunch, PE Hub) were not scanned directly. Market tape shows Wednesday Dec 16 closes, since Thursday's could not be found, and omits VIX, yields and other levels. Stories already covered in edition #016 (such as the DOJ break-in) are not repeated, except NemesIIS, updated with new tallies. Startup-radar rows come from the Fortune Term Sheet extract (no public links, so they point to its homepage) plus SiliconANGLE for Irregular. Cognition's Zellic purchase is listed as a quick hit because the buyer is not a PE firm. Stories reported by more than one outlet are merged into one entry. <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a>
+    The Asena Brief · Edition #018 · Monday, December 21, 2026 · curated for Asena Security. <b>Notes from this run:</b> this run had web search only, with no direct page fetching, so stories come from search results and several are a few days old because fresher items were not surfaced. Most listed sources (Krebs, The Hacker News, Troy Hunt, Schneier, SANS ISC, SecureWorld, CISA, Reuters, AP, CNBC, Yahoo Finance, MarketWatch, SEC EDGAR, Crunchbase, TechCrunch, PE Hub) were not scanned directly, and where a Hacker News item had no direct link the card points to its homepage. Market tape shows Friday Dec 18 closes (no VIX, yields or other levels), taken from La Nacion, Finviz and The Star roundups. The vCenter item has an unclear update date, and the easyDNS and GitHub items are from late November and Dec 11. Startup-radar rows come from the Fortune Term Sheet extract (no public article links, so they point to its homepage) plus Lets Data Science and Beinsure for Aurascape. Cognition's Zellic purchase is a quick hit because the buyer is not a PE firm. <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a>
   </footer>
 </div>
 
@@ -421,7 +410,7 @@
   });
 
   /* ---- collapse / read state, saved per edition ---- */
-  const EDITION = '2026-12-18';
+  const EDITION = '2026-12-21';
   const KEY = 'asenaRead:' + EDITION;
   const hash = t => { let h=0; for (const c of t) h=(h*31 + c.charCodeAt(0))|0; return 'h'+(h>>>0).toString(36); };
   let read = new Set();
