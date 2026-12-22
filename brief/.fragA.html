@@ -1,0 +1,101 @@
+      <!-- LEAD STORY -->
+      <article class="lead story" data-cat="cyber">
+        <div class="tags"><span class="sev xb">Lead story</span><span class="sev crit">Critical</span><span class="tag">Supply chain · Stolen credentials · AI-assisted</span></div>
+        <h2>Ivanti pulls its cloud ITSM service offline after attackers use stolen credentials to reach customers' Microsoft 365 tenants</h2>
+        <p class="dek">Microsoft links the abuse of application credentials to a suspected AI-assisted campaign it calls Storm-3429, and a second vendor reports a similar problem.</p>
+        <div class="body">
+          <p>The Hacker News and SecurityWeek report that Ivanti suspended its cloud IT service management product after an attacker used harvested credentials against customer environments. According to the reports, the attacker got into a credential database that customers had shared with the service and succeeded in at least one customer environment, including access to Microsoft 365.</p>
+          <p>Microsoft's own write-up, as covered by The Hacker News, ties the abuse of application credentials in Entra ID tenants to a suspected AI-assisted campaign tracked as Storm-3429. Separately, The Hacker News says ClickDimensions took its platform offline while it investigates hackers abusing customer application secrets across 18 tenants. The common thread is trusted SaaS integrations that hold long-lived secrets for the customer's own cloud.</p>
+        </div>
+        <p class="why" style="margin-top:12px"><b>Why it matters:</b> The breach path runs through the integrations, not the front door. Inventory the third-party apps that hold secrets in your Microsoft 365 and Entra tenants, rotate those secrets, cut the permissions down to what each app needs, and review sign-in logs for service principals acting from unfamiliar locations.</p>
+        <div class="srcs"><span class="lbl">Reported by</span>
+          <a href="https://thehackernews.com/2026/12/ivanti-takes-cloud-itsm-offline-after.html" target="_blank" rel="noopener">The Hacker News<sup>3</sup></a>
+          <a href="https://www.securityweek.com/ivanti-halts-itsm-cloud-in-response-to-ai-assisted-cyberattack/" target="_blank" rel="noopener">SecurityWeek</a>
+          <details class="arts"><summary><span class="count">2 sources · 4 articles</span></summary>
+            <ol>
+              <li><a href="https://thehackernews.com/2026/12/ivanti-takes-cloud-itsm-offline-after.html" target="_blank" rel="noopener">Ivanti Takes Cloud ITSM Offline After Attackers Use Stolen Credentials to Access Microsoft 365</a><span class="o">The Hacker News · Dec 22</span></li>
+              <li><a href="https://thehackernews.com/2026/12/microsoft-links-ivanti-credential-abuse.html" target="_blank" rel="noopener">Microsoft Links Ivanti Credential Abuse to Suspected AI-Assisted Storm-3429 Campaign</a><span class="o">The Hacker News · Dec 22</span></li>
+              <li><a href="https://thehackernews.com/2026/12/clickdimensions-takes-platform-offline.html" target="_blank" rel="noopener">ClickDimensions Takes Platform Offline as Hackers Abuse App Secrets Across 18 Tenants</a><span class="o">The Hacker News · Dec 22</span></li>
+              <li><a href="https://www.securityweek.com/ivanti-halts-itsm-cloud-in-response-to-ai-assisted-cyberattack/" target="_blank" rel="noopener">Ivanti Halts ITSM Cloud in Response to AI-Assisted Cyberattack</a><span class="o">SecurityWeek · Dec 22</span></li>
+            </ol></details>
+        </div>
+      </article>
+
+      <!-- CYBER -->
+      <div class="sechead story-sec" data-sec="cyber"><h3>Cybersecurity</h3><span>Threats, vulnerabilities, breaches</span></div>
+      <div class="cards">
+        <article class="card story" data-cat="cyber">
+          <div class="tags"><span class="sev crit">Critical</span><span class="tag">iOS zero-day · Targeted attack</span></div>
+          <h4>Apple patches an iPhone zero-day in MobileBackup that may have been used in targeted attacks</h4>
+          <p class="sum">Apple fixed CVE-2026-145459, a flaw in the MobileBackup component that allows arbitrary code execution, and says it may have been exploited in highly targeted attacks. The Hacker News and SecurityWeek both cover the fix.</p>
+          <p class="sum extra">SecurityWeek adds that OpenAI's GPT-6.2 Cyber model helped with the investigation into the flaw. Targeted zero-days usually hit a small group of high-risk people first, but the patch tells everyone else what to fix.</p>
+          <p class="why"><b>Why it matters:</b> Push the iOS update to managed devices now, and tell executives and anyone with a high public profile to update personally today.</p>
+          <div class="srcs"><span class="lbl">Reported by</span>
+            <a href="https://thehackernews.com/2026/12/apple-patches-iphone-zero-day.html" target="_blank" rel="noopener">The Hacker News</a>
+            <a href="https://www.securityweek.com/apple-resolves-ios-zero-day-linked-to-highly-targeted-attack/" target="_blank" rel="noopener">SecurityWeek</a>
+            <details class="arts"><summary><span class="count">2 sources · 2 articles</span></summary>
+            <ol>
+              <li><a href="https://thehackernews.com/2026/12/apple-patches-iphone-zero-day.html" target="_blank" rel="noopener">Apple Patches iPhone Zero-Day Vulnerability Suspected of Exploitation in Targeted Attacks</a><span class="o">The Hacker News · Dec 22</span></li>
+              <li><a href="https://www.securityweek.com/apple-resolves-ios-zero-day-linked-to-highly-targeted-attack/" target="_blank" rel="noopener">Apple Resolves iOS Zero-Day Linked to Highly Targeted Attack</a><span class="o">SecurityWeek · Dec 22</span></li>
+            </ol></details></div>
+        </article>
+        <article class="card story" data-cat="cyber">
+          <div class="tags"><span class="sev high">High</span><span class="tag">Indictment · Cybercrime</span></div>
+          <h4>US unseals an indictment against two alleged ShinyHunters members, tied to the 60-plus-company hacks and BreachForums</h4>
+          <p class="sum">The Justice Department named two men, already facing prosecution in France, in an indictment tied to the ShinyHunters group. The Hacker News puts the alleged hacks at more than 60 companies, and SecurityWeek says the pair are accused of running operations since 2020 and setting up the second BreachForums in 2023.</p>
+          <p class="sum extra">Krebs reports that murder-for-hire allegations against the group's alleged leader have also come out in a Dutch court. The Record frames the case around the BreachForums suspects.</p>
+          <p class="why"><b>Why it matters:</b> Arrests do not end the data-extortion model. The group's usual methods, help-desk social engineering and stolen SaaS tokens, still work, so keep MFA-reset and token controls on the list.</p>
+          <div class="srcs"><span class="lbl">Reported by</span>
+            <a href="https://thehackernews.com/2026/12/us-unseals-shinyhunters-indictment-over.html" target="_blank" rel="noopener">The Hacker News</a>
+            <a href="https://therecord.media/shinyhunters-breachforums-suspects-us-indictment-unsealed" target="_blank" rel="noopener">The Record</a>
+            <a href="https://krebsonsecurity.com/2026/12/alleged-shinyhunters-members-indicted-as-murder-for-hire-details-emerge/" target="_blank" rel="noopener">Krebs on Security</a>
+            <a href="https://www.securityweek.com/us-charges-two-suspected-shinyhunters-hackers-held-in-france/" target="_blank" rel="noopener">SecurityWeek</a>
+            <details class="arts"><summary><span class="count">4 sources · 4 articles</span></summary>
+            <ol>
+              <li><a href="https://thehackernews.com/2026/12/us-unseals-shinyhunters-indictment-over.html" target="_blank" rel="noopener">U.S. Unseals ShinyHunters Indictment Over Alleged Hacks of More Than 60 Companies</a><span class="o">The Hacker News · Dec 22</span></li>
+              <li><a href="https://therecord.media/shinyhunters-breachforums-suspects-us-indictment-unsealed" target="_blank" rel="noopener">US unseals indictment of two alleged members of ShinyHunters cybercrime group</a><span class="o">The Record · Dec 21</span></li>
+              <li><a href="https://krebsonsecurity.com/2026/12/alleged-shinyhunters-members-indicted-as-murder-for-hire-details-emerge/" target="_blank" rel="noopener">Alleged ShinyHunters Members Indicted as Murder-for-Hire Details Emerge</a><span class="o">Krebs on Security · Dec 21</span></li>
+              <li><a href="https://www.securityweek.com/us-charges-two-suspected-shinyhunters-hackers-held-in-france/" target="_blank" rel="noopener">US Charges Two Suspected ShinyHunters Hackers Held in France</a><span class="o">SecurityWeek · Dec 22</span></li>
+            </ol></details></div>
+        </article>
+        <article class="card story" data-cat="cyber">
+          <div class="tags"><span class="sev info">Analysis</span><span class="tag">AI security · Offense</span></div>
+          <h4>Anthropic and OpenAI release models with stronger offensive cyber skills; OpenAI's GPT-6.2 Cyber can work on compiled code</h4>
+          <p class="sum">The Hacker News reports that both labs launched new models with stronger offensive security capabilities. SecurityWeek says OpenAI's GPT-6.2 Cyber can reverse engineer compiled software and firmware, find flaws, build exploits and write patches without source code.</p>
+          <p class="sum extra">SecurityWeek also reports that Microsoft CEO Satya Nadella criticized the labs' pricing for cyber defense and shared concern about the falling barrier to sophisticated attacks. Both the Ivanti story above and the Hunt.io report below involve suspected AI assistance.</p>
+          <p class="why"><b>Why it matters:</b> Expect shorter gaps between a patch and a working exploit. Prioritize internet-facing and end-of-life firmware, and ask vendors how they will use these tools defensively.</p>
+          <div class="srcs"><span class="lbl">Reported by</span>
+            <a href="https://thehackernews.com/2026/12/anthropic-and-openai-launch-new-ai.html" target="_blank" rel="noopener">The Hacker News</a>
+            <a href="https://www.securityweek.com/openais-new-gpt-6-2-cyber-finds-and-patches-flaws-without-source-code/" target="_blank" rel="noopener">SecurityWeek<sup>2</sup></a>
+            <details class="arts"><summary><span class="count">2 sources · 3 articles</span></summary>
+            <ol>
+              <li><a href="https://thehackernews.com/2026/12/anthropic-and-openai-launch-new-ai.html" target="_blank" rel="noopener">Anthropic and OpenAI Launch New AI Models With Stronger Offensive Cyber Capabilities</a><span class="o">The Hacker News · Dec 22</span></li>
+              <li><a href="https://www.securityweek.com/openais-new-gpt-6-2-cyber-finds-and-patches-flaws-without-source-code/" target="_blank" rel="noopener">OpenAI's New GPT-6.2 Cyber Finds and Patches Flaws Without Source Code</a><span class="o">SecurityWeek · Dec 22</span></li>
+              <li><a href="https://www.securityweek.com/microsoft-ceo-satya-nadella-takes-aim-at-ai-labs-pricing-for-cyber-defense/" target="_blank" rel="noopener">Microsoft CEO Satya Nadella Takes Aim at AI Labs' Pricing for Cyber Defense</a><span class="o">SecurityWeek · Dec 22</span></li>
+            </ol></details></div>
+        </article>
+        <article class="card story" data-cat="cyber">
+          <div class="tags"><span class="sev high">High</span><span class="tag">Breach · Healthcare · SEC filing</span></div>
+          <h4>Quest Diagnostics tells the SEC that data on roughly 2.4 to 2.5 million people was stolen from a test-results system</h4>
+          <p class="sum">The Record reports that Quest Diagnostics said in an SEC filing that sensitive data was stolen from a system that manages test results. The headline puts the total at more than 2.4 million people, and the article text says about 2.5 million. This is a case where a cyber incident and market disclosure rules meet, since the notice came through the SEC.</p>
+          <p class="sum extra">Separately, SecurityWeek reports that AdvancedMD took its cloud platform offline after finding unauthorized activity, disrupting a healthcare platform used by about 65,000 US practitioners.</p>
+          <p class="why"><b>Why it matters:</b> Healthcare vendors and labs hold data that cannot be changed after a leak. Review which third-party health platforms sit in your clients' workflows, and make sure outage plans cover a vendor that goes dark.</p>
+          <div class="srcs"><span class="lbl">Reported by</span>
+            <a href="https://therecord.media/quest-cyberattack-data-sec" target="_blank" rel="noopener">The Record</a>
+            <a href="https://www.securityweek.com/cyberattack-disrupts-healthcare-platform-used-by-65000-us-practitioners/" target="_blank" rel="noopener">SecurityWeek</a>
+            <details class="arts"><summary><span class="count">2 sources · 2 articles</span></summary>
+            <ol>
+              <li><a href="https://therecord.media/quest-cyberattack-data-sec" target="_blank" rel="noopener">Quest Diagnostics says data stolen in cyberattack affects more than 2.4 million people</a><span class="o">The Record · Dec 21</span></li>
+              <li><a href="https://www.securityweek.com/cyberattack-disrupts-healthcare-platform-used-by-65000-us-practitioners/" target="_blank" rel="noopener">Cyberattack Disrupts Healthcare Platform Used by 65,000 US Practitioners</a><span class="o">SecurityWeek · Dec 22</span></li>
+            </ol></details></div>
+        </article>
+        <article class="card story" data-cat="cyber">
+          <div class="tags"><span class="sev med">Research</span><span class="tag">AI agents · Defense sector</span></div>
+          <h4>Hunt.io reports AI agents running a hacking campaign against US and European defense companies</h4>
+          <p class="sum">The Record reports that Hunt.io found AI agents choosing victims, exploiting flaws and planning next steps, often with little human involvement, in a campaign aimed at defense industry targets in the US and Europe.</p>
+          <p class="why"><b>Why it matters:</b> Automated attackers work faster and at any hour. Defense contractors and their suppliers should check that detection and response do not rely on slow human triage for basic steps.</p>
+          <div class="srcs"><span class="lbl">Reported by</span>
+            <a href="https://therecord.media/ai-agents-in-hacking-campaign-targeting-defense-companies" target="_blank" rel="noopener">The Record</a>
+            <span class="count">1 source · 1 article</span></div>
+        </article>
+      </div>
