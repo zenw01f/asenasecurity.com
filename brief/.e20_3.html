@@ -1,0 +1,61 @@
+      <!-- CYBER -->
+      <div class="sechead story-sec" data-sec="cyber"><h3>Cybersecurity</h3><span>Threats, vulnerabilities, breaches</span></div>
+      <div class="cards">
+        <article class="card story" data-cat="cyber">
+          <div class="tags"><span class="sev crit">Critical</span><span class="tag">0-day · KEV</span></div>
+          <h4>CISA urges urgent patching of a ServiceNow flaw that was exploited as a zero-day</h4>
+          <p class="sum">SecurityWeek reports that CISA is pressing organizations to patch a ServiceNow sandbox-escape vulnerability that attackers exploited before a fix was available. The Hacker News reported last week that a critical ServiceNow AI Platform bug was being exploited to run code without authentication.</p>
+          <p class="sum extra">This card is written from headlines and listing snippets; the SecurityWeek article itself could not be opened this run. ServiceNow's hosted instances are patched by the vendor, but self-hosted and older release families depend on customer action.</p>
+          <p class="why"><b>Why it matters:</b> ServiceNow often holds credentials and workflow access to many other systems. Confirm the patch level of every instance, including dev and sub-production, and review recent script and integration changes.</p>
+          <div class="tickers"><span class="tk">NOW</span></div>
+          <div class="srcs"><span class="lbl">Reported by</span>
+            <a href="https://www.securityweek.com/cisa-calls-for-urgent-patching-of-servicenow-flaw-exploited-as-zero-day/" target="_blank" rel="noopener">SecurityWeek</a>
+            <span class="count">1 source · 1 article</span></div>
+        </article>
+        <article class="card story" data-cat="cyber">
+          <div class="tags"><span class="sev high">High</span><span class="tag">Breach · Supply chain</span></div>
+          <h4>Redis confirms credentials stolen in last week's breach were later used for unauthorized access</h4>
+          <p class="sum">According to The Hacker News, Redis says credentials exposed when attackers got into its development systems were afterwards used to gain access elsewhere, and attempts to use them are still coming in. Redis has not said which systems were reached. It says no production database was affected and its published software was not modified.</p>
+          <p class="sum extra">The intrusion began Dec 13 with a compromised access key; a day later the attacker used GitHub tokens to plant malicious workflows and took 8.4 MB of backup data from 26 entry-level customer databases. Redis now asks users to remove the old signing key for Redis Open Source packages and install the replacement, and to turn on MFA or SSO for Redis Cloud. Earlier advice to pin to pre-Dec 14 versions no longer applies.</p>
+          <p class="why"><b>Why it matters:</b> Update package-signing trust for Redis repos and enforce MFA on Redis Cloud accounts. It is also a reminder that CI tokens and stored keys in dev systems are a direct path to customers.</p>
+          <div class="srcs"><span class="lbl">Reported by</span>
+            <a href="https://thehackernews.com/2026/12/redis-confirms-stolen-credentials-were.html" target="_blank" rel="noopener">The Hacker News</a>
+            <span class="count">1 source · 1 article</span></div>
+        </article>
+        <article class="card story" data-cat="cyber">
+          <div class="tags"><span class="sev high">High</span><span class="tag">Breach · Payment cards</span></div>
+          <h4>Guitar Center says payment card data for 4.3 million customers was stolen in a Black Friday breach</h4>
+          <p class="sum">The Record reports that attackers took card data on more than 4.3 million people who shopped online over roughly the past decade; Oregon officials put the figure at 4,372,397. The attack began Nov 27. The company found that the intruders used an API key in a legacy cloud app, exploited a flaw in a public legacy server, and stole an encryption key that unlocked stored card numbers.</p>
+          <p class="sum extra">Names, addresses, emails, phone numbers and expiration dates were taken, but not security codes, and most of the cards had already expired. Guitar Center says it took the vulnerable proxy server offline, rotated credentials, removed legacy components and notified the FBI and card brands. No group has claimed the attack.</p>
+          <p class="why"><b>Why it matters:</b> A textbook case of legacy debt. Old apps, keys stored alongside data, and years of retained card numbers turned one foothold into a multi-million-record breach. Worth using in data-retention and key-management discussions.</p>
+          <div class="srcs"><span class="lbl">Reported by</span>
+            <a href="https://therecord.media/guitar-center-says-credit-cards-stolen-data-breach" target="_blank" rel="noopener">The Record</a>
+            <span class="count">1 source · 1 article</span></div>
+        </article>
+        <article class="card story" data-cat="cyber">
+          <div class="tags"><span class="sev med">Medium</span><span class="tag">Government · Breach claim</span></div>
+          <h4>USPS says it contained a cyberattack after a group posted samples of allegedly stolen data</h4>
+          <p class="sum">The Record reports that the US Postal Service found suspicious activity on its servers, investigated and contained it. A group calling itself the Cabal posted a small sample of data it says came from USPS. The agency says there is no sign of a widespread attack and its systems are running normally.</p>
+          <p class="sum extra">USPS did not say when the intrusion happened or how many records may be involved, and did not respond to questions about the posted sample. The Record places it alongside a run of recent breaches at federal agencies and the US bankruptcy courts.</p>
+          <p class="why"><b>Why it matters:</b> Expect postal-themed phishing to use the news. Remind staff that delivery-notice texts and emails are a top lure during the holidays.</p>
+          <div class="srcs"><span class="lbl">Reported by</span>
+            <a href="https://therecord.media/usps-contained-cyberattack-after-suspicious-activity" target="_blank" rel="noopener">The Record</a>
+            <span class="count">1 source · 1 article</span></div>
+        </article>
+        <article class="card story" data-cat="cyber">
+          <div class="tags"><span class="sev crit">Critical</span><span class="tag">Patches · Data tools</span></div>
+          <h4>Critical fixes for MongoDB Ops Manager and Grafana: one lets outsiders reset admin passwords, the other lets Viewers run code</h4>
+          <p class="sum">The Hacker News reports a critical MongoDB Ops Manager flaw (CVE-2026-155101) that lets an unauthenticated attacker reset administrator passwords, and a critical Grafana SQL Expressions bug (CVE-2026-142621) that a user with only Viewer rights could use to execute arbitrary code. Both vendors have released patches.</p>
+          <p class="sum extra">This card is written from headlines and listing snippets. Ops Manager controls entire MongoDB fleets, and Grafana is commonly connected to many data sources with stored credentials, so both are high-value targets.</p>
+          <p class="why"><b>Why it matters:</b> Patch both this week, keep management consoles off the internet, and audit who holds Viewer access in Grafana.</p>
+          <div class="tickers"><span class="tk">MDB</span></div>
+          <div class="srcs"><span class="lbl">Reported by</span>
+            <a href="https://thehackernews.com/2026/12/critical-mongodb-ops-manager-flaw-lets.html" target="_blank" rel="noopener">The Hacker News<sup>2</sup></a>
+            <details class="arts"><summary><span class="count">1 source · 2 articles</span></summary>
+            <ol>
+              <li><a href="https://thehackernews.com/2026/12/critical-mongodb-ops-manager-flaw-lets.html" target="_blank" rel="noopener">Critical MongoDB Ops Manager flaw lets unauthenticated attackers reset admin passwords</a><span class="o">The Hacker News · Dec 23</span></li>
+              <li><a href="https://thehackernews.com/2026/12/grafana-patches-critical-sql.html" target="_blank" rel="noopener">Grafana patches critical SQL Expressions flaw that could let Viewers execute arbitrary code</a><span class="o">The Hacker News · Dec 23</span></li>
+            </ol></details></div>
+        </article>
+      </div>
+
