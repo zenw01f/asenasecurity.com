@@ -1,0 +1,25 @@
+      <!-- LEAD STORY -->
+      <article class="lead story" data-cat="cyber">
+        <div class="tags"><span class="sev xb">Lead story</span><span class="sev crit">Critical</span><span class="tag">Supply chain · Cloud identity · Follow-up</span></div>
+        <h2>Ivanti breach update: Microsoft says the attackers planted their own app secrets in customer tenants, so rotating Ivanti's credentials may not lock them out</h2>
+        <p class="dek">Yesterday's story was stolen integration credentials; today's is persistence that outlives the obvious fix.</p>
+        <div class="body">
+          <p>Microsoft's investigation, as summarized by The Hacker News, says the group it tracks as Storm-3429 used credentials taken from Ivanti's cloud service desk to add new client secrets and certificates to other applications inside customer Microsoft tenants between Dec 18 and 21, then signed in with them. Some of the added secrets were set to expire in December 2028. In some environments the attackers also pulled Azure storage keys and AKS administrator credentials, though no use of those has been reported.</p>
+          <p>Ivanti's ITSM and IT Asset Management cloud environments remain suspended, while its separate FedRAMP environment stayed online. Ivanti says hundreds of customers saw attempts to use the stolen credentials but has not said how many attempts succeeded. It attributes the intrusion to the ARTEX AI attack tool and says it does not believe a zero-day was involved. Its guidance lists about 30 categories of credentials to replace, plus any secrets stored in mailboxes the attackers searched.</p>
+          <p>Third-party responders differ on scale: Obsidian Security reported four successful sign-ins across three organizations in about a minute, while Nomios found no added credentials in the environments it reviewed.</p>
+        </div>
+        <p class="why" style="margin-top:12px"><b>Why it matters:</b> For any organization that connected Ivanti's cloud service desk to Microsoft 365 or Azure, rotating the integration secret is only step one. Review every app registration and service principal for secrets or certificates added since Dec 18, check sign-in logs for those apps, and rotate storage keys and any credentials kept in mailboxes. The same playbook applies to any SaaS tool holding Graph permissions.</p>
+        <div class="tickers" style="margin-top:10px"><span class="tk">MSFT</span><span class="tk">Ivanti (private)</span></div>
+        <div class="srcs"><span class="lbl">Reported by</span>
+          <a href="https://thehackernews.com/2026/12/hackers-behind-ivanti-breach-signed-in.html" target="_blank" rel="noopener">The Hacker News</a>
+          <a href="https://www.securityweek.com/ivanti-halts-itsm-cloud-in-response-to-ai-assisted-cyberattack/" target="_blank" rel="noopener">SecurityWeek</a>
+          <a href="https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/" target="_blank" rel="noopener">Microsoft Security Blog</a>
+          <details class="arts"><summary><span class="count">3 sources · 3 articles</span></summary>
+            <ol>
+              <li><a href="https://thehackernews.com/2026/12/hackers-behind-ivanti-breach-signed-in.html" target="_blank" rel="noopener">Hackers behind Ivanti breach signed in to Microsoft tenants using app secrets they created</a><span class="o">The Hacker News · Dec 23</span></li>
+              <li><a href="https://www.securityweek.com/ivanti-halts-itsm-cloud-in-response-to-ai-assisted-cyberattack/" target="_blank" rel="noopener">Ivanti halts ITSM cloud in response to AI-assisted cyberattack</a><span class="o">SecurityWeek · Dec 22 (headline only; page blocked)</span></li>
+              <li><a href="https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/" target="_blank" rel="noopener">Storm-3429 targets Ivanti integration credentials (investigation report, linked by The Hacker News)</a><span class="o">Microsoft · Dec 22</span></li>
+            </ol></details>
+        </div>
+      </article>
+
