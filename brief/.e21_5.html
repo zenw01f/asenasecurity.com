@@ -1,0 +1,65 @@
+    <!-- SIDEBAR -->
+    <aside>
+      <div class="panel">
+        <h5><span>Source Health</span><span>25</span></h5>
+        <table>
+          <tr><td><span class="dot ok"></span>The Hacker News, The Record, Schneier, SANS ISC, SecureWorld</td><td class="num">OK</td></tr>
+          <tr><td><span class="dot ok"></span>Krebs, Troy Hunt</td><td class="num">OK, nothing new since Dec 21</td></tr>
+          <tr><td><span class="dot ok"></span>CISA advisories and KEV</td><td class="num">OK</td></tr>
+          <tr><td><span class="dot warn"></span>SecurityWeek</td><td class="num">homepage OK; feed timed out, articles blocked (403)</td></tr>
+          <tr><td><span class="dot warn"></span>Dark Reading</td><td class="num">feed OK, articles blocked (403)</td></tr>
+          <tr><td><span class="dot warn"></span>BleepingComputer</td><td class="num">failed (403)</td></tr>
+          <tr><td><span class="dot ok"></span>Yahoo Finance, CNBC, MarketWatch</td><td class="num">OK</td></tr>
+          <tr><td><span class="dot warn"></span>WSJ, Bloomberg</td><td class="num">headline only</td></tr>
+          <tr><td><span class="dot warn"></span>Reuters, AP</td><td class="num">failed (blocked)</td></tr>
+          <tr><td><span class="dot ok"></span>SEC EDGAR 8-K Item 1.05</td><td class="num">OK, no filings Dec 22–24</td></tr>
+          <tr><td><span class="dot ok"></span>Fortune Term Sheet</td><td class="num">OK, no edition since Dec 22</td></tr>
+          <tr><td><span class="dot ok"></span>Crunchbase News, TechCrunch, Renaissance Capital</td><td class="num">OK</td></tr>
+          <tr><td><span class="dot warn"></span>SecurityWeek funding page</td><td class="num">failed (403)</td></tr>
+          <tr><td><span class="dot warn"></span>PE Hub</td><td class="num">failed (redirects elsewhere)</td></tr>
+          <tr><td><span class="dot warn"></span>SEC Form D, S-1</td><td class="num">not scanned</td></tr>
+        </table>
+        <div class="note">SecurityWeek, WSJ and Bloomberg items are written from headlines and listing summaries. Quick Hits come from headlines and short summaries.</div>
+      </div>
+    </aside>
+  </div>
+
+  <section class="radar" id="radar" aria-label="Cybersecurity startup radar">
+    <div class="sechead"><h3>Startup radar</h3><span>Funding rounds, IPOs and private-equity deals · last 7 days</span></div>
+    <div class="rstats">
+      <div class="rstat"><div class="v">2</div><div class="l">Events tracked</div></div>
+      <div class="rstat"><div class="v">$7M</div><div class="l">Raised in rounds</div></div>
+      <div class="rstat"><div class="v">$6.3B</div><div class="l">IPO and PE deals</div></div>
+      <div class="rstat"><div class="v">2 of 2</div><div class="l">Aimed at AI or data</div></div>
+    </div>
+    <p class="rtrend"><b>This week:</b> very quiet for new money. Sablefell's $7M pre-seed is the only cybersecurity round found in the 7-day window. The big number is a milestone on an older deal: Varonis shareholders cleared its sale to Thoma Bravo's Proofpoint, first signed in October. No cybersecurity IPOs were found, and Fortune Term Sheet is off until Jan 4.</p>
+    <div class="controls" role="toolbar" aria-label="Filter startup events" style="border-bottom:0;padding-top:0">
+      <button class="fbtn rf" data-r="all" aria-pressed="true">All<span class="n">2</span></button>
+      <button class="fbtn rf" data-r="seed" aria-pressed="false">Seed<span class="n">1</span></button>
+      <button class="fbtn rf" data-r="a" aria-pressed="false">Series A<span class="n">0</span></button>
+      <button class="fbtn rf" data-r="b" aria-pressed="false">Series B<span class="n">0</span></button>
+      <button class="fbtn rf" data-r="c" aria-pressed="false">Series C+<span class="n">0</span></button>
+      <button class="fbtn rf" data-r="ipo" aria-pressed="false">IPO<span class="n">0</span></button>
+      <button class="fbtn rf" data-r="pe" aria-pressed="false">PE buyout<span class="n">1</span></button>
+    </div>
+    <div class="rlist">
+      <div class="ritem" data-sf="pe">
+        <div><span class="st pe">PE buyout</span><span class="dt">Dec 22</span></div>
+        <div><h5>Varonis (VRNS)</h5><p>Data security company. Shareholders approved the sale agreed in October; closing is still pending.</p></div>
+        <div class="amt">$6.3B<small>$49.75 a share, cash</small></div>
+        <div class="inv">Buyer: <b>Proofpoint</b> · owned by Thoma Bravo</div>
+        <div class="rs"><a href="https://www.sec.gov/Archives/edgar/data/1361113/000121390026131948/ea0316198-8k_varonis.htm" target="_blank" rel="noopener">SEC 8-K</a><a href="https://www.sec.gov/Archives/edgar/data/0001361113/000121390026120640/ea0310652-03.htm" target="_blank" rel="noopener">SEC proxy</a></div>
+      </div>
+      <div class="ritem" data-sf="seed">
+        <div><span class="st seed">Pre-seed</span><span class="dt">Dec 21</span></div>
+        <div><h5>Sablefell</h5><p>London-based developer of AI-powered cybersecurity technology for enterprises and government organizations.</p></div>
+        <div class="amt">$7M<small>pre-seed</small></div>
+        <div class="inv">Lead: <b>Balderton Capital</b> · Revent, Seedcamp, Entrepreneurs First, angels</div>
+        <div class="rs"><a href="https://fortune.com/newsletters/termsheet/" target="_blank" rel="noopener">Fortune Term Sheet</a></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    The Asena Brief · curated for Asena Security · Stories reported by more than one outlet are merged into one entry with every source listed. Choices this edition: the market tape shows Yahoo Finance levels from early trading on Dec 24, not a close; the lead and the Trellix card update stories from earlier editions; Varonis is on the radar as a private-equity deal because its buyer is a Thoma Bravo portfolio company, and its row marks the shareholder vote, not a new deal; Cyera's $1B round left the radar because search results date its announcement to Dec 16, outside the 7-day window; Palo Alto Networks' purchase of Terra Security is a strategic acquisition, so it is in Markets and not on the radar; article counts include two background pieces from Dec 16; some listed sources failed or were not scanned (see Source Health). Summaries are original and attribute claims to the outlets. <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a>
+  </footer>

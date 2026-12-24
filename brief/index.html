@@ -182,14 +182,14 @@
 
 <!-- MARKET TAPE -->
 <div class="tape"><div class="wrap">
-  <span><b>S&amp;P 500</b>7,337.76 <span class="up">▲0.27%</span></span>
-  <span><b>NASDAQ</b>24,854.35 <span class="up">▲0.44%</span></span>
-  <span><b>DOW</b>49,884.88 <span class="up">▲0.21%</span></span>
-  <span><b>RUSSELL 2000</b>2,673.49 <span class="down">▼0.13%</span></span>
-  <span><b>VIX</b>16.32 <span class="down">▼5.93%</span></span>
-  <span><b>US10Y</b>5.03% <span class="up">▲0.34%</span></span>
-  <span><b>WTI</b>81.41 <span class="down">▼3.47%</span></span>
-  <span class="stamp">Yahoo Finance · Dec 23 intraday</span>
+  <span><b>S&amp;P 500</b>7,417.20 <span class="up">▲0.53%</span></span>
+  <span><b>NASDAQ</b>25,196.42 <span class="up">▲0.67%</span></span>
+  <span><b>DOW</b>50,359.04 <span class="up">▲0.50%</span></span>
+  <span><b>RUSSELL 2000</b>2,694.63 <span class="up">▲0.22%</span></span>
+  <span><b>VIX</b>15.38 <span class="down">▼1.91%</span></span>
+  <span><b>US10Y</b>5.02% <span class="up">▲0.26%</span></span>
+  <span><b>WTI</b>80.69 <span class="down">▼0.74%</span></span>
+  <span class="stamp">Yahoo Finance · Dec 24, about 9:50 AM ET</span>
 </div></div>
 
 <div class="wrap">
@@ -199,8 +199,8 @@
     <h1 class="title">The Asena Brief</h1>
     <div class="kicker">Cyber &nbsp;·&nbsp; Markets &nbsp;·&nbsp; Where they collide</div>
     <div class="mastmeta">
-      <span><strong>Wednesday, December 23, 2026</strong> · Edition #020</span>
-      <span><strong>24</strong> articles from <strong>6</strong> sources, merged into <strong>14</strong> stories</span>
+      <span><strong>Thursday, December 24, 2026</strong> · Edition #021</span>
+      <span><strong>27</strong> articles from <strong>12</strong> sources, merged into <strong>14</strong> stories</span>
       <span>Next edition: weekdays · 6:00 AM PT</span>
     </div>
   </header>
@@ -208,8 +208,8 @@
   <!-- CONTROLS -->
   <div class="controls" role="toolbar" aria-label="Filter stories">
     <button class="fbtn" data-f="all" aria-pressed="true">All<span class="n">14</span></button>
-    <button class="fbtn" data-f="cyber" aria-pressed="false">Cyber<span class="n">11</span></button>
-    <button class="fbtn" data-f="mkt" aria-pressed="false">Markets<span class="n">3</span></button>
+    <button class="fbtn" data-f="cyber" aria-pressed="false">Cyber<span class="n">10</span></button>
+    <button class="fbtn" data-f="mkt" aria-pressed="false">Markets<span class="n">4</span></button>
     <span class="spacer"></span>
     <span class="readcount" id="readcount">0 read</span>
     <button class="fbtn" id="hideread" aria-pressed="false">Hide read</button>
@@ -223,25 +223,23 @@
 
       <!-- LEAD STORY -->
       <article class="lead story" data-cat="cyber">
-        <div class="tags"><span class="sev xb">Lead story</span><span class="sev crit">Critical</span><span class="tag">Supply chain · Cloud identity · Follow-up</span></div>
-        <h2>Ivanti breach update: Microsoft says the attackers planted their own app secrets in customer tenants, so rotating Ivanti's credentials may not lock them out</h2>
-        <p class="dek">Yesterday's story was stolen integration credentials; today's is persistence that outlives the obvious fix.</p>
+        <div class="tags"><span class="sev xb">Lead story</span><span class="sev crit">Critical</span><span class="tag">Ransomware · Public sector · Follow-up</span></div>
+        <h2>Omaha confirms ransomware as the INC gang threatens to leak stolen data, while Kansas joins the states declaring cyber emergencies</h2>
+        <p class="dek">The city now says data was taken, and the attackers' six-day clock runs through the holiday week.</p>
         <div class="body">
-          <p>Microsoft's investigation, as summarized by The Hacker News, says the group it tracks as Storm-3429 used credentials taken from Ivanti's cloud service desk to add new client secrets and certificates to other applications inside customer Microsoft tenants between Dec 18 and 21, then signed in with them. Some of the added secrets were set to expire in December 2028. In some environments the attackers also pulled Azure storage keys and AKS administrator credentials, though no use of those has been reported.</p>
-          <p>Ivanti's ITSM and IT Asset Management cloud environments remain suspended, while its separate FedRAMP environment stayed online. Ivanti says hundreds of customers saw attempts to use the stolen credentials but has not said how many attempts succeeded. It attributes the intrusion to the ARTEX AI attack tool and says it does not believe a zero-day was involved. Its guidance lists about 30 categories of credentials to replace, plus any secrets stored in mailboxes the attackers searched.</p>
-          <p>Third-party responders differ on scale: Obsidian Security reported four successful sign-ins across three organizations in about a minute, while Nomios found no added credentials in the environments it reviewed.</p>
+          <p>The Record reports that Omaha's mayor and the Douglas County board chairman confirmed on Wednesday that the attack that surfaced Dec 13 was ransomware and that data was stolen. The INC gang claimed it on Tuesday evening and gave six days to pay an undisclosed ransom. The attack took down government internet and phone networks as well as police systems. The city has not said what was taken; forensic work continues with the FBI.</p>
+          <p>Separately, Kansas Gov. Laura Kelly declared a state of emergency on Monday over the attack on the state's unemployment system. The Record counts Kansas as the third state to do so, after Missouri and Maryland. Kansas officials say Social Security numbers and other data were stolen from people who filed claims between July 1, 2018 and Dec 9, 2026. The Record cites more than 30 states affected by the wave of unemployment-system attacks.</p>
+          <p>No link between the Omaha attack and the unemployment-system attacks has been reported.</p>
         </div>
-        <p class="why" style="margin-top:12px"><b>Why it matters:</b> For any organization that connected Ivanti's cloud service desk to Microsoft 365 or Azure, rotating the integration secret is only step one. Review every app registration and service principal for secrets or certificates added since Dec 18, check sign-in logs for those apps, and rotate storage keys and any credentials kept in mailboxes. The same playbook applies to any SaaS tool holding Graph permissions.</p>
-        <div class="tickers" style="margin-top:10px"><span class="tk">MSFT</span><span class="tk">Ivanti (private)</span></div>
+        <p class="why" style="margin-top:12px"><b>Why it matters:</b> Two planning points for any organization. First, a leak deadline over a holiday needs named decision-makers, counsel and communications staff who can be reached now. Second, years of Social Security numbers are in circulation from the state systems, so expect fraudulent unemployment claims and stop treating SSNs or work history as proof of identity in HR and help-desk processes.</p>
         <div class="srcs"><span class="lbl">Reported by</span>
-          <a href="https://thehackernews.com/2026/12/hackers-behind-ivanti-breach-signed-in.html" target="_blank" rel="noopener">The Hacker News</a>
-          <a href="https://www.securityweek.com/ivanti-halts-itsm-cloud-in-response-to-ai-assisted-cyberattack/" target="_blank" rel="noopener">SecurityWeek</a>
-          <a href="https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/" target="_blank" rel="noopener">Microsoft Security Blog</a>
-          <details class="arts"><summary><span class="count">3 sources · 3 articles</span></summary>
+          <a href="https://therecord.media/omaha-cyberattack-ransomware-nebraska" target="_blank" rel="noopener">The Record<sup>2</sup></a>
+          <a href="https://www.securityweek.com/governors-of-missouri-and-virginia-announce-actions-over-cyberattacks-on-unemployment-systems/" target="_blank" rel="noopener">SecurityWeek (AP)</a>
+          <details class="arts"><summary><span class="count">2 sources · 3 articles</span></summary>
             <ol>
-              <li><a href="https://thehackernews.com/2026/12/hackers-behind-ivanti-breach-signed-in.html" target="_blank" rel="noopener">Hackers behind Ivanti breach signed in to Microsoft tenants using app secrets they created</a><span class="o">The Hacker News · Dec 23</span></li>
-              <li><a href="https://www.securityweek.com/ivanti-halts-itsm-cloud-in-response-to-ai-assisted-cyberattack/" target="_blank" rel="noopener">Ivanti halts ITSM cloud in response to AI-assisted cyberattack</a><span class="o">SecurityWeek · Dec 22 (headline only; page blocked)</span></li>
-              <li><a href="https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/" target="_blank" rel="noopener">Storm-3429 targets Ivanti integration credentials (investigation report, linked by The Hacker News)</a><span class="o">Microsoft · Dec 22</span></li>
+              <li><a href="https://therecord.media/omaha-cyberattack-ransomware-nebraska" target="_blank" rel="noopener">City of Omaha confirms ransomware attack as states declare cyber emergencies</a><span class="o">The Record · Dec 23</span></li>
+              <li><a href="https://therecord.media/omaha-and-county-offices-closed-cyberattack" target="_blank" rel="noopener">City of Omaha and surrounding county government offices closed after cyberattack</a><span class="o">The Record · Dec 16 (background)</span></li>
+              <li><a href="https://www.securityweek.com/governors-of-missouri-and-virginia-announce-actions-over-cyberattacks-on-unemployment-systems/" target="_blank" rel="noopener">Governors of Missouri and Virginia Announce Actions Over Cyberattacks on Unemployment Systems</a><span class="o">SecurityWeek (AP) · Dec 16 (background)</span></li>
             </ol></details>
         </div>
       </article>
@@ -251,58 +249,72 @@
       <div class="cards">
         <article class="card story" data-cat="cyber">
           <div class="tags"><span class="sev crit">Critical</span><span class="tag">0-day · KEV</span></div>
-          <h4>CISA urges urgent patching of a ServiceNow flaw that was exploited as a zero-day</h4>
-          <p class="sum">SecurityWeek reports that CISA is pressing organizations to patch a ServiceNow sandbox-escape vulnerability that attackers exploited before a fix was available. The Hacker News reported last week that a critical ServiceNow AI Platform bug was being exploited to run code without authentication.</p>
-          <p class="sum extra">This card is written from headlines and listing snippets; the SecurityWeek article itself could not be opened this run. ServiceNow's hosted instances are patched by the vendor, but self-hosted and older release families depend on customer action.</p>
-          <p class="why"><b>Why it matters:</b> ServiceNow often holds credentials and workflow access to many other systems. Confirm the patch level of every instance, including dev and sub-production, and review recent script and integration changes.</p>
-          <div class="tickers"><span class="tk">NOW</span></div>
+          <h4>CISA sets a Dec 26 deadline for exploited flaws in Quantum CatDV and Movable Type</h4>
+          <p class="sum">CISA added four vulnerabilities to its exploited list on Wednesday. The Hacker News reports that two are in Quantum's CatDV media-asset server: CVE-2026-156441 lets an outsider create admin accounts without logging in, and CVE-2026-156442 is a SQL injection that needs a privileged user. Quantum confirmed an attack on one customer and advises taking servers offline until they run 10.8.1.</p>
+          <p class="sum extra">The other two affect the Movable Type publishing platform, including unauthenticated command execution through its installer script (CVE-2026-125615). Because the second bug was fixed later, the versions that cover both are 9.3.3, 9.0.13 and 8.8.9. Interim steps are deleting mt-wizard.cgi, disabling the Data API and limiting admin pages to trusted addresses.</p>
+          <p class="why"><b>Why it matters:</b> These are niche products that asset inventories often miss, typically owned by marketing or media teams. Ask those teams directly, and on any CatDV server look for admin accounts nobody recognizes.</p>
           <div class="srcs"><span class="lbl">Reported by</span>
-            <a href="https://www.securityweek.com/cisa-calls-for-urgent-patching-of-servicenow-flaw-exploited-as-zero-day/" target="_blank" rel="noopener">SecurityWeek</a>
-            <span class="count">1 source · 1 article</span></div>
-        </article>
-        <article class="card story" data-cat="cyber">
-          <div class="tags"><span class="sev high">High</span><span class="tag">Breach · Supply chain</span></div>
-          <h4>Redis confirms credentials stolen in last week's breach were later used for unauthorized access</h4>
-          <p class="sum">According to The Hacker News, Redis says credentials exposed when attackers got into its development systems were afterwards used to gain access elsewhere, and attempts to use them are still coming in. Redis has not said which systems were reached. It says no production database was affected and its published software was not modified.</p>
-          <p class="sum extra">The intrusion began Dec 13 with a compromised access key; a day later the attacker used GitHub tokens to plant malicious workflows and took 8.4 MB of backup data from 26 entry-level customer databases. Redis now asks users to remove the old signing key for Redis Open Source packages and install the replacement, and to turn on MFA or SSO for Redis Cloud. Earlier advice to pin to pre-Dec 14 versions no longer applies.</p>
-          <p class="why"><b>Why it matters:</b> Update package-signing trust for Redis repos and enforce MFA on Redis Cloud accounts. It is also a reminder that CI tokens and stored keys in dev systems are a direct path to customers.</p>
-          <div class="srcs"><span class="lbl">Reported by</span>
-            <a href="https://thehackernews.com/2026/12/redis-confirms-stolen-credentials-were.html" target="_blank" rel="noopener">The Hacker News</a>
-            <span class="count">1 source · 1 article</span></div>
-        </article>
-        <article class="card story" data-cat="cyber">
-          <div class="tags"><span class="sev high">High</span><span class="tag">Breach · Payment cards</span></div>
-          <h4>Guitar Center says payment card data for 4.3 million customers was stolen in a Black Friday breach</h4>
-          <p class="sum">The Record reports that attackers took card data on more than 4.3 million people who shopped online over roughly the past decade; Oregon officials put the figure at 4,372,397. The attack began Nov 27. The company found that the intruders used an API key in a legacy cloud app, exploited a flaw in a public legacy server, and stole an encryption key that unlocked stored card numbers.</p>
-          <p class="sum extra">Names, addresses, emails, phone numbers and expiration dates were taken, but not security codes, and most of the cards had already expired. Guitar Center says it took the vulnerable proxy server offline, rotated credentials, removed legacy components and notified the FBI and card brands. No group has claimed the attack.</p>
-          <p class="why"><b>Why it matters:</b> A textbook case of legacy debt. Old apps, keys stored alongside data, and years of retained card numbers turned one foothold into a multi-million-record breach. Worth using in data-retention and key-management discussions.</p>
-          <div class="srcs"><span class="lbl">Reported by</span>
-            <a href="https://therecord.media/guitar-center-says-credit-cards-stolen-data-breach" target="_blank" rel="noopener">The Record</a>
-            <span class="count">1 source · 1 article</span></div>
-        </article>
-        <article class="card story" data-cat="cyber">
-          <div class="tags"><span class="sev med">Medium</span><span class="tag">Government · Breach claim</span></div>
-          <h4>USPS says it contained a cyberattack after a group posted excerpts of allegedly stolen data</h4>
-          <p class="sum">The Record reports that the US Postal Service found suspicious activity on its servers, investigated and contained it. A group calling itself the Cabal posted a small excerpt of data it says came from USPS. The agency says there is no sign of a widespread attack and its systems are running normally.</p>
-          <p class="sum extra">USPS did not say when the intrusion happened or how many records may be involved, and did not respond to questions about the posted data. The Record places it alongside a run of recent breaches at federal agencies and the US bankruptcy courts.</p>
-          <p class="why"><b>Why it matters:</b> Expect postal-themed phishing to use the news. Remind staff that delivery-notice texts and emails are a top lure during the holidays.</p>
-          <div class="srcs"><span class="lbl">Reported by</span>
-            <a href="https://therecord.media/usps-contained-cyberattack-after-suspicious-activity" target="_blank" rel="noopener">The Record</a>
-            <span class="count">1 source · 1 article</span></div>
-        </article>
-        <article class="card story" data-cat="cyber">
-          <div class="tags"><span class="sev crit">Critical</span><span class="tag">Patches · Data tools</span></div>
-          <h4>Critical fixes for MongoDB Ops Manager and Grafana: one lets outsiders reset admin passwords, the other lets Viewers run code</h4>
-          <p class="sum">The Hacker News reports a critical MongoDB Ops Manager flaw (CVE-2026-155101) that lets an unauthenticated attacker reset administrator passwords, and a critical Grafana SQL Expressions bug (CVE-2026-142621) that a user with only Viewer rights could use to execute arbitrary code. Both vendors have released patches.</p>
-          <p class="sum extra">This card is written from headlines and listing snippets. Ops Manager controls entire MongoDB fleets, and Grafana is commonly connected to many data sources with stored credentials, so both are high-value targets.</p>
-          <p class="why"><b>Why it matters:</b> Patch both this week, keep management consoles off the internet, and audit who holds Viewer access in Grafana.</p>
-          <div class="tickers"><span class="tk">MDB</span></div>
-          <div class="srcs"><span class="lbl">Reported by</span>
-            <a href="https://thehackernews.com/2026/12/critical-mongodb-ops-manager-flaw-lets.html" target="_blank" rel="noopener">The Hacker News<sup>2</sup></a>
-            <details class="arts"><summary><span class="count">1 source · 2 articles</span></summary>
+            <a href="https://www.cisa.gov/news-events/alerts/2026/12/23/cisa-adds-four-known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener">CISA</a>
+            <a href="https://thehackernews.com/2026/12/hackers-exploit-two-quantum-catdv-zero.html" target="_blank" rel="noopener">The Hacker News</a>
+            <a href="https://www.securityweek.com/cisa-orders-urgent-fixes-for-two-quantum-catdv-zero-days/" target="_blank" rel="noopener">SecurityWeek<sup>2</sup></a>
+            <details class="arts"><summary><span class="count">3 sources · 4 articles</span></summary>
             <ol>
-              <li><a href="https://thehackernews.com/2026/12/critical-mongodb-ops-manager-flaw-lets.html" target="_blank" rel="noopener">Critical MongoDB Ops Manager flaw lets unauthenticated attackers reset admin passwords</a><span class="o">The Hacker News · Dec 23</span></li>
-              <li><a href="https://thehackernews.com/2026/12/grafana-patches-critical-sql.html" target="_blank" rel="noopener">Grafana patches critical SQL Expressions flaw that could let Viewers execute arbitrary code</a><span class="o">The Hacker News · Dec 23</span></li>
+              <li><a href="https://www.cisa.gov/news-events/alerts/2026/12/23/cisa-adds-four-known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener">CISA Adds Four Known Exploited Vulnerabilities to Catalog</a><span class="o">CISA · Dec 23</span></li>
+              <li><a href="https://thehackernews.com/2026/12/hackers-exploit-two-quantum-catdv-zero.html" target="_blank" rel="noopener">Hackers Exploit Two Quantum CatDV Zero-Days to Create Admin Accounts and Write Files</a><span class="o">The Hacker News · Dec 24</span></li>
+              <li><a href="https://www.securityweek.com/cisa-orders-urgent-fixes-for-two-quantum-catdv-zero-days/" target="_blank" rel="noopener">CISA Orders Urgent Fixes for Two Quantum CatDV Zero-Days</a><span class="o">SecurityWeek · Dec 24 (headline only)</span></li>
+              <li><a href="https://www.securityweek.com/three-movable-type-vulnerabilities-exploited-in-attacks/" target="_blank" rel="noopener">Three Movable Type Vulnerabilities Exploited in Attacks</a><span class="o">SecurityWeek · Dec 24 (headline only)</span></li>
+            </ol></details></div>
+        </article>
+        <article class="card story" data-cat="cyber">
+          <div class="tags"><span class="sev high">High</span><span class="tag">No patch yet · Windows</span></div>
+          <h4>Microsoft warns of an unpatched SMB flaw that defeats file-sharing signatures on Windows 11 and Server</h4>
+          <p class="sum">The Hacker News reports that CVE-2026-126983 lets an attacker who can intercept a signed SMB session forge traffic, then read, change or delete files the user can reach. It affects Windows 11 23H2 through 26H2 and Windows Server 2022 and 2025. Microsoft says it is public but not known to be exploited, and has given no patch date.</p>
+          <p class="sum extra">The cause is repeated nonces in AES-GMAC signing when a session spans several connections. Samba fixed the same problem on Dec 10 in 4.25.3, 4.24.10 and 4.23.14. Until Windows is patched, the options are requiring SMB encryption, removing AES-GMAC from the signing order, or turning off SMB Multichannel; servers using RDMA can only use encryption.</p>
+          <p class="why"><b>Why it matters:</b> Many hardening baselines rely on SMB signing to stop tampering. Consider requiring SMB encryption on file servers holding sensitive data, test performance first, and include Linux and NAS devices that run Samba.</p>
+          <div class="tickers"><span class="tk">MSFT</span></div>
+          <div class="srcs"><span class="lbl">Reported by</span>
+            <a href="https://thehackernews.com/2026/12/microsoft-warns-of-unpatched-smb-flaw.html" target="_blank" rel="noopener">The Hacker News</a>
+            <span class="count">1 source · 1 article</span></div>
+        </article>
+        <article class="card story" data-cat="cyber">
+          <div class="tags"><span class="sev crit">Critical</span><span class="tag">Exploited · Security tools · Follow-up</span></div>
+          <h4>European agencies warn that three critical Trellix HX flaws are being exploited</h4>
+          <p class="sum">Yesterday's Quick Hit gets more serious: The Hacker News reports that the Dutch cyber agency says the flaws in Trellix's HX endpoint-security appliance are under active attack, and all three are in the EU's exploited-vulnerabilities catalog. The worst, CVE-2026-13403, is rated 10.0 and allows commands to run on the console without a login.</p>
+          <p class="sum extra">The other two (CVE-2026-107101 and CVE-2026-107105, both 9.2) bypass authentication. Trellix confirmed zero-day exploitation against a small number of HX customers on Dec 5. Beyond patching, the guidance is to disconnect HX-DMZ appliances until hotfix HF1 is installed and to restrict access to the management interfaces.</p>
+          <p class="why"><b>Why it matters:</b> A compromised endpoint-security console can reach every machine it manages. If compromise is suspected, the published advice goes past patching to rotating PKI keys and redeploying agents, so plan that work now.</p>
+          <div class="srcs"><span class="lbl">Reported by</span>
+            <a href="https://thehackernews.com/2026/12/attackers-exploit-3-critical-trellix-hx.html" target="_blank" rel="noopener">The Hacker News</a>
+            <a href="https://www.securityweek.com/critical-trellix-vulnerabilities-linked-to-zero-day-attacks/" target="_blank" rel="noopener">SecurityWeek</a>
+            <details class="arts"><summary><span class="count">2 sources · 2 articles</span></summary>
+            <ol>
+              <li><a href="https://thehackernews.com/2026/12/attackers-exploit-3-critical-trellix-hx.html" target="_blank" rel="noopener">Attackers Exploit 3 Critical Trellix HX Flaws, Including a CVSS 10.0 Command Execution Flaw</a><span class="o">The Hacker News · Dec 24</span></li>
+              <li><a href="https://www.securityweek.com/critical-trellix-vulnerabilities-linked-to-zero-day-attacks/" target="_blank" rel="noopener">Critical Trellix Vulnerabilities Linked to Zero-Day Attacks</a><span class="o">SecurityWeek · Dec 23 (headline only)</span></li>
+            </ol></details></div>
+        </article>
+        <article class="card story" data-cat="cyber">
+          <div class="tags"><span class="sev high">High</span><span class="tag">Card skimming · Third-party scripts</span></div>
+          <h4>Card skimmers turn up on more than 300 payment pages, including tax and utility portals</h4>
+          <p class="sum">The Hacker News reports that Guardio Labs tied a skimmer first seen on about 80 US newspaper checkouts to a wider operation on more than 300 payment pages in eight countries. Affected pages include parking, utility, county tax and social security portals. The loader is served from GitHub through the jsDelivr network and uses a WebRTC channel to fetch the code that steals card and billing details.</p>
+          <p class="sum extra">Sansec is separately tracking an actor it calls QuickFetch that tampered with third-party scripts used by DigiCert and Barnes &amp; Noble. It is not clear whether the two are the same group. Guardio counted more than 1.69 million requests to the malicious files between Nov 10 and Dec 18.</p>
+          <p class="why"><b>Why it matters:</b> Anyone taking payments online should inventory every script on checkout pages, pin versions, tighten content security policy and watch for unexpected WebRTC traffic. Ask payment-page vendors for the same evidence.</p>
+          <div class="srcs"><span class="lbl">Reported by</span>
+            <a href="https://thehackernews.com/2026/12/hackers-plant-card-skimming-loaders-on.html" target="_blank" rel="noopener">The Hacker News</a>
+            <span class="count">1 source · 1 article</span></div>
+        </article>
+        <article class="card story" data-cat="cyber">
+          <div class="tags"><span class="sev info">Analysis</span><span class="tag">AI-assisted attacks · Outlook</span></div>
+          <h4>Incident-response demand surges as AI speeds up attacks, and experts expect a harder 2027</h4>
+          <p class="sum">Cloudflare says calls to its incident-response team are up 3,000% since Dec 1, TechCrunch reports, and it blames autonomous AI tools. The company gave no underlying call numbers, and the team only launched in October 2025, so read the percentage with care. Cloudflare says these attacks often go after staging, test and development sites, where controls are weaker.</p>
+          <p class="sum extra">CNBC's 2027 outlook quotes the FBI's Jason Bilnoski saying attacks that took weeks or months now unfold in under three hours. It also cites a Reuters survey of 16 response, technology and insurance firms, many of which saw breaches rise 30% to 100% in October. How much of the increase is truly due to AI is still unknown.</p>
+          <p class="why"><b>Why it matters:</b> TechCrunch notes a Reuters report that some response firms are turning victims away. Confirm that an incident-response retainer is signed, with a guaranteed response time, and put non-production systems behind the same login controls as production.</p>
+          <div class="tickers"><span class="tk">NET</span></div>
+          <div class="srcs"><span class="lbl">Reported by</span>
+            <a href="https://techcrunch.com/2026/12/23/cloudflare-reports-3000-jump-in-cyberattack-response-calls-in-december-as-ai-hacking-takes-off/" target="_blank" rel="noopener">TechCrunch</a>
+            <a href="https://www.cnbc.com/2026/12/24/ai-cyberattacks-hackers-defense-2027-outlook.html" target="_blank" rel="noopener">CNBC</a>
+            <details class="arts"><summary><span class="count">2 sources · 2 articles</span></summary>
+            <ol>
+              <li><a href="https://techcrunch.com/2026/12/23/cloudflare-reports-3000-jump-in-cyberattack-response-calls-in-december-as-ai-hacking-takes-off/" target="_blank" rel="noopener">Cloudflare reports 3,000% jump in cyberattack response calls in December as AI hacking takes off</a><span class="o">TechCrunch · Dec 23</span></li>
+              <li><a href="https://www.cnbc.com/2026/12/24/ai-cyberattacks-hackers-defense-2027-outlook.html" target="_blank" rel="noopener">AI is accelerating cyberattacks — experts warn of even more damage in 2027</a><span class="o">CNBC · Dec 24</span></li>
             </ol></details></div>
         </article>
       </div>
@@ -311,54 +323,53 @@
       <div class="sechead story-sec" data-sec="mkt"><h3>Markets &amp; Business</h3><span>Moves big enough to matter</span></div>
       <div class="cards">
         <article class="card story" data-cat="mkt">
-          <div class="tags"><span class="sev med">Markets</span><span class="tag">Indexes · Rates · Inflation</span></div>
-          <h4>Stocks edge higher even as core inflation hits a three-year high and the 10-year yield tops 5%</h4>
-          <p class="sum">CNBC reports that the Fed's preferred inflation gauge showed core prices accelerating to a three-year high, and the 10-year Treasury yield rose above 5.03%. Stocks held small gains in Wednesday trading: Yahoo Finance showed the S&amp;P 500 up 0.27%, the Nasdaq up 0.44% and the Dow up 0.21% at midday, with the VIX down nearly 6%.</p>
-          <p class="sum extra">Oil reversed: CNBC says WTI settled up 3.3% at $84.34 on Tuesday and was on pace to fall about 3.8% on Wednesday. CNBC also reports Wall Street reacting well to Anthropic's new models (their cyber angle was covered in yesterday's edition) despite signs that AI adoption and revenue growth are slowing.</p>
-          <div class="tickers"><span class="tk">S&amp;P 500 <span class="up">▲0.27%</span></span><span class="tk">US10Y 5.03%</span><span class="tk">WTI <span class="down">▼3.5%</span></span></div>
+          <div class="tags"><span class="sev high">Cyber x Markets</span><span class="tag">Security M&amp;A</span></div>
+          <h4>Security consolidation rolls on: Palo Alto Networks buys Terra Security, and Varonis holders approve the sale to Proofpoint</h4>
+          <p class="sum">Palo Alto Networks said Wednesday it will buy Terra Security, an Israeli startup that uses AI agents and people to simulate attacks. It did not disclose a price; TechCrunch cites a Calcalist report of $550 million, while SecurityWeek's headline puts it at $500 million. This sits in Markets because both deals are about who owns the security tools companies buy.</p>
+          <p class="sum extra">Separately, a Varonis filing shows shareholders approved its $49.75-a-share cash sale to Proofpoint, which is owned by private-equity firm Thoma Bravo, on Dec 22. About 86.5 million shares voted for and 0.5 million against. The filing expects closing by the end of 2026, subject to remaining conditions.</p>
+          <p class="why"><b>Why it matters:</b> Customers of either acquired company should check renewal dates, price protections and change-of-control terms before products are bundled, and ask for a written roadmap.</p>
+          <div class="tickers"><span class="tk">PANW</span><span class="tk">VRNS</span></div>
           <div class="srcs"><span class="lbl">Reported by</span>
-            <a href="https://www.cnbc.com/2026/12/23/pce-inflation-november.html" target="_blank" rel="noopener">CNBC<sup>3</sup></a>
+            <a href="https://techcrunch.com/2026/12/23/palo-alto-networks-to-acquire-terra-security-to-tackle-ai-security-threats/" target="_blank" rel="noopener">TechCrunch</a>
+            <a href="https://www.securityweek.com/palo-alto-networks-to-acquire-terra-security-in-reported-500-million-deal/" target="_blank" rel="noopener">SecurityWeek</a>
+            <a href="https://www.sec.gov/Archives/edgar/data/1361113/000121390026131948/ea0316198-8k_varonis.htm" target="_blank" rel="noopener">SEC EDGAR</a>
+            <details class="arts"><summary><span class="count">3 sources · 3 articles</span></summary>
+            <ol>
+              <li><a href="https://techcrunch.com/2026/12/23/palo-alto-networks-to-acquire-terra-security-to-tackle-ai-security-threats/" target="_blank" rel="noopener">Palo Alto Networks to acquire Terra Security to tackle AI security threats</a><span class="o">TechCrunch · Dec 23</span></li>
+              <li><a href="https://www.securityweek.com/palo-alto-networks-to-acquire-terra-security-in-reported-500-million-deal/" target="_blank" rel="noopener">Palo Alto Networks to Acquire Terra Security in Reported $500 Million Deal</a><span class="o">SecurityWeek · Dec 24 (headline only)</span></li>
+              <li><a href="https://www.sec.gov/Archives/edgar/data/1361113/000121390026131948/ea0316198-8k_varonis.htm" target="_blank" rel="noopener">Varonis Form 8-K: results of the special meeting</a><span class="o">SEC EDGAR · Dec 22</span></li>
+            </ol></details></div>
+        </article>
+        <article class="card story" data-cat="mkt">
+          <div class="tags"><span class="sev med">Cyber x Markets</span><span class="tag">Regulation · Financial services</span></div>
+          <h4>MoneyGram pays New York $5 million over a 2024 breach that began with help-desk password resets</h4>
+          <p class="sum">The Record reports that MoneyGram settled with New York's Department of Financial Services, which found the company had broken state cybersecurity rules before the attack. Attackers posed as employees and got the help desk to reset credentials on several accounts, then used them to reach the internal network. It is filed under Markets because it shows what a control failure costs a regulated firm.</p>
+          <p class="sum extra">The regulator faulted MFA reset procedures, the company's risk-assessment policy and its failure to apply its own third-party policy to the provider running the help desk. Stolen data reportedly included Social Security numbers, ID documents and bank account numbers. MoneyGram says its remediation is complete.</p>
+          <p class="why"><b>Why it matters:</b> Regulators now treat outsourced help desks as part of a firm's own controls. Require call-back or in-person verification for MFA resets, write it into the provider's contract, and test it with simulated calls.</p>
+          <div class="tickers"><span class="tk">MoneyGram (private)</span></div>
+          <div class="srcs"><span class="lbl">Reported by</span>
+            <a href="https://therecord.media/moneygram-new-york-state-5-million-settlement" target="_blank" rel="noopener">The Record</a>
+            <span class="count">1 source · 1 article</span></div>
+        </article>
+        <article class="card story" data-cat="mkt">
+          <div class="tags"><span class="sev med">Markets</span><span class="tag">Indexes · Trade · Chips</span></div>
+          <h4>Stocks climb into a shortened Christmas Eve session after the US and China extend their trade truce</h4>
+          <p class="sum">CNBC reports that Washington and Beijing extended their truce by six months, from Jan 10 to July 10. Yahoo Finance showed the S&amp;P 500 up 0.53%, the Nasdaq up 0.67% and the Dow up 0.50% in early trading Thursday. MarketWatch notes the NYSE closes at 1 p.m. ET today and stays shut Friday.</p>
+          <p class="sum extra">Chips remain the swing factor. President Trump declined to commit to signing a bill limiting advanced AI chip sales to China, and Beijing has threatened to retaliate if it becomes law. Nvidia closed up 4.4% on Wednesday, per CNBC. Bloomberg's headline summary says the S&amp;P 500 is on track for its first back-to-back weekly gains since early September.</p>
+          <div class="tickers"><span class="tk">S&amp;P 500 <span class="up">▲0.53%</span></span><span class="tk">NVDA <span class="up">▲4.4%</span> Wed</span></div>
+          <div class="srcs"><span class="lbl">Reported by</span>
+            <a href="https://www.cnbc.com/2026/12/23/trump-china-trade-truce-extension-bessent-greer.html" target="_blank" rel="noopener">CNBC</a>
+            <a href="https://www.wsj.com/finance/stocks/stock-futures-edge-higher-after-u-s-china-extend-trade-truce-4728ffc4" target="_blank" rel="noopener">WSJ</a>
+            <a href="https://www.bloomberg.com/news/articles/2026-12-23/stock-market-today-dow-s-p-live-updates" target="_blank" rel="noopener">Bloomberg</a>
+            <a href="https://www.marketwatch.com/story/does-the-stock-market-close-early-tomorrow-for-christmas-eve-whats-open-on-christmas-day-cb31faa4" target="_blank" rel="noopener">MarketWatch</a>
             <a href="https://finance.yahoo.com/markets/" target="_blank" rel="noopener">Yahoo Finance</a>
-            <details class="arts"><summary><span class="count">2 sources · 4 articles</span></summary>
+            <details class="arts"><summary><span class="count">5 sources · 5 articles</span></summary>
             <ol>
-              <li><a href="https://www.cnbc.com/2026/12/23/pce-inflation-november.html" target="_blank" rel="noopener">Core inflation accelerated to a three-year high, Fed's preferred measure shows</a><span class="o">CNBC · Dec 23</span></li>
-              <li><a href="https://www.cnbc.com/2026/12/23/treasury-yields-bonds-fed.html" target="_blank" rel="noopener">10-year Treasury yield rises above 5.03% as inflation remains elevated</a><span class="o">CNBC · Dec 23</span></li>
-              <li><a href="https://www.cnbc.com/2026/12/23/anthropic-claude-opus-sonnet-5-6-ai-adoption.html" target="_blank" rel="noopener">New Anthropic models impress Wall Street even as AI adoption, revenue growth slows</a><span class="o">CNBC · Dec 23</span></li>
-              <li><a href="https://finance.yahoo.com/markets/" target="_blank" rel="noopener">Markets overview (intraday levels)</a><span class="o">Yahoo Finance · Dec 23</span></li>
-            </ol></details></div>
-        </article>
-        <article class="card story" data-cat="mkt">
-          <div class="tags"><span class="sev high">Cyber x Markets</span><span class="tag">Security spending · Big Tech</span></div>
-          <h4>Nadella warns AI-driven attacks could become a "permanent tax" on business, as investors eye a cyber spending cycle</h4>
-          <p class="sum">CNBC reports Microsoft CEO Satya Nadella saying AI-enabled cyber risk could impose a lasting cost on companies, and SecurityWeek says he also criticized AI labs' pricing for cyber-defense use. On the investor side, a Manulife strategist told CNBC that security spending could drive a "supernormal" earnings cycle for the sector. This sits in Markets because the story is about who pays for defense and who profits.</p>
-          <p class="sum extra">The comments follow this week's releases of AI models with stronger offensive cyber skills from OpenAI and Anthropic, and Cognition's Alex Stamos told CNBC that hundreds of companies are being broken into every day.</p>
-          <p class="why"><b>Why it matters:</b> Expect 2027 budgets to face upward pressure on security tooling and AI-assisted defense pricing. Help clients separate durable controls from vendor hype when renewals land.</p>
-          <div class="tickers"><span class="tk">MSFT</span></div>
-          <div class="srcs"><span class="lbl">Reported by</span>
-            <a href="https://www.cnbc.com/2026/12/21/microsoft-nadella-ai-cyberattack-defense-costs.html" target="_blank" rel="noopener">CNBC<sup>3</sup></a>
-            <a href="https://www.securityweek.com/microsoft-ceo-satya-nadella-takes-aim-at-ai-labs-pricing-for-cyber-defense/" target="_blank" rel="noopener">SecurityWeek</a>
-            <details class="arts"><summary><span class="count">2 sources · 4 articles</span></summary>
-            <ol>
-              <li><a href="https://www.cnbc.com/2026/12/21/microsoft-nadella-ai-cyberattack-defense-costs.html" target="_blank" rel="noopener">AI cyber risks could impose a 'permanent tax' on businesses: Microsoft CEO</a><span class="o">CNBC · Dec 21</span></li>
-              <li><a href="https://www.securityweek.com/microsoft-ceo-satya-nadella-takes-aim-at-ai-labs-pricing-for-cyber-defense/" target="_blank" rel="noopener">Microsoft CEO Satya Nadella takes aim at AI labs' pricing for cyber defense</a><span class="o">SecurityWeek · Dec 22</span></li>
-              <li><a href="https://www.cnbc.com/video/2026/12/22/cybersecurity-spending-could-drive-a-supernormal-earnings-cycle.html" target="_blank" rel="noopener">Cybersecurity spending could drive a 'supernormal earnings cycle': Manulife (video)</a><span class="o">CNBC · Dec 22</span></li>
-              <li><a href="https://www.cnbc.com/video/2026/12/22/hundreds-of-companies-are-being-broken-into-every-day-says-cognition-ais-alex-stamos.html" target="_blank" rel="noopener">Alex Stamos: hundreds of companies are being broken into every day (video)</a><span class="o">CNBC · Dec 22</span></li>
-            </ol></details></div>
-        </article>
-        <article class="card story" data-cat="mkt">
-          <div class="tags"><span class="sev med">Cyber x Markets</span><span class="tag">Financial services · Breaches</span></div>
-          <h4>Two investment firms disclose breaches: Voya Financial and Fidelity's UK platform</h4>
-          <p class="sum">SecurityWeek reports that Voya Financial disclosed a breach of portals, compromised in October, that exposed personal data of thousands of financial advisors. Separately, The Record reports that Fidelity has become the latest UK investment platform to report a data breach. It is filed under Markets because Voya is a listed company and the incidents add to pressure on the financial sector.</p>
-          <p class="sum extra">Both items are written from headlines and short summaries; the full articles were not opened. Neither report, as summarized, gives a figure for financial impact.</p>
-          <p class="why"><b>Why it matters:</b> Partner and advisor portals are a weak point in financial services. Check MFA, session controls and monitoring on any third-party-facing portal.</p>
-          <div class="tickers"><span class="tk">VOYA</span></div>
-          <div class="srcs"><span class="lbl">Reported by</span>
-            <a href="https://www.securityweek.com/voya-financial-discloses-data-breach-impacting-thousands/" target="_blank" rel="noopener">SecurityWeek</a>
-            <a href="https://therecord.media/fidelity-uk-investment-platform-data-breach" target="_blank" rel="noopener">The Record</a>
-            <details class="arts"><summary><span class="count">2 sources · 2 articles</span></summary>
-            <ol>
-              <li><a href="https://www.securityweek.com/voya-financial-discloses-data-breach-impacting-thousands/" target="_blank" rel="noopener">Voya Financial discloses data breach impacting thousands</a><span class="o">SecurityWeek · Dec 23</span></li>
-              <li><a href="https://therecord.media/fidelity-uk-investment-platform-data-breach" target="_blank" rel="noopener">Fidelity becomes latest UK investment platform to report data breach</a><span class="o">The Record · Dec 23</span></li>
+              <li><a href="https://www.cnbc.com/2026/12/23/trump-china-trade-truce-extension-bessent-greer.html" target="_blank" rel="noopener">U.S., China extend trade truce by six months as Trump weighs AI chip export bill</a><span class="o">CNBC · Dec 23</span></li>
+              <li><a href="https://www.wsj.com/finance/stocks/stock-futures-edge-higher-after-u-s-china-extend-trade-truce-4728ffc4" target="_blank" rel="noopener">Stock Futures Edge Higher After U.S., China Extend Trade Truce</a><span class="o">WSJ · Dec 24 (headline only)</span></li>
+              <li><a href="https://www.bloomberg.com/news/articles/2026-12-23/stock-market-today-dow-s-p-live-updates" target="_blank" rel="noopener">S&amp;P 500 Edges Higher as Tech Recovery Rolls On: Markets Wrap</a><span class="o">Bloomberg · Dec 23 (headline only)</span></li>
+              <li><a href="https://www.marketwatch.com/story/does-the-stock-market-close-early-tomorrow-for-christmas-eve-whats-open-on-christmas-day-cb31faa4" target="_blank" rel="noopener">Does the stock market close early today for Christmas Eve? What's open on Christmas Day?</a><span class="o">MarketWatch · Dec 24</span></li>
+              <li><a href="https://finance.yahoo.com/markets/" target="_blank" rel="noopener">Markets overview (intraday levels)</a><span class="o">Yahoo Finance · Dec 24</span></li>
             </ol></details></div>
         </article>
       </div>
@@ -366,11 +377,11 @@
       <!-- QUICK HITS -->
       <div class="sechead story-sec" data-sec="hits"><h3>Quick Hits</h3><span>One-liners worth knowing</span></div>
       <ul class="hits">
-        <li class="story" data-cat="cyber"><span class="k">Cyber</span><a href="https://www.securityweek.com/vendor-breach-puts-up-to-27-57-million-sompo-records-at-risk/" target="_blank" rel="noopener">Breach at a survey vendor puts up to 27.57 million Sompo records at risk</a><span class="s">SecurityWeek</span></li>
-        <li class="story" data-cat="cyber"><span class="k">Cyber</span><a href="https://thehackernews.com/2026/12/hackers-deploy-darksword-on-news-sites.html" target="_blank" rel="noopener">DarkSword iOS exploit kit planted on nine news sites to steal iPhone passwords, messages and crypto wallets</a><span class="s">The Hacker News</span></li>
-        <li class="story" data-cat="cyber"><span class="k">Cyber</span><a href="https://thehackernews.com/2026/12/dnssec-flaw-let-attackers-trick-major.html" target="_blank" rel="noopener">DNSSEC validation flaw let attackers get forged answers accepted by BIND, Knot Resolver and PowerDNS Recursor</a><span class="s">The Hacker News</span></li>
-        <li class="story" data-cat="cyber"><span class="k">Cyber</span><a href="https://www.securityweek.com/critical-trellix-vulnerabilities-linked-to-zero-day-attacks/" target="_blank" rel="noopener">Three critical Trellix HX appliance flaws patched and linked to zero-day attacks</a><span class="s">SecurityWeek</span></li>
-        <li class="story" data-cat="cyber"><span class="k">Cyber</span><a href="https://www.securityweek.com/hackers-accessed-data-of-26-5-million-yazio-users/" target="_blank" rel="noopener">Hackers accessed names, emails and fitness profiles of 26.5 million Yazio users</a><span class="s">SecurityWeek</span></li>
+        <li class="story" data-cat="cyber"><span class="k">Cyber</span><a href="https://thehackernews.com/2026/12/anthropic-says-open-source-maintainers.html" target="_blank" rel="noopener">Anthropic says maintainers have fixed 21,337 of about 85,000 open-source flaws its AI scanner reported</a><span class="s">The Hacker News</span></li>
+        <li class="story" data-cat="cyber"><span class="k">Cyber</span><a href="https://thehackernews.com/2026/12/researchers-uncover-40-hugging-face.html" target="_blank" rel="noopener">JFrog finds more than 40 Hugging Face repositories built to test attacks on AI infrastructure</a><span class="s">The Hacker News</span></li>
+        <li class="story" data-cat="cyber"><span class="k">Cyber</span><a href="https://thehackernews.com/2026/12/new-wa-sync-malware-steals-whatsapp-web.html" target="_blank" rel="noopener">WA Sync malware steals WhatsApp Web sessions and saved passwords from Asia-Pacific businesses, using fake invoices</a><span class="s">The Hacker News</span></li>
+        <li class="story" data-cat="cyber"><span class="k">Cyber</span><a href="https://www.darkreading.com/cyberattacks-data-breaches/carnegie-mellon-duke-ai-assisted-cyberattacks" target="_blank" rel="noopener">AI-assisted attacks on Carnegie Mellon and Duke push both universities to overhaul default security</a><span class="s">Dark Reading</span></li>
+        <li class="story" data-cat="mkt"><span class="k">Markets</span><a href="https://www.bloomberg.com/news/articles/2026-12-24/ares-fund-to-acquire-green-energy-investor-xplr-for-1-billion" target="_blank" rel="noopener">Ares infrastructure fund agrees to buy XPLR Infrastructure for about $1 billion</a><span class="s">Bloomberg</span></li>
       </ul>
     </main>
 
@@ -379,20 +390,23 @@
       <div class="panel">
         <h5><span>Source Health</span><span>25</span></h5>
         <table>
-          <tr><td><span class="dot ok"></span>The Hacker News, The Record, Krebs, Schneier, SANS ISC, SecureWorld</td><td class="num">OK</td></tr>
-          <tr><td><span class="dot warn"></span>SecurityWeek</td><td class="num">listing OK, articles blocked (403)</td></tr>
-          <tr><td><span class="dot warn"></span>BleepingComputer, Dark Reading</td><td class="num">blocked (403)</td></tr>
-          <tr><td><span class="dot warn"></span>Troy Hunt</td><td class="num">loaded, no dated posts</td></tr>
-          <tr><td><span class="dot warn"></span>CISA advisories and KEV</td><td class="num">not scanned directly</td></tr>
-          <tr><td><span class="dot ok"></span>Yahoo Finance, CNBC</td><td class="num">OK</td></tr>
-          <tr><td><span class="dot warn"></span>Reuters, AP, MarketWatch</td><td class="num">failed</td></tr>
-          <tr><td><span class="dot warn"></span>WSJ, Bloomberg</td><td class="num">headline only; not scanned</td></tr>
-          <tr><td><span class="dot warn"></span>SEC EDGAR 8-K Item 1.05</td><td class="num">not scanned</td></tr>
-          <tr><td><span class="dot ok"></span>Fortune Term Sheet</td><td class="num">OK</td></tr>
-          <tr><td><span class="dot warn"></span>Crunchbase News, TechCrunch, SecurityWeek funding</td><td class="num">search only</td></tr>
-          <tr><td><span class="dot warn"></span>Renaissance Capital, PE Hub, Form D/S-1</td><td class="num">not scanned</td></tr>
+          <tr><td><span class="dot ok"></span>The Hacker News, The Record, Schneier, SANS ISC, SecureWorld</td><td class="num">OK</td></tr>
+          <tr><td><span class="dot ok"></span>Krebs, Troy Hunt</td><td class="num">OK, nothing new since Dec 21</td></tr>
+          <tr><td><span class="dot ok"></span>CISA advisories and KEV</td><td class="num">OK</td></tr>
+          <tr><td><span class="dot warn"></span>SecurityWeek</td><td class="num">homepage OK; feed timed out, articles blocked (403)</td></tr>
+          <tr><td><span class="dot warn"></span>Dark Reading</td><td class="num">feed OK, articles blocked (403)</td></tr>
+          <tr><td><span class="dot warn"></span>BleepingComputer</td><td class="num">failed (403)</td></tr>
+          <tr><td><span class="dot ok"></span>Yahoo Finance, CNBC, MarketWatch</td><td class="num">OK</td></tr>
+          <tr><td><span class="dot warn"></span>WSJ, Bloomberg</td><td class="num">headline only</td></tr>
+          <tr><td><span class="dot warn"></span>Reuters, AP</td><td class="num">failed (blocked)</td></tr>
+          <tr><td><span class="dot ok"></span>SEC EDGAR 8-K Item 1.05</td><td class="num">OK, no filings Dec 22–24</td></tr>
+          <tr><td><span class="dot ok"></span>Fortune Term Sheet</td><td class="num">OK, no edition since Dec 22</td></tr>
+          <tr><td><span class="dot ok"></span>Crunchbase News, TechCrunch, Renaissance Capital</td><td class="num">OK</td></tr>
+          <tr><td><span class="dot warn"></span>SecurityWeek funding page</td><td class="num">failed (403)</td></tr>
+          <tr><td><span class="dot warn"></span>PE Hub</td><td class="num">failed (redirects elsewhere)</td></tr>
+          <tr><td><span class="dot warn"></span>SEC Form D, S-1</td><td class="num">not scanned</td></tr>
         </table>
-        <div class="note">SecurityWeek items are written from headlines and listing summaries. Quick Hits come from headlines and snippets. SANS ISC newest entries (Wireshark process metadata; 1.1.1.1 leaving Belgium) and SecureWorld's year-end list were reviewed but did not make the page.</div>
+        <div class="note">SecurityWeek, WSJ and Bloomberg items are written from headlines and listing summaries. Quick Hits come from headlines and short summaries.</div>
       </div>
     </aside>
   </div>
@@ -401,21 +415,28 @@
     <div class="sechead"><h3>Startup radar</h3><span>Funding rounds, IPOs and private-equity deals · last 7 days</span></div>
     <div class="rstats">
       <div class="rstat"><div class="v">2</div><div class="l">Events tracked</div></div>
-      <div class="rstat"><div class="v">$1.01B</div><div class="l">Raised in rounds</div></div>
-      <div class="rstat"><div class="v">0</div><div class="l">IPO and PE deals</div></div>
+      <div class="rstat"><div class="v">$7M</div><div class="l">Raised in rounds</div></div>
+      <div class="rstat"><div class="v">$6.3B</div><div class="l">IPO and PE deals</div></div>
       <div class="rstat"><div class="v">2 of 2</div><div class="l">Aimed at AI or data</div></div>
     </div>
-    <p class="rtrend"><b>This week:</b> holiday-quiet. Only two cybersecurity rounds fall in the 7-day window: Cyera's $1B Series H and Sablefell's $7M pre-seed, both aimed at AI or data security. No new rounds turned up for Dec 22-23, and no cybersecurity IPOs or private-equity buyouts were found. Fortune Term Sheet is off until Jan 4, so expect a thin radar through New Year.</p>
+    <p class="rtrend"><b>This week:</b> very quiet for new money. Sablefell's $7M pre-seed is the only cybersecurity round found in the 7-day window. The big number is a milestone on an older deal: Varonis shareholders cleared its sale to Thoma Bravo's Proofpoint, first signed in October. No cybersecurity IPOs were found, and Fortune Term Sheet is off until Jan 4.</p>
     <div class="controls" role="toolbar" aria-label="Filter startup events" style="border-bottom:0;padding-top:0">
       <button class="fbtn rf" data-r="all" aria-pressed="true">All<span class="n">2</span></button>
       <button class="fbtn rf" data-r="seed" aria-pressed="false">Seed<span class="n">1</span></button>
       <button class="fbtn rf" data-r="a" aria-pressed="false">Series A<span class="n">0</span></button>
       <button class="fbtn rf" data-r="b" aria-pressed="false">Series B<span class="n">0</span></button>
-      <button class="fbtn rf" data-r="c" aria-pressed="false">Series C+<span class="n">1</span></button>
+      <button class="fbtn rf" data-r="c" aria-pressed="false">Series C+<span class="n">0</span></button>
       <button class="fbtn rf" data-r="ipo" aria-pressed="false">IPO<span class="n">0</span></button>
-      <button class="fbtn rf" data-r="pe" aria-pressed="false">PE buyout<span class="n">0</span></button>
+      <button class="fbtn rf" data-r="pe" aria-pressed="false">PE buyout<span class="n">1</span></button>
     </div>
     <div class="rlist">
+      <div class="ritem" data-sf="pe">
+        <div><span class="st pe">PE buyout</span><span class="dt">Dec 22</span></div>
+        <div><h5>Varonis (VRNS)</h5><p>Data security company. Shareholders approved the sale agreed in October; closing is still pending.</p></div>
+        <div class="amt">$6.3B<small>$49.75 a share, cash</small></div>
+        <div class="inv">Buyer: <b>Proofpoint</b> · owned by Thoma Bravo</div>
+        <div class="rs"><a href="https://www.sec.gov/Archives/edgar/data/1361113/000121390026131948/ea0316198-8k_varonis.htm" target="_blank" rel="noopener">SEC 8-K</a><a href="https://www.sec.gov/Archives/edgar/data/0001361113/000121390026120640/ea0310652-03.htm" target="_blank" rel="noopener">SEC proxy</a></div>
+      </div>
       <div class="ritem" data-sf="seed">
         <div><span class="st seed">Pre-seed</span><span class="dt">Dec 21</span></div>
         <div><h5>Sablefell</h5><p>London-based developer of AI-powered cybersecurity technology for enterprises and government organizations.</p></div>
@@ -423,18 +444,11 @@
         <div class="inv">Lead: <b>Balderton Capital</b> · Revent, Seedcamp, Entrepreneurs First, angels</div>
         <div class="rs"><a href="https://fortune.com/newsletters/termsheet/" target="_blank" rel="noopener">Fortune Term Sheet</a></div>
       </div>
-      <div class="ritem" data-sf="c">
-        <div><span class="st c">Series H</span><span class="dt">Dec 12–18</span></div>
-        <div><h5>Cyera</h5><p>Data security company, New York. Reported at a $20 billion valuation.</p></div>
-        <div class="amt">$1B<small>at $20B valuation</small></div>
-        <div class="inv">Lead: <b>Cyberstarts</b></div>
-        <div class="rs"><a href="https://news.crunchbase.com/venture/biggest-funding-rounds-databricks-ramp-physical-intelligence/" target="_blank" rel="noopener">Crunchbase News</a></div>
-      </div>
     </div>
   </section>
 
   <footer>
-    The Asena Brief · curated for Asena Security · Stories reported by more than one outlet are merged into one entry with every source listed. Choices this edition: the market tape shows Yahoo Finance intraday levels from Dec 23 because a confirmed Dec 22 close could not be fetched; Bitcoin was left out because sources disagreed; Ivanti, ShinyHunters, Quest Diagnostics, the AI-agent defense campaign and the new AI cyber models were covered yesterday, so only the new Ivanti development appears here; Aurascape's Dec 15 round dropped out of the 7-day radar window, and Cyera's round is kept because its reported window (Dec 12-18) overlaps it; Cognition's purchase of Zellic (Term Sheet) is a strategic acquisition, not a funding round or PE deal, so it is not on the radar; several listed sources failed or were not scanned (see Source Health). Summaries are original and attribute claims to the outlets. <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a>
+    The Asena Brief · curated for Asena Security · Stories reported by more than one outlet are merged into one entry with every source listed. Choices this edition: the market tape shows Yahoo Finance levels from early trading on Dec 24, not a close; the lead and the Trellix card update stories from earlier editions; Varonis is on the radar as a private-equity deal because its buyer is a Thoma Bravo portfolio company, and its row marks the shareholder vote, not a new deal; Cyera's $1B round left the radar because search results date its announcement to Dec 16, outside the 7-day window; Palo Alto Networks' purchase of Terra Security is a strategic acquisition, so it is in Markets and not on the radar; article counts include two background pieces from Dec 16; some listed sources failed or were not scanned (see Source Health). Summaries are original and attribute claims to the outlets. <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a>
   </footer>
 </div>
 
@@ -458,7 +472,7 @@
   });
 
   /* ---- collapse / read state, saved per edition ---- */
-  const EDITION = '2026-12-23';
+  const EDITION = '2026-12-24';
   const KEY = 'asenaRead:' + EDITION;
   const hash = t => { let h=0; for (const c of t) h=(h*31 + c.charCodeAt(0))|0; return 'h'+(h>>>0).toString(36); };
   let read = new Set();

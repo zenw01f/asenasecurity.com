@@ -1,0 +1,47 @@
+      <!-- CYBER -->
+      <div class="sechead story-sec" data-sec="cyber"><h3>Cybersecurity</h3><span>Threats, vulnerabilities, breaches</span></div>
+      <div class="cards">
+        <article class="card story" data-cat="cyber">
+          <div class="tags"><span class="sev crit">Critical</span><span class="tag">0-day · KEV</span></div>
+          <h4>CISA sets a Dec 26 deadline for exploited flaws in Quantum CatDV and Movable Type</h4>
+          <p class="sum">CISA added four vulnerabilities to its exploited list on Wednesday. The Hacker News reports that two are in Quantum's CatDV media-asset server: CVE-2026-156441 lets an outsider create admin accounts without logging in, and CVE-2026-156442 is a SQL injection that needs a privileged user. Quantum confirmed an attack on one customer and advises taking servers offline until they run 10.8.1.</p>
+          <p class="sum extra">The other two affect the Movable Type publishing platform, including unauthenticated command execution through its installer script (CVE-2026-125615). Because the second bug was fixed later, the versions that cover both are 9.3.3, 9.0.13 and 8.8.9. Interim steps are deleting mt-wizard.cgi, disabling the Data API and limiting admin pages to trusted addresses.</p>
+          <p class="why"><b>Why it matters:</b> These are niche products that asset inventories often miss, typically owned by marketing or media teams. Ask those teams directly, and on any CatDV server look for admin accounts nobody recognizes.</p>
+          <div class="srcs"><span class="lbl">Reported by</span>
+            <a href="https://www.cisa.gov/news-events/alerts/2026/12/23/cisa-adds-four-known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener">CISA</a>
+            <a href="https://thehackernews.com/2026/12/hackers-exploit-two-quantum-catdv-zero.html" target="_blank" rel="noopener">The Hacker News</a>
+            <a href="https://www.securityweek.com/cisa-orders-urgent-fixes-for-two-quantum-catdv-zero-days/" target="_blank" rel="noopener">SecurityWeek<sup>2</sup></a>
+            <details class="arts"><summary><span class="count">3 sources · 4 articles</span></summary>
+            <ol>
+              <li><a href="https://www.cisa.gov/news-events/alerts/2026/12/23/cisa-adds-four-known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener">CISA Adds Four Known Exploited Vulnerabilities to Catalog</a><span class="o">CISA · Dec 23</span></li>
+              <li><a href="https://thehackernews.com/2026/12/hackers-exploit-two-quantum-catdv-zero.html" target="_blank" rel="noopener">Hackers Exploit Two Quantum CatDV Zero-Days to Create Admin Accounts and Write Files</a><span class="o">The Hacker News · Dec 24</span></li>
+              <li><a href="https://www.securityweek.com/cisa-orders-urgent-fixes-for-two-quantum-catdv-zero-days/" target="_blank" rel="noopener">CISA Orders Urgent Fixes for Two Quantum CatDV Zero-Days</a><span class="o">SecurityWeek · Dec 24 (headline only)</span></li>
+              <li><a href="https://www.securityweek.com/three-movable-type-vulnerabilities-exploited-in-attacks/" target="_blank" rel="noopener">Three Movable Type Vulnerabilities Exploited in Attacks</a><span class="o">SecurityWeek · Dec 24 (headline only)</span></li>
+            </ol></details></div>
+        </article>
+        <article class="card story" data-cat="cyber">
+          <div class="tags"><span class="sev high">High</span><span class="tag">No patch yet · Windows</span></div>
+          <h4>Microsoft warns of an unpatched SMB flaw that defeats file-sharing signatures on Windows 11 and Server</h4>
+          <p class="sum">The Hacker News reports that CVE-2026-126983 lets an attacker who can intercept a signed SMB session forge traffic, then read, change or delete files the user can reach. It affects Windows 11 23H2 through 26H2 and Windows Server 2022 and 2025. Microsoft says it is public but not known to be exploited, and has given no patch date.</p>
+          <p class="sum extra">The cause is repeated nonces in AES-GMAC signing when a session spans several connections. Samba fixed the same problem on Dec 10 in 4.25.3, 4.24.10 and 4.23.14. Until Windows is patched, the options are requiring SMB encryption, removing AES-GMAC from the signing order, or turning off SMB Multichannel; servers using RDMA can only use encryption.</p>
+          <p class="why"><b>Why it matters:</b> Many hardening baselines rely on SMB signing to stop tampering. Consider requiring SMB encryption on file servers holding sensitive data, test performance first, and include Linux and NAS devices that run Samba.</p>
+          <div class="tickers"><span class="tk">MSFT</span></div>
+          <div class="srcs"><span class="lbl">Reported by</span>
+            <a href="https://thehackernews.com/2026/12/microsoft-warns-of-unpatched-smb-flaw.html" target="_blank" rel="noopener">The Hacker News</a>
+            <span class="count">1 source · 1 article</span></div>
+        </article>
+        <article class="card story" data-cat="cyber">
+          <div class="tags"><span class="sev crit">Critical</span><span class="tag">Exploited · Security tools · Follow-up</span></div>
+          <h4>European agencies warn that three critical Trellix HX flaws are being exploited</h4>
+          <p class="sum">Yesterday's Quick Hit gets more serious: The Hacker News reports that the Dutch cyber agency says the flaws in Trellix's HX endpoint-security appliance are under active attack, and all three are in the EU's exploited-vulnerabilities catalog. The worst, CVE-2026-13403, is rated 10.0 and allows commands to run on the console without a login.</p>
+          <p class="sum extra">The other two (CVE-2026-107101 and CVE-2026-107105, both 9.2) bypass authentication. Trellix confirmed zero-day exploitation against a small number of HX customers on Dec 5. Beyond patching, the guidance is to disconnect HX-DMZ appliances until hotfix HF1 is installed and to restrict access to the management interfaces.</p>
+          <p class="why"><b>Why it matters:</b> A compromised endpoint-security console can reach every machine it manages. If compromise is suspected, the published advice goes past patching to rotating PKI keys and redeploying agents, so plan that work now.</p>
+          <div class="srcs"><span class="lbl">Reported by</span>
+            <a href="https://thehackernews.com/2026/12/attackers-exploit-3-critical-trellix-hx.html" target="_blank" rel="noopener">The Hacker News</a>
+            <a href="https://www.securityweek.com/critical-trellix-vulnerabilities-linked-to-zero-day-attacks/" target="_blank" rel="noopener">SecurityWeek</a>
+            <details class="arts"><summary><span class="count">2 sources · 2 articles</span></summary>
+            <ol>
+              <li><a href="https://thehackernews.com/2026/12/attackers-exploit-3-critical-trellix-hx.html" target="_blank" rel="noopener">Attackers Exploit 3 Critical Trellix HX Flaws, Including a CVSS 10.0 Command Execution Flaw</a><span class="o">The Hacker News · Dec 24</span></li>
+              <li><a href="https://www.securityweek.com/critical-trellix-vulnerabilities-linked-to-zero-day-attacks/" target="_blank" rel="noopener">Critical Trellix Vulnerabilities Linked to Zero-Day Attacks</a><span class="o">SecurityWeek · Dec 23 (headline only)</span></li>
+            </ol></details></div>
+        </article>
