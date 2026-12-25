@@ -1,0 +1,24 @@
+const fs = require('fs');
+const d = '/Users/mdesoto/github/asenasecurity.com/brief/';
+const T = '/Users/mdesoto/Cloud Sync/claude_exec/AsenaBrief/config/template/asena-brief-template.html';
+const lines = fs.readFileSync(T, 'utf8').split('\n');
+if (lines[181].trim() !== '<!-- MARKET TAPE -->') throw new Error('start ' + lines[181]);
+if (lines[463].trim() !== '</footer>') throw new Error('end ' + lines[463]);
+let mid = '';
+for (let i = 1; i <= 5; i++) mid += fs.readFileSync(d + '.e22_' + i + '.html', 'utf8');
+let out = lines.slice(0, 181).join('\n') + '\n' + mid.replace(/\n+$/, '') + '\n' + lines.slice(464).join('\n');
+out = out.replace("const EDITION = '2026-11-14';", "const EDITION = '2026-12-25';");
+if (!out.includes("const EDITION = '2026-12-25';")) throw new Error('edition');
+fs.writeFileSync(d + 'index.html', out);
+fs.writeFileSync(d + '.e22_check.js', out.slice(out.lastIndexOf('<script>') + 8, out.lastIndexOf('</script>')));
+
+const n = re => (out.match(re) || []).length;
+console.log('stories', n(/class="(?:lead |card )?story"/g), 'cyber', n(/story" data-cat="cyber"/g), 'mkt', n(/story" data-cat="mkt"/g));
+console.log('articles', n(/<article /g), n(/<\/article>/g), 'srcs', n(/class="srcs"/g), 'ritems', n(/class="ritem"/g));
+console.log('div', n(/<div[ >]/g), n(/<\/div>/g), 'details', n(/<details/g), n(/<\/details>/g));
+const counts = [...out.matchAll(/(\d+) sources? · (\d+) articles?/g)].map(m => +m[2]);
+console.log('article sum incl. hits', counts.reduce((a, b) => a + b, 0) + n(/<li class="story"/g));
+console.log('filters', [...out.matchAll(/data-[fr]="(\w+)"[^>]*>[^<]*<span class="n">(\d+)/g)].map(m => m[1] + ':' + m[2]).join(' '));
+console.log('list items per details', [...out.matchAll(/(\d+) sources · (\d+) articles[\s\S]*?<\/details>/g)].map(m => m[2] + '=' + (m[0].match(/<li>/g) || []).length).join(' '));
+console.log('noindex', /<meta[^>]*noindex/i.test(out), 'leftover text',
+  out.match(/class="sample"|\bsample\b(?!\{)|Halvorsen|Ridgeline|Quillfeather|Corvane|Ironvale|Kestrel|Tarnwell|Brindle|Mossgate|placeholder/gi));
