@@ -1,0 +1,62 @@
+<!-- MARKET TAPE -->
+<div class="tape"><div class="wrap">
+  <span><b>S&amp;P 500</b>7,430.93 <span class="up">▲0.71%</span></span>
+  <span><b>NASDAQ</b>25,187.15 <span class="up">▲0.63%</span></span>
+  <span><b>DOW</b>50,539.15 <span class="up">▲0.86%</span></span>
+  <span><b>RUSSELL 2000</b>2,701.40 <span class="up">▲0.47%</span></span>
+  <span><b>WTI</b>80.93 <span class="down">▼0.44%</span></span>
+  <span><b>GOLD</b>3,646.70 <span class="up">▲0.78%</span></span>
+  <span class="stamp">Yahoo Finance · Thu Dec 24 session · markets closed today</span>
+</div></div>
+
+<div class="wrap">
+  <!-- MASTHEAD -->
+  <header class="mast">
+    <div class="kicker">Asena Security · Daily Intelligence</div>
+    <h1 class="title">The Asena Brief</h1>
+    <div class="kicker">Cyber &nbsp;·&nbsp; Markets &nbsp;·&nbsp; Where they collide</div>
+    <div class="mastmeta">
+      <span><strong>Friday, December 25, 2026</strong> · Edition #022</span>
+      <span><strong>22</strong> articles from <strong>12</strong> sources, merged into <strong>14</strong> stories</span>
+      <span>Next edition: weekdays · 6:00 AM PT</span>
+    </div>
+  </header>
+
+  <!-- CONTROLS -->
+  <div class="controls" role="toolbar" aria-label="Filter stories">
+    <button class="fbtn" data-f="all" aria-pressed="true">All<span class="n">14</span></button>
+    <button class="fbtn" data-f="cyber" aria-pressed="false">Cyber<span class="n">10</span></button>
+    <button class="fbtn" data-f="mkt" aria-pressed="false">Markets<span class="n">4</span></button>
+    <span class="spacer"></span>
+    <span class="readcount" id="readcount">0 read</span>
+    <button class="fbtn" id="hideread" aria-pressed="false">Hide read</button>
+    <button class="fbtn" id="resetread">Reset</button>
+    <span class="density">View:</span>
+    <button class="fbtn" id="dens" aria-pressed="false">Compact</button>
+  </div>
+
+  <div class="grid">
+    <main>
+
+      <!-- LEAD STORY -->
+      <article class="lead story" data-cat="cyber">
+        <div class="tags"><span class="sev xb">Lead story</span><span class="sev crit">Critical</span><span class="tag">0-day · No patch until Dec 28</span></div>
+        <h2>PaperCut print servers are under attack through unpatched flaws, and the fix is three days away</h2>
+        <p class="dek">The vendor's advice for the holiday weekend is blunt: take NG and MF servers off the public internet now.</p>
+        <div class="body">
+          <p>PaperCut says attackers are exploiting several undisclosed flaws in internet-facing PaperCut NG and MF print-management servers, The Hacker News reports. The company describes the attacks as targeted, multi-step and AI-generated. It credits Anthropic's security researchers with spotting suspicious activity and reproducing likely exploits in a lab. No CVE numbers, victim counts or attacker names have been released.</p>
+          <p>Fixed versions 26.0.8 and 25.0.15 are scheduled for Monday, Dec 28 at 23:00 UTC (3 PM Pacific). Servers already on the current 26.0.7 or 25.0.14 releases still need the new update. Version 24 and earlier will not get a fix, so those customers must move to version 26 first. PaperCut says Hive, Pocket, Mobility Print and Print Deploy are not affected.</p>
+          <p>Until then, PaperCut advises blocking all inbound internet access, including through reverse proxies and port forwarding; changing the port does not help. Signs of compromise include unknown admin accounts, unexpected files in the server's lib-ext plugin folder, missing or edited server logs and unusual outbound connections. A separate campaign in September reportedly hit at least 440 PaperCut instances in 48 countries; no link has been established.</p>
+        </div>
+        <p class="why" style="margin-top:12px"><b>Why it matters:</b> Print servers are common in schools, law firms and local government, and are often exposed so people can print remotely. Confirm exposure from outside the network today, move remote access behind a VPN, and check for compromise before patching, since an update will not remove an intruder. Name someone to install the fix on Monday; PaperCut warns that attackers can reverse-engineer patches within 24 to 48 hours.</p>
+        <div class="srcs"><span class="lbl">Reported by</span>
+          <a href="https://thehackernews.com/2026/12/papercut-warns-of-ai-generated-attacks.html" target="_blank" rel="noopener">The Hacker News</a>
+          <a href="https://www.papercut.com/kb/Main/advance-notice-papercut-ng-mf-security-update-scheduled-for-tuesday-29-december-2026/" target="_blank" rel="noopener">PaperCut</a>
+          <details class="arts"><summary><span class="count">2 sources · 2 articles</span></summary>
+            <ol>
+              <li><a href="https://thehackernews.com/2026/12/papercut-warns-of-ai-generated-attacks.html" target="_blank" rel="noopener">PaperCut Warns of Active Exploitation of Multiple Unpatched Flaws in Internet-Facing NG/MF Servers</a><span class="o">The Hacker News · Dec 24</span></li>
+              <li><a href="https://www.papercut.com/kb/Main/advance-notice-papercut-ng-mf-security-update-scheduled-for-tuesday-29-december-2026/" target="_blank" rel="noopener">Advance notice: PaperCut NG/MF security update</a><span class="o">PaperCut bulletin · Dec 24</span></li>
+            </ol></details>
+        </div>
+      </article>
+

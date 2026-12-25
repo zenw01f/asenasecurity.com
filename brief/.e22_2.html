@@ -1,0 +1,62 @@
+      <!-- CYBER -->
+      <div class="sechead story-sec" data-sec="cyber"><h3>Cybersecurity</h3><span>Threats, vulnerabilities, breaches</span></div>
+      <div class="cards">
+        <article class="card story" data-cat="cyber">
+          <div class="tags"><span class="sev high">High</span><span class="tag">Supply chain · Linux</span></div>
+          <h4>Google researcher finds a year-old root backdoor in the anacron package used by Debian and Ubuntu</h4>
+          <p class="sum">The Hacker News reports that Google's Charlie Schaezlein found hidden code in Debian's anacron job scheduler that runs a payload as root when a file in /tmp matches a preset fingerprint. It arrived on Dec 16, 2025, disguised as a bug fix. Tracked as CVE-2026-159651 (CVSS 7.0), it affects versions 2.3-46 through 2.3-53, including the build in Ubuntu 26.10.</p>
+          <p class="sum extra">Debian reverted the change in 2.3-53.1. No use in real attacks has been reported, and nobody knows who planted it or what the payload does. Triggering it generally needs local access and a file that perhaps only the author has. The article compares it with the 2024 XZ Utils backdoor.</p>
+          <p class="why"><b>Why it matters:</b> The immediate exposure is mostly newer, non-LTS Linux desktops and developer machines, so query those for the anacron version first. The larger lesson is that a trusted distribution package carried a backdoor for a year.</p>
+          <div class="srcs"><span class="lbl">Reported by</span>
+            <a href="https://thehackernews.com/2026/12/google-uncovers-linux-backdoor-hidden.html" target="_blank" rel="noopener">The Hacker News</a>
+            <span class="count">1 source · 1 article</span></div>
+        </article>
+        <article class="card story" data-cat="cyber">
+          <div class="tags"><span class="sev crit">Critical</span><span class="tag">Breach · Cloud database</span></div>
+          <h4>ScyllaDB Cloud intruder took customer credentials and source code after a zero-day in a build tool</h4>
+          <p class="sum">ScyllaDB says an intruder was in part of its cloud control plane between Dec 16 and 19. The way in was a previously unknown flaw in an internet-facing Jenkins build monitor. Exposed items include customer database passwords, cloud credentials and private source code. The company notified 11 customers of a data breach, and network records show data left a small number of clusters.</p>
+          <p class="sum extra">ScyllaDB says it found no sign that customer data was altered or deleted, and that Enterprise and open-source releases are unaffected. It has rotated its secrets and taken the cloud console and API offline. The attacker is unidentified and the investigation is still open. SecurityWeek also covered the breach on Thursday.</p>
+          <p class="why"><b>Why it matters:</b> ScyllaDB Cloud customers should change every database password, remove unknown users and review the vendor's role activity in their own cloud accounts for Dec 16–18. Everyone else should check whether build dashboards are reachable from the internet and what credentials they hold.</p>
+          <div class="srcs"><span class="lbl">Reported by</span>
+            <a href="https://www.scylladb.com/2026/12/19/scylla-cloud-security-incident/" target="_blank" rel="noopener">ScyllaDB</a>
+            <a href="https://www.securityweek.com/scylladb-cloud-breach-exposes-customer-data-and-source-code/" target="_blank" rel="noopener">SecurityWeek</a>
+            <details class="arts"><summary><span class="count">2 sources · 2 articles</span></summary>
+            <ol>
+              <li><a href="https://www.scylladb.com/2026/12/19/scylla-cloud-security-incident/" target="_blank" rel="noopener">A Letter from Dor Laor on the Scylla Cloud Security Incident</a><span class="o">ScyllaDB · Dec 19, updated Dec 24</span></li>
+              <li><a href="https://www.securityweek.com/scylladb-cloud-breach-exposes-customer-data-and-source-code/" target="_blank" rel="noopener">ScyllaDB Cloud Breach Exposes Customer Data and Source Code</a><span class="o">SecurityWeek · Dec 24 (headline and summary only)</span></li>
+            </ol></details></div>
+        </article>
+        <article class="card story" data-cat="cyber">
+          <div class="tags"><span class="sev high">High</span><span class="tag">Supply chain · Java</span></div>
+          <h4>Leaked Adoptium signing key was used to vouch for a tampered Java download link</h4>
+          <p class="sum">The Hacker News reports that a bot account at Adoptium, which publishes the widely used Temurin builds of Java, pointed a Temurin 17 Linux listing at an outside server for about four minutes. The altered listing carried a valid signature because build workflows had printed the marketplace signing key and other secrets into public logs.</p>
+          <p class="sum extra">The key signs marketplace listings, not the Java releases, which use a separate signature. Researchers saw no changes to release files, and the listing's checksum was never altered. Adoptium says it has rotated affected secrets, and it took its download API offline. Integrity checks continue, with no all-clear yet.</p>
+          <p class="why"><b>Why it matters:</b> Development teams should verify checksums and release signatures on recent Temurin downloads and expect some builds to fail while the API is down. Hold off on new installs from Adoptium's repositories until the review ends, and check your own build logs for secrets that masking missed.</p>
+          <div class="srcs"><span class="lbl">Reported by</span>
+            <a href="https://thehackernews.com/2026/12/leaked-adoptium-key-used-to-sign.html" target="_blank" rel="noopener">The Hacker News</a>
+            <span class="count">1 source · 1 article</span></div>
+        </article>
+        <article class="card story" data-cat="cyber">
+          <div class="tags"><span class="sev med">Medium</span><span class="tag">Mobile · Patch available</span></div>
+          <h4>iPhone flaw let someone nearby open a PDF over AirDrop without a tap</h4>
+          <p class="sum">Research firm Calif showed that a nearby attacker could pose as an iPhone's owner over AirDrop and push a PDF that opened by itself, even with sharing limited to contacts, The Hacker News reports. Apple fixed the certificate-checking bug, CVE-2026-114015, in iOS 27.3.1 on Monday. Its advisory did not mention AirDrop.</p>
+          <p class="sum extra">No attacks have been reported. The attacker needs to be close by, with AirDrop on, and must first collect two records tied to the owner's Apple Account. Calif says further, unpublished exploits gave it full control of a test phone; that claim has not been independently verified.</p>
+          <p class="why"><b>Why it matters:</b> Set iOS 27.3.1, or the matching update for older devices, as the minimum version in mobile management. For executives and travelers who can't update yet, turn AirDrop receiving off.</p>
+          <div class="tickers"><span class="tk">AAPL</span></div>
+          <div class="srcs"><span class="lbl">Reported by</span>
+            <a href="https://thehackernews.com/2026/12/researchers-exploit-ios-certificate.html" target="_blank" rel="noopener">The Hacker News</a>
+            <span class="count">1 source · 1 article</span></div>
+        </article>
+        <article class="card story" data-cat="cyber">
+          <div class="tags"><span class="sev info">Analysis</span><span class="tag">AI-assisted attacks · Identity</span></div>
+          <h4>AI is making attacks faster, but stolen passwords and phishing still open the door</h4>
+          <p class="sum">CNBC reports that most of the recent wave of AI-driven attacks still starts with phishing and stolen credentials. Check Point counted 1,123 ransomware attacks in November, a record and 54% more than a year earlier. CrowdStrike says a China-linked group it calls Vapor Panda used the Artex tool against more than 200 organizations in at least 14 countries over 11 days.</p>
+          <p class="sum extra">Security leaders quoted in the piece say the change is speed and volume, not new techniques. Palo Alto Networks' Wendi Whitmore says defenders are not yet meeting threats they had never imagined. Most of these figures come from security vendors, which have products to sell.</p>
+          <p class="why"><b>Why it matters:</b> This supports spending on fundamentals first: phishing-resistant MFA, password managers and faster patching. Test whether the team can contain a stolen account within an hour, including on a holiday.</p>
+          <div class="tickers"><span class="tk">CHKP</span><span class="tk">CRWD</span><span class="tk">PANW</span></div>
+          <div class="srcs"><span class="lbl">Reported by</span>
+            <a href="https://www.cnbc.com/2026/12/25/ai-cyberattacks-stolen-credentials-phishing.html" target="_blank" rel="noopener">CNBC</a>
+            <span class="count">1 source · 1 article</span></div>
+        </article>
+      </div>
+
