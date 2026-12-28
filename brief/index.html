@@ -182,13 +182,15 @@
 
 <!-- MARKET TAPE -->
 <div class="tape"><div class="wrap">
-  <span><b>S&amp;P 500</b>7,430.93 <span class="up">▲0.71%</span></span>
-  <span><b>NASDAQ</b>25,187.15 <span class="up">▲0.63%</span></span>
-  <span><b>DOW</b>50,539.15 <span class="up">▲0.86%</span></span>
-  <span><b>RUSSELL 2000</b>2,701.40 <span class="up">▲0.47%</span></span>
-  <span><b>WTI</b>80.93 <span class="down">▼0.44%</span></span>
-  <span><b>GOLD</b>3,646.70 <span class="up">▲0.78%</span></span>
-  <span class="stamp">Yahoo Finance · Thu Dec 24 session · markets closed today</span>
+  <span><b>S&amp;P 500</b>7,390.55 <span class="down">▼0.54%</span></span>
+  <span><b>NASDAQ</b>24,960.31 <span class="down">▼0.90%</span></span>
+  <span><b>DOW</b>50,337.10 <span class="down">▼0.40%</span></span>
+  <span><b>RUSSELL 2000</b>2,696.16 <span class="down">▼0.19%</span></span>
+  <span><b>VIX</b>16.81 <span class="up">▲13.38%</span></span>
+  <span><b>WTI</b>80.29 <span class="down">▼0.79%</span></span>
+  <span><b>GOLD</b>3,595.80 <span class="down">▼1.40%</span></span>
+  <span><b>BITCOIN</b>48,591 <span class="down">▼2.64%</span></span>
+  <span class="stamp">Yahoo Finance · Mon Dec 28, early trading (about 10 AM ET)</span>
 </div></div>
 
 <div class="wrap">
@@ -198,8 +200,8 @@
     <h1 class="title">The Asena Brief</h1>
     <div class="kicker">Cyber &nbsp;·&nbsp; Markets &nbsp;·&nbsp; Where they collide</div>
     <div class="mastmeta">
-      <span><strong>Friday, December 25, 2026</strong> · Edition #022</span>
-      <span><strong>22</strong> articles from <strong>12</strong> sources, merged into <strong>14</strong> stories</span>
+      <span><strong>Monday, December 28, 2026</strong> · Edition #023</span>
+      <span><strong>24</strong> articles from <strong>11</strong> sources, merged into <strong>14</strong> stories</span>
       <span>Next edition: weekdays · 6:00 AM PT</span>
     </div>
   </header>
@@ -222,22 +224,22 @@
 
       <!-- LEAD STORY -->
       <article class="lead story" data-cat="cyber">
-        <div class="tags"><span class="sev xb">Lead story</span><span class="sev crit">Critical</span><span class="tag">0-day · No patch until Dec 28</span></div>
-        <h2>PaperCut print servers are under attack through unpatched flaws, and the fix is three days away</h2>
-        <p class="dek">The vendor's advice for the holiday weekend is blunt: take NG and MF servers off the public internet now.</p>
+        <div class="tags"><span class="sev xb">Lead story</span><span class="sev crit">Critical</span><span class="tag">Public exploit · MSP software</span></div>
+        <h2>A no-login exploit for HaloPSA went public on Sunday, and self-hosted servers need patching now</h2>
+        <p class="dek">Halo pulled its whole hosted platform offline within about two hours and has since patched it. Customers who run their own servers must act themselves.</p>
         <div class="body">
-          <p>PaperCut says attackers are exploiting several undisclosed flaws in internet-facing PaperCut NG and MF print-management servers, The Hacker News reports. The company describes the attacks as targeted, multi-step and AI-generated. It credits Anthropic's security researchers with spotting suspicious activity and reproducing likely exploits in a lab. No CVE numbers, victim counts or attacker names have been released.</p>
-          <p>Fixed versions 26.0.8 and 25.0.15 are scheduled for Monday, Dec 28 at 23:00 UTC (3 PM Pacific). Servers already on the current 26.0.7 or 25.0.14 releases still need the new update. Version 24 and earlier will not get a fix, so those customers must move to version 26 first. PaperCut says Hive, Pocket, Mobility Print and Print Deploy are not affected.</p>
-          <p>Until then, PaperCut advises blocking all inbound internet access, including through reverse proxies and port forwarding; changing the port does not help. Signs of compromise include unknown admin accounts, unexpected files in the server's lib-ext plugin folder, missing or edited server logs and unusual outbound connections. A separate campaign in September reportedly hit at least 440 PaperCut instances in 48 countries; no link has been established.</p>
+          <p>A researcher published working attack code, called Halo2Shell, for HaloPSA, the ticketing and business-management software used by many managed service providers (MSPs). Huntress puts the release at about 20:35 UTC on Dec 27. The chain begins at a ticket interface that needs no login, can create an administrator-level API application, and can end with code running on the server. The researcher reported full SYSTEM access in testing on version 2.250.112, though The Hacker News notes the result depends on how the server is configured.</p>
+          <p>Halo took hosted customers offline at 22:37 UTC. By 06:25 UTC on Monday it said every hosted instance was patched and back online, according to Huntress. For self-hosted customers, Halo lists fixed builds 2.250.115 (stable) and 2.264.9 (beta). No CVE number has been assigned.</p>
+          <p>No attacks have been confirmed. Halo says its logs show no evidence of a breach, and Huntress has not seen exploitation among its partners. Huntress suggests looking for API applications named HALOPSA-OP-*, the user agent Halo2Shell/1.0, and requests to /api/Tickets followed by /api/EmailTemplate/preview.</p>
         </div>
-        <p class="why" style="margin-top:12px"><b>Why it matters:</b> Print servers are common in schools, law firms and local government, and are often exposed so people can print remotely. Confirm exposure from outside the network today, move remote access behind a VPN, and check for compromise before patching, since an update will not remove an intruder. Name someone to install the fix on Monday; PaperCut warns that attackers can reverse-engineer patches within 24 to 48 hours.</p>
+        <p class="why" style="margin-top:12px"><b>Why it matters:</b> An MSP's ticketing system can hold client contacts, network notes and links into other tools, so one compromised server can affect many companies. If you self-host, install the fixed build or take the server offline, then check for the signs above. If your IT provider uses HaloPSA, ask whether it is hosted or self-hosted, when it was patched, and whether logs and API applications were reviewed.</p>
         <div class="srcs"><span class="lbl">Reported by</span>
-          <a href="https://thehackernews.com/2026/12/papercut-warns-of-ai-generated-attacks.html" target="_blank" rel="noopener">The Hacker News</a>
-          <a href="https://www.papercut.com/kb/Main/advance-notice-papercut-ng-mf-security-update-scheduled-for-tuesday-29-december-2026/" target="_blank" rel="noopener">PaperCut</a>
+          <a href="https://www.huntress.com/blog/halo2shell-halopsa" target="_blank" rel="noopener">Huntress</a>
+          <a href="https://thehackernews.com/2026/12/halo-takes-its-entire-hosted-psa.html" target="_blank" rel="noopener">The Hacker News</a>
           <details class="arts"><summary><span class="count">2 sources · 2 articles</span></summary>
             <ol>
-              <li><a href="https://thehackernews.com/2026/12/papercut-warns-of-ai-generated-attacks.html" target="_blank" rel="noopener">PaperCut Warns of Active Exploitation of Multiple Unpatched Flaws in Internet-Facing NG/MF Servers</a><span class="o">The Hacker News · Dec 24</span></li>
-              <li><a href="https://www.papercut.com/kb/Main/advance-notice-papercut-ng-mf-security-update-scheduled-for-tuesday-29-december-2026/" target="_blank" rel="noopener">Advance notice: PaperCut NG/MF security update</a><span class="o">PaperCut bulletin · Dec 24</span></li>
+              <li><a href="https://www.huntress.com/blog/halo2shell-halopsa" target="_blank" rel="noopener">Public "Halo2Shell" Exploit Gives Unauthenticated Attackers SYSTEM Access on HaloPSA Servers</a><span class="o">Huntress · Dec 27, updated Dec 28</span></li>
+              <li><a href="https://thehackernews.com/2026/12/halo-takes-its-entire-hosted-psa.html" target="_blank" rel="noopener">Halo Takes Its Entire Hosted PSA Platform Offline After a No-Login Exploit for HaloPSA Goes Public</a><span class="o">The Hacker News · Dec 28</span></li>
             </ol></details>
         </div>
       </article>
@@ -246,61 +248,70 @@
       <div class="sechead story-sec" data-sec="cyber"><h3>Cybersecurity</h3><span>Threats, vulnerabilities, breaches</span></div>
       <div class="cards">
         <article class="card story" data-cat="cyber">
-          <div class="tags"><span class="sev high">High</span><span class="tag">Supply chain · Linux</span></div>
-          <h4>Google researcher finds a year-old root backdoor in the anacron package used by Debian and Ubuntu</h4>
-          <p class="sum">The Hacker News reports that Google's Charlie Schaezlein found hidden code in Debian's anacron job scheduler that runs a payload as root when a file in /tmp matches a preset fingerprint. It arrived on Dec 16, 2025, disguised as a bug fix. Tracked as CVE-2026-159651 (CVSS 7.0), it affects versions 2.3-46 through 2.3-53, including the build in Ubuntu 26.10.</p>
-          <p class="sum extra">Debian reverted the change in 2.3-53.1. No use in real attacks has been reported, and nobody knows who planted it or what the payload does. Triggering it generally needs local access and a file that perhaps only the author has. The article compares it with the 2024 XZ Utils backdoor.</p>
-          <p class="why"><b>Why it matters:</b> The immediate exposure is mostly newer, non-LTS Linux desktops and developer machines, so query those for the anacron version first. The larger lesson is that a trusted distribution package carried a backdoor for a year.</p>
+          <div class="tags"><span class="sev high">High</span><span class="tag">Breach · Education</span></div>
+          <h4>Blackboard shut its learning platform worldwide after a breach; most schools are back online</h4>
+          <p class="sum">Blackboard took its learning management system offline early on Dec 26 while it investigated a security incident. Its status page says the unauthorized access was limited to an isolated subset of customers. SecurityWeek's summary says the outage reached the Americas, Europe, the Middle East, Africa, Asia Pacific and the US government cloud.</p>
+          <p class="sum extra">Restoration began on the evening of Dec 27. By 8:35 AM Eastern today, Blackboard said all sites were back except those of the small number of customers it has notified about the incident. It has not said how the intruder got in, how many institutions were affected or what data was reached. Some customers must change their single sign-on settings as part of the release.</p>
+          <p class="why"><b>Why it matters:</b> Schools should confirm in writing whether they are in the affected group, test single sign-on before classes resume, and warn staff and students about phishing that mentions the outage. For everyone else, it is a reminder to plan for a key cloud vendor going dark for days.</p>
           <div class="srcs"><span class="lbl">Reported by</span>
-            <a href="https://thehackernews.com/2026/12/google-uncovers-linux-backdoor-hidden.html" target="_blank" rel="noopener">The Hacker News</a>
-            <span class="count">1 source · 1 article</span></div>
-        </article>
-        <article class="card story" data-cat="cyber">
-          <div class="tags"><span class="sev crit">Critical</span><span class="tag">Breach · Cloud database</span></div>
-          <h4>ScyllaDB Cloud intruder took customer credentials and source code after a zero-day in a build tool</h4>
-          <p class="sum">ScyllaDB says an intruder was in part of its cloud control plane between Dec 16 and 19. The way in was a previously unknown flaw in an internet-facing Jenkins build monitor. Exposed items include customer database passwords, cloud credentials and private source code. The company notified 11 customers of a data breach, and network records show data left a small number of clusters.</p>
-          <p class="sum extra">ScyllaDB says it found no sign that customer data was altered or deleted, and that Enterprise and open-source releases are unaffected. It has rotated its secrets and taken the cloud console and API offline. The attacker is unidentified and the investigation is still open. SecurityWeek also covered the breach on Thursday.</p>
-          <p class="why"><b>Why it matters:</b> ScyllaDB Cloud customers should change every database password, remove unknown users and review the vendor's role activity in their own cloud accounts for Dec 16–18. Everyone else should check whether build dashboards are reachable from the internet and what credentials they hold.</p>
-          <div class="srcs"><span class="lbl">Reported by</span>
-            <a href="https://www.scylladb.com/2026/12/19/scylla-cloud-security-incident/" target="_blank" rel="noopener">ScyllaDB</a>
-            <a href="https://www.securityweek.com/scylladb-cloud-breach-exposes-customer-data-and-source-code/" target="_blank" rel="noopener">SecurityWeek</a>
+            <a href="https://status.blackboard.com/" target="_blank" rel="noopener">Blackboard</a>
+            <a href="https://www.securityweek.com/blackboard-breach-triggers-global-learning-platform-outage/" target="_blank" rel="noopener">SecurityWeek</a>
             <details class="arts"><summary><span class="count">2 sources · 2 articles</span></summary>
             <ol>
-              <li><a href="https://www.scylladb.com/2026/12/19/scylla-cloud-security-incident/" target="_blank" rel="noopener">A Letter from Dor Laor on the Scylla Cloud Security Incident</a><span class="o">ScyllaDB · Dec 19, updated Dec 24</span></li>
-              <li><a href="https://www.securityweek.com/scylladb-cloud-breach-exposes-customer-data-and-source-code/" target="_blank" rel="noopener">ScyllaDB Cloud Breach Exposes Customer Data and Source Code</a><span class="o">SecurityWeek · Dec 24 (headline and summary only)</span></li>
+              <li><a href="https://status.blackboard.com/" target="_blank" rel="noopener">Blackboard LMS Service Interruption - Global</a><span class="o">Blackboard status page · Dec 26–28</span></li>
+              <li><a href="https://www.securityweek.com/blackboard-breach-triggers-global-learning-platform-outage/" target="_blank" rel="noopener">Blackboard Breach Triggers Global Learning Platform Outage</a><span class="o">SecurityWeek · Dec 28 (headline and summary only)</span></li>
             </ol></details></div>
         </article>
         <article class="card story" data-cat="cyber">
-          <div class="tags"><span class="sev high">High</span><span class="tag">Supply chain · Java</span></div>
-          <h4>Leaked Adoptium signing key was used to vouch for a tampered Java download link</h4>
-          <p class="sum">The Hacker News reports that a bot account at Adoptium, which publishes the widely used Temurin builds of Java, pointed a Temurin 17 Linux listing at an outside server for about four minutes. The altered listing carried a valid signature because build workflows had printed the marketplace signing key and other secrets into public logs.</p>
-          <p class="sum extra">The key signs marketplace listings, not the Java releases, which use a separate signature. Researchers saw no changes to release files, and the listing's checksum was never altered. Adoptium says it has rotated affected secrets, and it took its download API offline. Integrity checks continue, with no all-clear yet.</p>
-          <p class="why"><b>Why it matters:</b> Development teams should verify checksums and release signatures on recent Temurin downloads and expect some builds to fail while the API is down. Hold off on new installs from Adoptium's repositories until the review ends, and check your own build logs for secrets that masking missed.</p>
+          <div class="tags"><span class="sev high">High</span><span class="tag">Breach · AI coding tools</span></div>
+          <h4>Mistral AI tells customers an intruder reached coding sandboxes that may have held their source code</h4>
+          <p class="sum">Mistral AI emailed affected customers last week about a break-in to a limited number of its Vibe sandboxes in early November, The Hacker News reports. It covers sandboxes created on Nov 3 and 4 that were active during the attack. They may have held GitHub source code, uploaded files and session history, but Mistral says it cannot confirm exactly what was there.</p>
+          <p class="sum extra">Mistral says it contained the access within hours and shut the sandboxes down. AFP reported that stolen system credentials were revoked, a detail the customer email leaves out. The method, the number of customers and whether any GitHub tokens were reachable are unknown. No misuse of a stolen token has been reported.</p>
+          <p class="why"><b>Why it matters:</b> Anyone who used Vibe on those dates should replace GitHub tokens and any secrets in the connected code. GitHub keeps Git event logs for only seven days, so November activity is probably gone unless it was exported. Add AI coding tools to the vendor inventory and limit what they can reach.</p>
           <div class="srcs"><span class="lbl">Reported by</span>
-            <a href="https://thehackernews.com/2026/12/leaked-adoptium-key-used-to-sign.html" target="_blank" rel="noopener">The Hacker News</a>
+            <a href="https://thehackernews.com/2026/12/intruder-breached-mistral-ais-vibe.html" target="_blank" rel="noopener">The Hacker News</a>
+            <a href="https://www.securityweek.com/mistral-ai-discloses-security-breach-affecting-vibe-users/" target="_blank" rel="noopener">SecurityWeek</a>
+            <details class="arts"><summary><span class="count">2 sources · 2 articles</span></summary>
+            <ol>
+              <li><a href="https://thehackernews.com/2026/12/intruder-breached-mistral-ais-vibe.html" target="_blank" rel="noopener">Intruder Breached Mistral AI's Vibe Sandboxes, Exposure of Customer Code and Secrets Unresolved</a><span class="o">The Hacker News · Dec 28</span></li>
+              <li><a href="https://www.securityweek.com/mistral-ai-discloses-security-breach-affecting-vibe-users/" target="_blank" rel="noopener">Mistral AI Discloses Security Breach Affecting Vibe Users</a><span class="o">SecurityWeek · Dec 28 (headline and summary only)</span></li>
+            </ol></details></div>
+        </article>
+        <article class="card story" data-cat="cyber">
+          <div class="tags"><span class="sev crit">Critical</span><span class="tag">Patch available · Middleware</span></div>
+          <h4>Apache ActiveMQ flaw lets attackers run code without a login when WebSockets are on</h4>
+          <p class="sum">Apache rates CVE-2026-149118 critical, The Hacker News reports. A crafted connection can make the message broker load an attacker's configuration before any login check. It affects ActiveMQ Classic 5.14.0 through 5.19.12 and 6.0.0 through 6.4.0. The fixes are 5.19.13 and 6.4.1.</p>
+          <p class="sum extra">A server is exposed only if a WebSocket connector is enabled and reachable. That is off by default now, but older default configurations turned it on at port 61614, and upgraded servers may have kept the setting. No attacks have been reported publicly.</p>
+          <p class="why"><b>Why it matters:</b> ActiveMQ often sits inside other business software, so ask vendors as well as your own teams. Search for port 61614, patch what you find, and turn off WebSocket connectors nobody uses.</p>
+          <div class="srcs"><span class="lbl">Reported by</span>
+            <a href="https://thehackernews.com/2026/12/critical-apache-activemq-flaw-allows.html" target="_blank" rel="noopener">The Hacker News</a>
             <span class="count">1 source · 1 article</span></div>
         </article>
         <article class="card story" data-cat="cyber">
-          <div class="tags"><span class="sev med">Medium</span><span class="tag">Mobile · Patch available</span></div>
-          <h4>iPhone flaw let someone nearby open a PDF over AirDrop without a tap</h4>
-          <p class="sum">Research firm Calif showed that a nearby attacker could pose as an iPhone's owner over AirDrop and push a PDF that opened by itself, even with sharing limited to contacts, The Hacker News reports. Apple fixed the certificate-checking bug, CVE-2026-114015, in iOS 27.3.1 on Monday. Its advisory did not mention AirDrop.</p>
-          <p class="sum extra">No attacks have been reported. The attacker needs to be close by, with AirDrop on, and must first collect two records tied to the owner's Apple Account. Calif says further, unpublished exploits gave it full control of a test phone; that claim has not been independently verified.</p>
-          <p class="why"><b>Why it matters:</b> Set iOS 27.3.1, or the matching update for older devices, as the minimum version in mobile management. For executives and travelers who can't update yet, turn AirDrop receiving off.</p>
-          <div class="tickers"><span class="tk">AAPL</span></div>
+          <div class="tags"><span class="sev high">High</span><span class="tag">Breach · Payments</span></div>
+          <h4>Italian payments group Nexi says card data from about 42,000 transactions was taken</h4>
+          <p class="sum">Nexi detected the unauthorized access on Dec 10 and gave more detail on Dec 25, The Hacker News reports. The data came from a limited number of customers. In a small number of cases it included CVV security codes, and in fewer cases contact details.</p>
+          <p class="sum extra">Nexi says the data alone is not enough to complete payments protected by strong authentication, such as app approval or biometrics. It has told the card networks, affected customers and Italy's privacy regulator. It has not said who was responsible or how they got in.</p>
+          <p class="why"><b>Why it matters:</b> Card rules bar storing CVVs after a payment is authorized, so any CVV exposure raises the question of where they were captured. Merchants should ask their processors that question and watch for fraud on payments that skip strong authentication.</p>
           <div class="srcs"><span class="lbl">Reported by</span>
-            <a href="https://thehackernews.com/2026/12/researchers-exploit-ios-certificate.html" target="_blank" rel="noopener">The Hacker News</a>
+            <a href="https://thehackernews.com/2026/12/nexi-breach-exposes-card-data-from.html" target="_blank" rel="noopener">The Hacker News</a>
             <span class="count">1 source · 1 article</span></div>
         </article>
         <article class="card story" data-cat="cyber">
-          <div class="tags"><span class="sev info">Analysis</span><span class="tag">AI-assisted attacks · Identity</span></div>
-          <h4>AI is making attacks faster, but stolen passwords and phishing still open the door</h4>
-          <p class="sum">CNBC reports that most of the recent wave of AI-driven attacks still starts with phishing and stolen credentials. Check Point counted 1,123 ransomware attacks in November, a record and 54% more than a year earlier. CrowdStrike says a China-linked group it calls Vapor Panda used the Artex tool against more than 200 organizations in at least 14 countries over 11 days.</p>
-          <p class="sum extra">Security leaders quoted in the piece say the change is speed and volume, not new techniques. Palo Alto Networks' Wendi Whitmore says defenders are not yet meeting threats they had never imagined. Most of these figures come from security vendors, which have products to sell.</p>
-          <p class="why"><b>Why it matters:</b> This supports spending on fundamentals first: phishing-resistant MFA, password managers and faster patching. Test whether the team can contain a stolen account within an hour, including on a holiday.</p>
-          <div class="tickers"><span class="tk">CHKP</span><span class="tk">CRWD</span><span class="tk">PANW</span></div>
+          <div class="tags"><span class="sev med">Medium</span><span class="tag">Breach · Telecom</span></div>
+          <h4>Vodafone says a Dec 22 cyberattack exposed limited data on fewer than 25,000 customers</h4>
+          <p class="sum">Vodafone says an outsider got into limited information about some customers, TechCrunch reports, citing The Guardian for some details. SecurityWeek's summary says the attack hit the company's digital business. Vodafone has contacted those affected, along with police and regulators.</p>
+          <p class="sum extra">The company says it has seen no suspicious activity since. It has not said what kind of data was taken, how the attacker got in or who was behind it.</p>
+          <p class="why"><b>Why it matters:</b> Even limited telecom data can help criminals impersonate a carrier or attempt a SIM swap. Move important accounts off text-message codes and onto passkeys or an authenticator app.</p>
+          <div class="tickers"><span class="tk">VOD</span></div>
           <div class="srcs"><span class="lbl">Reported by</span>
-            <a href="https://www.cnbc.com/2026/12/25/ai-cyberattacks-stolen-credentials-phishing.html" target="_blank" rel="noopener">CNBC</a>
-            <span class="count">1 source · 1 article</span></div>
+            <a href="https://techcrunch.com/2026/12/27/vodafone-says-cyberattack-affected-limited-information-about-some-customers/" target="_blank" rel="noopener">TechCrunch</a>
+            <a href="https://www.securityweek.com/uk-telecommunications-company-vodafone-says-digital-business-hit-by-a-cyberattack/" target="_blank" rel="noopener">SecurityWeek</a>
+            <details class="arts"><summary><span class="count">2 sources · 2 articles</span></summary>
+            <ol>
+              <li><a href="https://techcrunch.com/2026/12/27/vodafone-says-cyberattack-affected-limited-information-about-some-customers/" target="_blank" rel="noopener">Vodafone says cyberattack affected 'limited information about some customers'</a><span class="o">TechCrunch · Dec 27</span></li>
+              <li><a href="https://www.securityweek.com/uk-telecommunications-company-vodafone-says-digital-business-hit-by-a-cyberattack/" target="_blank" rel="noopener">UK Telecommunications Company Vodafone Says Digital Business Hit by a Cyberattack</a><span class="o">SecurityWeek · Dec 28 (headline and summary only)</span></li>
+            </ol></details></div>
         </article>
       </div>
 
@@ -308,55 +319,54 @@
       <div class="sechead story-sec" data-sec="mkt"><h3>Markets &amp; Business</h3><span>Moves big enough to matter</span></div>
       <div class="cards">
         <article class="card story" data-cat="mkt">
-          <div class="tags"><span class="sev high">Cyber x Markets</span><span class="tag">Security stocks · Insurance</span></div>
-          <h4>Cybersecurity funds hit record highs as investors bet on AI-driven attacks</h4>
-          <p class="sum">CNBC reports that the Global X Cybersecurity ETF reached an all-time high on Thursday and has more than doubled in 2026, with over a third of that gain this quarter. FirstMark Capital's Rick Heitzmann called the sector his top play for 2027 and expects more takeovers. It is filed under Markets because the threat wave is now moving share prices.</p>
-          <p class="sum extra">Insurers are less certain about what comes next. A Dark Reading headline and summary say they disagree on whether the jump in flaws found by AI will lead to more breaches. Heitzmann's view is one investor's opinion; he named Okta as a possible target sometime in 2027, and no deal has been reported.</p>
-          <p class="why"><b>Why it matters:</b> High valuations and more mergers can mean firmer prices and product changes at renewal. Seek multi-year price caps and exit terms now, and ask brokers early whether AI-related questions will appear on 2027 cyber insurance applications.</p>
-          <div class="tickers"><span class="tk">BUG</span><span class="tk">OKTA</span><span class="tk">PANW</span></div>
+          <div class="tags"><span class="sev high">Markets</span><span class="tag">Geopolitics · Chips</span></div>
+          <h4>Stocks slip after a US strike on Cuba and Trump's decision to let the AI chip export bill become law</h4>
+          <p class="sum">The S&amp;P 500 was down 0.54% and the Nasdaq 0.90% in early trading, Yahoo Finance shows. President Trump said US forces struck Cuba's drone and missile program and that he is not looking for more strikes, CNBC reports. Cuba called the attack unjustified; China, Iran and Russia condemned it.</p>
+          <p class="sum extra">Trump also said he will let the Export Controls Modernization Act become law without his signature, days after telling NBC he would sign it. CNBC says it bans sales of Nvidia's Blackwell chips to China and requires location checks on exported chips. China has threatened to retaliate and is reportedly weighing wider rare-earth limits. WSJ and Bloomberg headlines point to falling chip stocks.</p>
+          <p class="why"><b>Why it matters:</b> Military action can bring retaliatory or opportunistic hacking, though none tied to this strike appeared in the sources scanned. Review DDoS protection and alert coverage for the holiday week. Hardware buyers should allow for longer lead times if the trade dispute widens.</p>
+          <div class="tickers"><span class="tk">S&amp;P 500 <span class="down">▼0.54%</span></span><span class="tk">Nasdaq <span class="down">▼0.90%</span></span><span class="tk">NVDA</span></div>
           <div class="srcs"><span class="lbl">Reported by</span>
-            <a href="https://www.cnbc.com/2026/12/24/ai-thats-weaponized-makes-cybersecurity-2027s-top-play-heitzmann-.html" target="_blank" rel="noopener">CNBC</a>
-            <a href="https://www.darkreading.com/cyber-risk/ai-finds-flaws-insurers-debate-breach-risk" target="_blank" rel="noopener">Dark Reading</a>
+            <a href="https://www.cnbc.com/2026/12/28/cuba-precision-strike-trump-missile.html" target="_blank" rel="noopener">CNBC</a>
+            <a href="https://www.wsj.com/livecoverage/stock-market-today-dow-sp-500-nasdaq-12-28-2026" target="_blank" rel="noopener">WSJ</a>
+            <a href="https://www.bloomberg.com/news/articles/2026-12-28/us-stock-futures-drop-as-china-curbs-cuba-strike-hit-sentiment" target="_blank" rel="noopener">Bloomberg</a>
+            <a href="https://finance.yahoo.com/markets/" target="_blank" rel="noopener">Yahoo Finance</a>
+            <details class="arts"><summary><span class="count">4 sources · 5 articles</span></summary>
+            <ol>
+              <li><a href="https://www.cnbc.com/2026/12/28/cuba-precision-strike-trump-missile.html" target="_blank" rel="noopener">Trump says U.S. launched a 'precision strike' against Cuba</a><span class="o">CNBC · Dec 28</span></li>
+              <li><a href="https://www.cnbc.com/2026/12/27/trump-chip-export-control-bill.html" target="_blank" rel="noopener">Trump to let export-control bill become law without his signature</a><span class="o">CNBC · Dec 27</span></li>
+              <li><a href="https://www.wsj.com/livecoverage/stock-market-today-dow-sp-500-nasdaq-12-28-2026" target="_blank" rel="noopener">Stock Market Today: Cuba Strikes, Chip Bill Send Nasdaq Lower</a><span class="o">WSJ · Dec 28 (headline only)</span></li>
+              <li><a href="https://www.bloomberg.com/news/articles/2026-12-28/us-stock-futures-drop-as-china-curbs-cuba-strike-hit-sentiment" target="_blank" rel="noopener">US Stocks Fall as Chip Stocks Slump with China Curbs in Focus</a><span class="o">Bloomberg · Dec 28 (headline only)</span></li>
+              <li><a href="https://finance.yahoo.com/markets/" target="_blank" rel="noopener">Markets overview (index levels)</a><span class="o">Yahoo Finance · Dec 28</span></li>
+            </ol></details></div>
+        </article>
+        <article class="card story" data-cat="mkt">
+          <div class="tags"><span class="sev high">Cyber x Markets</span><span class="tag">Crypto · Theft</span></div>
+          <h4>Coinbase shares fall after attackers used a deposit bug to take company cash</h4>
+          <p class="sum">Coinbase says attackers exploited a flaw in how it processes deposits on Dec 25 and took a small amount of corporate cash. It says the bug is fixed, its systems and accounts were not accessed, and customer funds were not affected. CNBC lists the shares among Monday's decliners. The story is filed under Markets because the loss fell on the company and its stock.</p>
+          <p class="sum extra">Blockchain tracker Lookonchain put the withdrawals at about $85.6 million, according to The Hacker News. Coinbase has not given a figure or confirmed that those withdrawals are connected to the bug.</p>
+          <p class="why"><b>Why it matters:</b> This was reported as a flaw in business logic, not a network break-in, and scanners rarely catch those. Any company that credits accounts automatically should test deposit, refund and payout steps for abuse and set limits that pause unusual withdrawals.</p>
+          <div class="tickers"><span class="tk">COIN</span></div>
+          <div class="srcs"><span class="lbl">Reported by</span>
+            <a href="https://thehackernews.com/2026/12/hackers-exploit-coinbase-deposit.html" target="_blank" rel="noopener">The Hacker News</a>
+            <a href="https://www.cnbc.com/investingclub/2026/12/28/our-top-10-things-to-watch-in-the-stock-market-monday.html" target="_blank" rel="noopener">CNBC</a>
             <details class="arts"><summary><span class="count">2 sources · 2 articles</span></summary>
             <ol>
-              <li><a href="https://www.cnbc.com/2026/12/24/ai-thats-weaponized-makes-cybersecurity-2027s-top-play-heitzmann-.html" target="_blank" rel="noopener">Weaponized AI makes cybersecurity my top play in 2027, says early Airbnb investor Rick Heitzmann</a><span class="o">CNBC · Dec 24</span></li>
-              <li><a href="https://www.darkreading.com/cyber-risk/ai-finds-flaws-insurers-debate-breach-risk" target="_blank" rel="noopener">As AI Finds More Flaws, Insurers Debate the Breach Risk</a><span class="o">Dark Reading · Dec 24 (headline and summary only)</span></li>
+              <li><a href="https://thehackernews.com/2026/12/hackers-exploit-coinbase-deposit.html" target="_blank" rel="noopener">Hackers Exploit Coinbase Deposit Processing Bug to Steal Corporate Funds</a><span class="o">The Hacker News · Dec 25</span></li>
+              <li><a href="https://www.cnbc.com/investingclub/2026/12/28/our-top-10-things-to-watch-in-the-stock-market-monday.html" target="_blank" rel="noopener">Our top 10 things to watch in the stock market Monday</a><span class="o">CNBC · Dec 28</span></li>
             </ol></details></div>
         </article>
         <article class="card story" data-cat="mkt">
-          <div class="tags"><span class="sev med">Markets</span><span class="tag">Indexes · Trade · Chips</span></div>
-          <h4>Stocks close higher on Christmas Eve, and Trump now says he will sign the AI chip export bill</h4>
-          <p class="sum">The S&amp;P 500 rose 0.71% to 7,430.93 in Thursday's shortened session, CNBC reports. The Dow gained 0.86% and the Nasdaq 0.63%, helped by the six-month extension of the US-China trade truce. Trading was light. US markets are closed today and reopen Monday.</p>
-          <p class="sum extra">President Trump told NBC he will sign the bill limiting sales of advanced AI chips to China, CNBC says; a day earlier he had declined to commit. Beijing has threatened to respond. Bloomberg's headline summary says rare-earth stocks rebounded on his comments, which suggests some investors expect supply friction despite the truce.</p>
-          <div class="tickers"><span class="tk">S&amp;P 500 <span class="up">▲0.71%</span></span><span class="tk">Dow <span class="up">▲0.86%</span></span></div>
+          <div class="tags"><span class="sev med">Markets</span><span class="tag">Interest rates · Fed</span></div>
+          <h4>Trump attacks the Fed over rates as investors prepare for more increases in 2027</h4>
+          <p class="sum">In a Sunday post, President Trump called the Federal Reserve the country's most dangerous enemy and demanded lower rates, CNBC reports. The Fed raised its rate to 4%–4.25% on Dec 9. Inflation was 3.7% in November, well above the 2% target.</p>
+          <p class="sum extra">A MarketWatch headline and summary say Goldman Sachs now expects two more increases followed by a cut by the end of 2027. The 10-year Treasury yield is about 5%, which keeps borrowing expensive for companies and homebuyers.</p>
           <div class="srcs"><span class="lbl">Reported by</span>
-            <a href="https://www.cnbc.com/2026/12/23/stock-market-today-live-updates.html" target="_blank" rel="noopener">CNBC</a>
-            <a href="https://www.wsj.com/finance/stocks/u-s-stocks-climb-as-santa-rally-window-opens-1151efde" target="_blank" rel="noopener">WSJ</a>
-            <a href="https://www.bloomberg.com/news/articles/2026-12-24/rare-earth-stocks-retreat-after-us-china-trade-truce-extension" target="_blank" rel="noopener">Bloomberg</a>
-            <a href="https://finance.yahoo.com/markets/" target="_blank" rel="noopener">Yahoo Finance</a>
-            <details class="arts"><summary><span class="count">4 sources · 4 articles</span></summary>
+            <a href="https://www.cnbc.com/2026/12/28/trump-fed-rates-inflation-warsh.html" target="_blank" rel="noopener">CNBC</a>
+            <a href="https://www.marketwatch.com/story/two-fed-hikes-then-a-surprise-cut-heres-goldman-sachss-new-2027-playbook-06ca0f1c" target="_blank" rel="noopener">MarketWatch</a>
+            <details class="arts"><summary><span class="count">2 sources · 2 articles</span></summary>
             <ol>
-              <li><a href="https://www.cnbc.com/2026/12/23/stock-market-today-live-updates.html" target="_blank" rel="noopener">Stock market live updates: Christmas Eve session</a><span class="o">CNBC · Dec 24</span></li>
-              <li><a href="https://www.wsj.com/finance/stocks/u-s-stocks-climb-as-santa-rally-window-opens-1151efde" target="_blank" rel="noopener">U.S. Stocks Climb as Santa Rally Window Opens</a><span class="o">WSJ · Dec 24 (headline only)</span></li>
-              <li><a href="https://www.bloomberg.com/news/articles/2026-12-24/rare-earth-stocks-retreat-after-us-china-trade-truce-extension" target="_blank" rel="noopener">Rare-Earth Stocks Rebound as Trump Vows to Sign Chip Curbs Bill</a><span class="o">Bloomberg · Dec 24 (headline only)</span></li>
-              <li><a href="https://finance.yahoo.com/markets/" target="_blank" rel="noopener">Markets overview (index levels)</a><span class="o">Yahoo Finance · Dec 24</span></li>
-            </ol></details></div>
-        </article>
-        <article class="card story" data-cat="mkt">
-          <div class="tags"><span class="sev med">Markets</span><span class="tag">M&amp;A · Consumer goods</span></div>
-          <h4>Imperial Brands leans toward a $38.5 billion takeover by Altria and Japan Tobacco</h4>
-          <p class="sum">Imperial Brands said Thursday it would be prepared to recommend the joint proposal if it becomes a firm offer, according to the WSJ's summary. The bidders are offering £40 a share in cash, which they call their best and final price. Reuters says that is 32% above Imperial's Nov 25 close and follows four rejected bids.</p>
-          <p class="sum extra">There is no binding offer yet. Imperial said the UK takeover deadline, due to expire on Thursday, has been extended to Jan 15, 2027.</p>
-          <div class="tickers"><span class="tk">MO</span><span class="tk">IMB.L</span></div>
-          <div class="srcs"><span class="lbl">Reported by</span>
-            <a href="https://www.wsj.com/business/imperial-brands-signals-support-for-altria-japan-tobaccos-38-5-billion-bid-proposal-2cf83c7e" target="_blank" rel="noopener">WSJ</a>
-            <a href="https://virginiabusiness.com/altria-japan-tobacco-raise-imperial-brands-bid-to-38-37b-in-cash/" target="_blank" rel="noopener">Reuters (via Virginia Business)</a>
-            <a href="https://www.imperialbrandsplc.com/news/key-announcements/2026/imperial-brands-response-to-statement-from-altria--acting-togeth1" target="_blank" rel="noopener">Imperial Brands</a>
-            <details class="arts"><summary><span class="count">3 sources · 3 articles</span></summary>
-            <ol>
-              <li><a href="https://www.wsj.com/business/imperial-brands-signals-support-for-altria-japan-tobaccos-38-5-billion-bid-proposal-2cf83c7e" target="_blank" rel="noopener">Imperial Brands Shares Top FTSE 100 Risers as Altria, Japan Tobacco Takeover Nears</a><span class="o">WSJ · Dec 24 (headline only)</span></li>
-              <li><a href="https://virginiabusiness.com/altria-japan-tobacco-raise-imperial-brands-bid-to-38-37b-in-cash/" target="_blank" rel="noopener">Altria, Japan Tobacco lift Imperial bid to $38B with 'final' offer</a><span class="o">Reuters via Virginia Business · Dec 23</span></li>
-              <li><a href="https://www.imperialbrandsplc.com/news/key-announcements/2026/imperial-brands-response-to-statement-from-altria--acting-togeth1" target="_blank" rel="noopener">Response to Statement from Altria, and PUSU extension</a><span class="o">Imperial Brands · Dec 24 (search summary only)</span></li>
+              <li><a href="https://www.cnbc.com/2026/12/28/trump-fed-rates-inflation-warsh.html" target="_blank" rel="noopener">The Federal Reserve is the 'most dangerous enemy' of the U.S., Trump says, calling for lower rates</a><span class="o">CNBC · Dec 27</span></li>
+              <li><a href="https://www.marketwatch.com/story/two-fed-hikes-then-a-surprise-cut-heres-goldman-sachss-new-2027-playbook-06ca0f1c" target="_blank" rel="noopener">Two Fed hikes, then a surprise cut? Here's Goldman Sachs's new 2027 playbook.</a><span class="o">MarketWatch · Dec 28 (headline and summary only)</span></li>
             </ol></details></div>
         </article>
       </div>
@@ -364,11 +374,11 @@
       <!-- QUICK HITS -->
       <div class="sechead story-sec" data-sec="hits"><h3>Quick Hits</h3><span>One-liners worth knowing</span></div>
       <ul class="hits">
-        <li class="story" data-cat="cyber"><span class="k">Cyber</span><a href="https://therecord.media/pentagon-turns-to-private-sector-offensive-hacking" target="_blank" rel="noopener">New Pentagon cyber strategy would hire private companies to help run offensive operations</a><span class="s">The Record</span></li>
-        <li class="story" data-cat="cyber"><span class="k">Cyber</span><a href="https://thehackernews.com/2026/12/lazarus-deploys-rewritten-blindingcan.html" target="_blank" rel="noopener">North Korea's Lazarus Group returns with a rewritten BLINDINGCAN backdoor and tools that decrypt Chrome and Edge passwords</a><span class="s">The Hacker News</span></li>
-        <li class="story" data-cat="cyber"><span class="k">Cyber</span><a href="https://thehackernews.com/2026/12/researcher-finds-3-wolfssl-client.html" target="_blank" rel="noopener">Three client-certificate bypasses in the wolfSSL library are patched but have no CVEs, so scanners may miss them</a><span class="s">The Hacker News</span></li>
-        <li class="story" data-cat="cyber"><span class="k">Cyber</span><a href="https://www.securityweek.com/in-other-news-rsa-quantum-research-polish-energy-firms-hacked-unpatched-windows-smb-flaw/" target="_blank" rel="noopener">Weekly roundup: hacks at Polish energy firms, a USPS cyber incident and new RSA quantum research</a><span class="s">SecurityWeek</span></li>
-        <li class="story" data-cat="mkt"><span class="k">Markets</span><a href="https://www.bloomberg.com/news/articles/2026-12-25/china-s-central-bank-flags-bond-market-risks-after-yields-slide" target="_blank" rel="noopener">China's central bank warns of bond-market risks after yields fall to a record low</a><span class="s">Bloomberg</span></li>
+        <li class="story" data-cat="cyber"><span class="k">Cyber</span><a href="https://www.securityweek.com/papercut-ng-mf-zero-days-exploited-in-ai-assisted-attacks/" target="_blank" rel="noopener">Follow-up: PaperCut's fix for the print-server flaws under attack is due today; keep servers off the internet until it is installed</a><span class="s">SecurityWeek</span></li>
+        <li class="story" data-cat="cyber"><span class="k">Cyber</span><a href="https://therecord.media/krakow-poland-cyberattack-outages" target="_blank" rel="noopener">A Christmas cyberattack on Krakow's city hall knocks out most online services, including parking payments</a><span class="s">The Record</span></li>
+        <li class="story" data-cat="cyber"><span class="k">Cyber</span><a href="https://thehackernews.com/2026/12/adminer-fixes-critical-pre-auth-rce.html" target="_blank" rel="noopener">Database tool Adminer fixes a 9.8-rated no-login flaw in 6.3.4, but its official Docker image was still vulnerable when reported</a><span class="s">The Hacker News</span></li>
+        <li class="story" data-cat="cyber"><span class="k">Cyber</span><a href="https://thehackernews.com/2026/12/vim-flaw-can-run-commands-when-users.html" target="_blank" rel="noopener">Opening a booby-trapped text file in Vim can run commands; patch 9.2.1608 fixes CVE-2026-160591</a><span class="s">The Hacker News</span></li>
+        <li class="story" data-cat="mkt"><span class="k">Markets</span><a href="https://www.cnbc.com/2026/12/28/singapore-megaspeed-charges-nvidia-servers.html" target="_blank" rel="noopener">Singapore charges former Nvidia customer Megaspeed over $162 million in alleged criminal proceeds</a><span class="s">CNBC</span></li>
       </ul>
     </main>
 
@@ -377,23 +387,24 @@
       <div class="panel">
         <h5><span>Source Health</span><span>25</span></h5>
         <table>
-          <tr><td><span class="dot ok"></span>The Hacker News, The Record, Schneier, SANS ISC</td><td class="num">OK</td></tr>
-          <tr><td><span class="dot ok"></span>Krebs, Troy Hunt, SecureWorld</td><td class="num">OK, nothing new since Dec 22</td></tr>
+          <tr><td><span class="dot ok"></span>The Hacker News, The Record, Schneier, SANS ISC, SecureWorld</td><td class="num">OK</td></tr>
+          <tr><td><span class="dot ok"></span>Krebs, Troy Hunt</td><td class="num">OK, nothing new since Dec 21</td></tr>
+          <tr><td><span class="dot ok"></span>Dark Reading</td><td class="num">OK, nothing new since Dec 24</td></tr>
           <tr><td><span class="dot ok"></span>CISA advisories and KEV</td><td class="num">OK, nothing new since Dec 23</td></tr>
-          <tr><td><span class="dot warn"></span>SecurityWeek, Dark Reading</td><td class="num">feeds OK, articles blocked (403)</td></tr>
-          <tr><td><span class="dot warn"></span>BleepingComputer</td><td class="num">failed (403)</td></tr>
-          <tr><td><span class="dot ok"></span>CNBC, MarketWatch</td><td class="num">OK</td></tr>
-          <tr><td><span class="dot warn"></span>Yahoo Finance</td><td class="num">market data OK, news feed failed (404)</td></tr>
+          <tr><td><span class="dot warn"></span>SecurityWeek</td><td class="num">feed OK, articles blocked (403)</td></tr>
+          <tr><td><span class="dot warn"></span>BleepingComputer</td><td class="num">failed (blocked)</td></tr>
+          <tr><td><span class="dot ok"></span>CNBC, Yahoo Finance</td><td class="num">OK</td></tr>
+          <tr><td><span class="dot warn"></span>MarketWatch</td><td class="num">feed OK, articles blocked</td></tr>
           <tr><td><span class="dot warn"></span>WSJ, Bloomberg</td><td class="num">headline only</td></tr>
-          <tr><td><span class="dot warn"></span>Reuters, AP</td><td class="num">failed (blocked); one Reuters story read via a partner site</td></tr>
-          <tr><td><span class="dot ok"></span>SEC EDGAR 8-K Item 1.05</td><td class="num">OK, no filings Dec 23–25</td></tr>
+          <tr><td><span class="dot warn"></span>Reuters, AP</td><td class="num">failed (blocked)</td></tr>
+          <tr><td><span class="dot ok"></span>SEC EDGAR 8-K Item 1.05</td><td class="num">OK, none found Dec 24–28</td></tr>
           <tr><td><span class="dot ok"></span>Fortune Term Sheet</td><td class="num">OK, no new edition since Dec 22</td></tr>
           <tr><td><span class="dot ok"></span>Crunchbase News, TechCrunch, Renaissance Capital</td><td class="num">OK</td></tr>
           <tr><td><span class="dot warn"></span>SecurityWeek funding page</td><td class="num">failed (403)</td></tr>
           <tr><td><span class="dot warn"></span>PE Hub</td><td class="num">failed (redirects elsewhere)</td></tr>
           <tr><td><span class="dot warn"></span>SEC Form D, S-1</td><td class="num">not scanned</td></tr>
         </table>
-        <div class="note">SecurityWeek, Dark Reading, WSJ and Bloomberg items are written from headlines and feed summaries. Most Quick Hits come from headlines and short summaries.</div>
+        <div class="note">SecurityWeek, MarketWatch, WSJ and Bloomberg items are written from headlines and feed summaries. Quick Hits come mostly from headlines and short summaries.</div>
       </div>
     </aside>
   </div>
@@ -406,7 +417,7 @@
       <div class="rstat"><div class="v">$6.3B</div><div class="l">PE deals, disclosed</div></div>
       <div class="rstat"><div class="v">2 of 3</div><div class="l">Aimed at AI or data</div></div>
     </div>
-    <p class="rtrend"><b>This week:</b> private equity was busier than venture capital. Eurazeo is taking a majority stake in industrial remote-access firm Secomea, and Varonis shareholders cleared its sale to Thoma Bravo's Proofpoint. Sablefell's $7M pre-seed is the only new cybersecurity round found in the 7-day window. No cybersecurity IPOs were found, and Fortune Term Sheet is off until Jan 4.</p>
+    <p class="rtrend"><b>This week:</b> no new cybersecurity funding rounds, IPOs or private-equity deals turned up over the holiday weekend, so these three rows carry over from Friday. Private equity still leads: Eurazeo's majority stake in Secomea and the shareholder vote clearing Varonis's sale to Thoma Bravo's Proofpoint. Fortune Term Sheet is off until Jan 4.</p>
     <div class="controls" role="toolbar" aria-label="Filter startup events" style="border-bottom:0;padding-top:0">
       <button class="fbtn rf" data-r="all" aria-pressed="true">All<span class="n">3</span></button>
       <button class="fbtn rf" data-r="seed" aria-pressed="false">Seed<span class="n">1</span></button>
@@ -442,7 +453,7 @@
   </section>
 
   <footer>
-    The Asena Brief · curated for Asena Security · Stories reported by more than one outlet are merged into one entry with every source listed. Choices this edition: US markets are closed for Christmas, so the tape shows Yahoo Finance levels from the Dec 24 session, and the VIX and 10-year yield are left out because the page did not show an updated change; company notices from PaperCut, ScyllaDB and Imperial Brands are counted as sources; Varonis is on the radar as a private-equity deal because its buyer is a Thoma Bravo portfolio company, and its row marks the Dec 22 shareholder vote, not a new deal; the Secomea deal was found through a deal tracker and is credited to the company's press release; purchases by security vendors rather than private-equity firms are not on the radar; some listed sources failed or were not scanned (see Source Health). Summaries are original and attribute claims to the outlets. <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a>
+    The Asena Brief · curated for Asena Security · Stories reported by more than one outlet are merged into one entry with every source listed. Choices this edition: it covers Friday morning through Monday morning and was finished later than usual, so the tape shows early Monday trading instead of a closing level; Yahoo's page has no time stamp, so the 10 AM ET time is estimated from its market countdown. The Huntress blog and Blackboard's status page are counted as sources. HaloPSA leads because working attack code is public and self-hosted customers must patch themselves. PaperCut, Friday's lead, is a Quick Hit because we could not confirm whether its fix has been released. The startup radar rows were checked for Friday's edition and carried over; purchases by security vendors rather than private-equity firms are not on the radar. Some listed sources failed or were not scanned (see Source Health). Summaries are original and attribute claims to the outlets named.
   </footer>
 </div>
 
@@ -466,7 +477,7 @@
   });
 
   /* ---- collapse / read state, saved per edition ---- */
-  const EDITION = '2026-12-25';
+  const EDITION = '2026-12-28';
   const KEY = 'asenaRead:' + EDITION;
   const hash = t => { let h=0; for (const c of t) h=(h*31 + c.charCodeAt(0))|0; return 'h'+(h>>>0).toString(36); };
   let read = new Set();
