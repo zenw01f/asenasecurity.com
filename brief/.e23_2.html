@@ -1,0 +1,71 @@
+      <!-- CYBER -->
+      <div class="sechead story-sec" data-sec="cyber"><h3>Cybersecurity</h3><span>Threats, vulnerabilities, breaches</span></div>
+      <div class="cards">
+        <article class="card story" data-cat="cyber">
+          <div class="tags"><span class="sev high">High</span><span class="tag">Breach · Education</span></div>
+          <h4>Blackboard shut its learning platform worldwide after a breach; most schools are back online</h4>
+          <p class="sum">Blackboard took its learning management system offline early on Dec 26 while it investigated a security incident. Its status page says the unauthorized access was limited to an isolated subset of customers. SecurityWeek's summary says the outage reached the Americas, Europe, the Middle East, Africa, Asia Pacific and the US government cloud.</p>
+          <p class="sum extra">Restoration began on the evening of Dec 27. By 8:35 AM Eastern today, Blackboard said all sites were back except those of the small number of customers it has notified about the incident. It has not said how the intruder got in, how many institutions were affected or what data was reached. Some customers must change their single sign-on settings as part of the release.</p>
+          <p class="why"><b>Why it matters:</b> Schools should confirm in writing whether they are in the affected group, test single sign-on before classes resume, and warn staff and students about phishing that mentions the outage. For everyone else, it is a reminder to plan for a key cloud vendor going dark for days.</p>
+          <div class="srcs"><span class="lbl">Reported by</span>
+            <a href="https://status.blackboard.com/" target="_blank" rel="noopener">Blackboard</a>
+            <a href="https://www.securityweek.com/blackboard-breach-triggers-global-learning-platform-outage/" target="_blank" rel="noopener">SecurityWeek</a>
+            <details class="arts"><summary><span class="count">2 sources · 2 articles</span></summary>
+            <ol>
+              <li><a href="https://status.blackboard.com/" target="_blank" rel="noopener">Blackboard LMS Service Interruption - Global</a><span class="o">Blackboard status page · Dec 26–28</span></li>
+              <li><a href="https://www.securityweek.com/blackboard-breach-triggers-global-learning-platform-outage/" target="_blank" rel="noopener">Blackboard Breach Triggers Global Learning Platform Outage</a><span class="o">SecurityWeek · Dec 28 (headline and summary only)</span></li>
+            </ol></details></div>
+        </article>
+        <article class="card story" data-cat="cyber">
+          <div class="tags"><span class="sev high">High</span><span class="tag">Breach · AI coding tools</span></div>
+          <h4>Mistral AI tells customers an intruder reached coding sandboxes that may have held their source code</h4>
+          <p class="sum">Mistral AI emailed affected customers last week about a break-in to a limited number of its Vibe sandboxes in early November, The Hacker News reports. It covers sandboxes created on Nov 3 and 4 that were active during the attack. They may have held GitHub source code, uploaded files and session history, but Mistral says it cannot confirm exactly what was there.</p>
+          <p class="sum extra">Mistral says it contained the access within hours and shut the sandboxes down. AFP reported that stolen system credentials were revoked, a detail the customer email leaves out. The method, the number of customers and whether any GitHub tokens were reachable are unknown. No misuse of a stolen token has been reported.</p>
+          <p class="why"><b>Why it matters:</b> Anyone who used Vibe on those dates should replace GitHub tokens and any secrets in the connected code. GitHub keeps Git event logs for only seven days, so November activity is probably gone unless it was exported. Add AI coding tools to the vendor inventory and limit what they can reach.</p>
+          <div class="srcs"><span class="lbl">Reported by</span>
+            <a href="https://thehackernews.com/2026/12/intruder-breached-mistral-ais-vibe.html" target="_blank" rel="noopener">The Hacker News</a>
+            <a href="https://www.securityweek.com/mistral-ai-discloses-security-breach-affecting-vibe-users/" target="_blank" rel="noopener">SecurityWeek</a>
+            <details class="arts"><summary><span class="count">2 sources · 2 articles</span></summary>
+            <ol>
+              <li><a href="https://thehackernews.com/2026/12/intruder-breached-mistral-ais-vibe.html" target="_blank" rel="noopener">Intruder Breached Mistral AI's Vibe Sandboxes, Exposure of Customer Code and Secrets Unresolved</a><span class="o">The Hacker News · Dec 28</span></li>
+              <li><a href="https://www.securityweek.com/mistral-ai-discloses-security-breach-affecting-vibe-users/" target="_blank" rel="noopener">Mistral AI Discloses Security Breach Affecting Vibe Users</a><span class="o">SecurityWeek · Dec 28 (headline and summary only)</span></li>
+            </ol></details></div>
+        </article>
+        <article class="card story" data-cat="cyber">
+          <div class="tags"><span class="sev crit">Critical</span><span class="tag">Patch available · Middleware</span></div>
+          <h4>Apache ActiveMQ flaw lets attackers run code without a login when WebSockets are on</h4>
+          <p class="sum">Apache rates CVE-2026-149118 critical, The Hacker News reports. A crafted connection can make the message broker load an attacker's configuration before any login check. It affects ActiveMQ Classic 5.14.0 through 5.19.12 and 6.0.0 through 6.4.0. The fixes are 5.19.13 and 6.4.1.</p>
+          <p class="sum extra">A server is exposed only if a WebSocket connector is enabled and reachable. That is off by default now, but older default configurations turned it on at port 61614, and upgraded servers may have kept the setting. No attacks have been reported publicly.</p>
+          <p class="why"><b>Why it matters:</b> ActiveMQ often sits inside other business software, so ask vendors as well as your own teams. Search for port 61614, patch what you find, and turn off WebSocket connectors nobody uses.</p>
+          <div class="srcs"><span class="lbl">Reported by</span>
+            <a href="https://thehackernews.com/2026/12/critical-apache-activemq-flaw-allows.html" target="_blank" rel="noopener">The Hacker News</a>
+            <span class="count">1 source · 1 article</span></div>
+        </article>
+        <article class="card story" data-cat="cyber">
+          <div class="tags"><span class="sev high">High</span><span class="tag">Breach · Payments</span></div>
+          <h4>Italian payments group Nexi says card data from about 42,000 transactions was taken</h4>
+          <p class="sum">Nexi detected the unauthorized access on Dec 10 and gave more detail on Dec 25, The Hacker News reports. The data came from a limited number of customers. In a small number of cases it included CVV security codes, and in fewer cases contact details.</p>
+          <p class="sum extra">Nexi says the data alone is not enough to complete payments protected by strong authentication, such as app approval or biometrics. It has told the card networks, affected customers and Italy's privacy regulator. It has not said who was responsible or how they got in.</p>
+          <p class="why"><b>Why it matters:</b> Card rules bar storing CVVs after a payment is authorized, so any CVV exposure raises the question of where they were captured. Merchants should ask their processors that question and watch for fraud on payments that skip strong authentication.</p>
+          <div class="srcs"><span class="lbl">Reported by</span>
+            <a href="https://thehackernews.com/2026/12/nexi-breach-exposes-card-data-from.html" target="_blank" rel="noopener">The Hacker News</a>
+            <span class="count">1 source · 1 article</span></div>
+        </article>
+        <article class="card story" data-cat="cyber">
+          <div class="tags"><span class="sev med">Medium</span><span class="tag">Breach · Telecom</span></div>
+          <h4>Vodafone says a Dec 22 cyberattack exposed limited data on fewer than 25,000 customers</h4>
+          <p class="sum">Vodafone says an outsider got into limited information about some customers, TechCrunch reports, citing The Guardian for some details. SecurityWeek's summary says the attack hit the company's digital business. Vodafone has contacted those affected, along with police and regulators.</p>
+          <p class="sum extra">The company says it has seen no suspicious activity since. It has not said what kind of data was taken, how the attacker got in or who was behind it.</p>
+          <p class="why"><b>Why it matters:</b> Even limited telecom data can help criminals impersonate a carrier or attempt a SIM swap. Move important accounts off text-message codes and onto passkeys or an authenticator app.</p>
+          <div class="tickers"><span class="tk">VOD</span></div>
+          <div class="srcs"><span class="lbl">Reported by</span>
+            <a href="https://techcrunch.com/2026/12/27/vodafone-says-cyberattack-affected-limited-information-about-some-customers/" target="_blank" rel="noopener">TechCrunch</a>
+            <a href="https://www.securityweek.com/uk-telecommunications-company-vodafone-says-digital-business-hit-by-a-cyberattack/" target="_blank" rel="noopener">SecurityWeek</a>
+            <details class="arts"><summary><span class="count">2 sources · 2 articles</span></summary>
+            <ol>
+              <li><a href="https://techcrunch.com/2026/12/27/vodafone-says-cyberattack-affected-limited-information-about-some-customers/" target="_blank" rel="noopener">Vodafone says cyberattack affected 'limited information about some customers'</a><span class="o">TechCrunch · Dec 27</span></li>
+              <li><a href="https://www.securityweek.com/uk-telecommunications-company-vodafone-says-digital-business-hit-by-a-cyberattack/" target="_blank" rel="noopener">UK Telecommunications Company Vodafone Says Digital Business Hit by a Cyberattack</a><span class="o">SecurityWeek · Dec 28 (headline and summary only)</span></li>
+            </ol></details></div>
+        </article>
+      </div>
+

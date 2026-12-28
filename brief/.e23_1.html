@@ -1,0 +1,64 @@
+<!-- MARKET TAPE -->
+<div class="tape"><div class="wrap">
+  <span><b>S&amp;P 500</b>7,390.55 <span class="down">▼0.54%</span></span>
+  <span><b>NASDAQ</b>24,960.31 <span class="down">▼0.90%</span></span>
+  <span><b>DOW</b>50,337.10 <span class="down">▼0.40%</span></span>
+  <span><b>RUSSELL 2000</b>2,696.16 <span class="down">▼0.19%</span></span>
+  <span><b>VIX</b>16.81 <span class="up">▲13.38%</span></span>
+  <span><b>WTI</b>80.29 <span class="down">▼0.79%</span></span>
+  <span><b>GOLD</b>3,595.80 <span class="down">▼1.40%</span></span>
+  <span><b>BITCOIN</b>48,591 <span class="down">▼2.64%</span></span>
+  <span class="stamp">Yahoo Finance · Mon Dec 28, early trading (about 10 AM ET)</span>
+</div></div>
+
+<div class="wrap">
+  <!-- MASTHEAD -->
+  <header class="mast">
+    <div class="kicker">Asena Security · Daily Intelligence</div>
+    <h1 class="title">The Asena Brief</h1>
+    <div class="kicker">Cyber &nbsp;·&nbsp; Markets &nbsp;·&nbsp; Where they collide</div>
+    <div class="mastmeta">
+      <span><strong>Monday, December 28, 2026</strong> · Edition #023</span>
+      <span><strong>24</strong> articles from <strong>11</strong> sources, merged into <strong>14</strong> stories</span>
+      <span>Next edition: weekdays · 6:00 AM PT</span>
+    </div>
+  </header>
+
+  <!-- CONTROLS -->
+  <div class="controls" role="toolbar" aria-label="Filter stories">
+    <button class="fbtn" data-f="all" aria-pressed="true">All<span class="n">14</span></button>
+    <button class="fbtn" data-f="cyber" aria-pressed="false">Cyber<span class="n">10</span></button>
+    <button class="fbtn" data-f="mkt" aria-pressed="false">Markets<span class="n">4</span></button>
+    <span class="spacer"></span>
+    <span class="readcount" id="readcount">0 read</span>
+    <button class="fbtn" id="hideread" aria-pressed="false">Hide read</button>
+    <button class="fbtn" id="resetread">Reset</button>
+    <span class="density">View:</span>
+    <button class="fbtn" id="dens" aria-pressed="false">Compact</button>
+  </div>
+
+  <div class="grid">
+    <main>
+
+      <!-- LEAD STORY -->
+      <article class="lead story" data-cat="cyber">
+        <div class="tags"><span class="sev xb">Lead story</span><span class="sev crit">Critical</span><span class="tag">Public exploit · MSP software</span></div>
+        <h2>A no-login exploit for HaloPSA went public on Sunday, and self-hosted servers need patching now</h2>
+        <p class="dek">Halo pulled its whole hosted platform offline within about two hours and has since patched it. Customers who run their own servers must act themselves.</p>
+        <div class="body">
+          <p>A researcher published working attack code, called Halo2Shell, for HaloPSA, the ticketing and business-management software used by many managed service providers (MSPs). Huntress puts the release at about 20:35 UTC on Dec 27. The chain begins at a ticket interface that needs no login, can create an administrator-level API application, and can end with code running on the server. The researcher reported full SYSTEM access in testing on version 2.250.112, though The Hacker News notes the result depends on how the server is configured.</p>
+          <p>Halo took hosted customers offline at 22:37 UTC. By 06:25 UTC on Monday it said every hosted instance was patched and back online, according to Huntress. For self-hosted customers, Halo lists fixed builds 2.250.115 (stable) and 2.264.9 (beta). No CVE number has been assigned.</p>
+          <p>No attacks have been confirmed. Halo says its logs show no evidence of a breach, and Huntress has not seen exploitation among its partners. Huntress suggests looking for API applications named HALOPSA-OP-*, the user agent Halo2Shell/1.0, and requests to /api/Tickets followed by /api/EmailTemplate/preview.</p>
+        </div>
+        <p class="why" style="margin-top:12px"><b>Why it matters:</b> An MSP's ticketing system can hold client contacts, network notes and links into other tools, so one compromised server can affect many companies. If you self-host, install the fixed build or take the server offline, then check for the signs above. If your IT provider uses HaloPSA, ask whether it is hosted or self-hosted, when it was patched, and whether logs and API applications were reviewed.</p>
+        <div class="srcs"><span class="lbl">Reported by</span>
+          <a href="https://www.huntress.com/blog/halo2shell-halopsa" target="_blank" rel="noopener">Huntress</a>
+          <a href="https://thehackernews.com/2026/12/halo-takes-its-entire-hosted-psa.html" target="_blank" rel="noopener">The Hacker News</a>
+          <details class="arts"><summary><span class="count">2 sources · 2 articles</span></summary>
+            <ol>
+              <li><a href="https://www.huntress.com/blog/halo2shell-halopsa" target="_blank" rel="noopener">Public "Halo2Shell" Exploit Gives Unauthenticated Attackers SYSTEM Access on HaloPSA Servers</a><span class="o">Huntress · Dec 27, updated Dec 28</span></li>
+              <li><a href="https://thehackernews.com/2026/12/halo-takes-its-entire-hosted-psa.html" target="_blank" rel="noopener">Halo Takes Its Entire Hosted PSA Platform Offline After a No-Login Exploit for HaloPSA Goes Public</a><span class="o">The Hacker News · Dec 28</span></li>
+            </ol></details>
+        </div>
+      </article>
+
