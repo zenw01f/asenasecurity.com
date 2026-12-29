@@ -1,0 +1,68 @@
+<!-- MARKET TAPE -->
+<div class="tape"><div class="wrap">
+  <span><b>S&amp;P 500</b>7,418.97 <span class="down">▼0.16%</span></span>
+  <span><b>NASDAQ</b>25,090.63 <span class="down">▼0.38%</span></span>
+  <span><b>DOW</b>50,481.92 <span class="down">▼0.11%</span></span>
+  <span><b>RUSSELL 2000</b>2,692.19 <span class="down">▼0.34%</span></span>
+  <span><b>VIX</b>15.73 <span class="up">▲1.95%</span></span>
+  <span><b>WTI</b>80.15 <span class="up">▲0.33%</span></span>
+  <span><b>GOLD</b>3,604.50 <span class="up">▲0.04%</span></span>
+  <span><b>BITCOIN</b>48,250 <span class="down">▼0.47%</span></span>
+  <span class="stamp">Yahoo Finance · before the open, Tue Dec 29 · stock indexes at Mon Dec 28 close</span>
+</div></div>
+
+<div class="wrap">
+  <!-- MASTHEAD -->
+  <header class="mast">
+    <div class="kicker">Asena Security · Daily Intelligence</div>
+    <h1 class="title">The Asena Brief</h1>
+    <div class="kicker">Cyber &nbsp;·&nbsp; Markets &nbsp;·&nbsp; Where they collide</div>
+    <div class="mastmeta">
+      <span><strong>Tuesday, December 29, 2026</strong> · Edition #024</span>
+      <span><strong>24</strong> articles from <strong>9</strong> sources, merged into <strong>13</strong> stories</span>
+      <span>Next edition: weekdays · 6:00 AM PT</span>
+    </div>
+  </header>
+
+  <!-- CONTROLS -->
+  <div class="controls" role="toolbar" aria-label="Filter stories">
+    <button class="fbtn" data-f="all" aria-pressed="true">All<span class="n">13</span></button>
+    <button class="fbtn" data-f="cyber" aria-pressed="false">Cyber<span class="n">10</span></button>
+    <button class="fbtn" data-f="mkt" aria-pressed="false">Markets<span class="n">3</span></button>
+    <span class="spacer"></span>
+    <span class="readcount" id="readcount">0 read</span>
+    <button class="fbtn" id="hideread" aria-pressed="false">Hide read</button>
+    <button class="fbtn" id="resetread">Reset</button>
+    <span class="density">View:</span>
+    <button class="fbtn" id="dens" aria-pressed="false">Compact</button>
+  </div>
+
+  <div class="grid">
+    <main>
+
+      <!-- LEAD STORY -->
+      <article class="lead story" data-cat="cyber">
+        <div class="tags"><span class="sev xb">Lead story</span><span class="sev crit">Critical</span><span class="tag">Breach · Device management</span></div>
+        <h2>Citrix says an attacker stole customer data from its device-management cloud and urges customers to replace every credential</h2>
+        <p class="dek">The Christmas Eve break-in used a known flaw in an old Apache component. Companies running the on-premises version have a separate patch to install.</p>
+        <div class="body">
+          <p>Citrix disclosed on Monday that an attacker got into Citrix Endpoint Management, its cloud service for managing phones and laptops, on Dec 24 and copied customer data. The Record and The Hacker News report that the data can include staff names, emails, phone numbers and device location history, plus stored credentials, tokens, certificates and keys. Citrix says it is treating every secret stored for an affected customer as exposed.</p>
+          <p>The way in was CVE-2026-90436, a flaw in Apache Axis 1.4, which is no longer maintained. CISA had listed it as exploited on Nov 18, 36 days before the break-in, The Hacker News notes. The attacker took over one server, then reached customer databases and backups. Citrix says it has cut off the access, rebuilt the service and removed the component.</p>
+          <p>Citrix says it contacted affected customers directly, but neither outlet has a count. It is also not known who did it or whether the stolen data has been used. Separately, a Citrix advisory says the same flaw is being exploited on unprotected on-premises XenMobile Servers. Fixes are the hotfixes for 10.15 Rolling Patch 15 and 10.16 Rolling Patch 10, or later.</p>
+        </div>
+        <p class="why" style="margin-top:12px"><b>Why it matters:</b> A device-management system holds keys to much of the company, so Citrix's own cleanup does not finish the job. Cloud customers should replace API keys, Apple push and other certificates, directory accounts, and Wi-Fi and VPN passwords set up in the service, then review sign-ins since Dec 24. The Hacker News says that advice covers all cloud customers, even those not contacted. Ask counsel about notification deadlines, because staff data may be involved.</p>
+        <div class="srcs"><span class="lbl">Reported by</span>
+          <a href="https://therecord.media/citrix-cyberattack-breach-cloud" target="_blank" rel="noopener">The Record</a>
+          <a href="https://thehackernews.com/2026/12/citrix-says-hacker-stole-customer-data.html" target="_blank" rel="noopener">The Hacker News</a>
+          <a href="https://www.securityweek.com/citrix-cloud-service-hacked-via-known-apache-vulnerability/" target="_blank" rel="noopener">SecurityWeek</a>
+          <a href="https://support.citrix.com/external/article/CTX697472" target="_blank" rel="noopener">Citrix</a>
+          <details class="arts"><summary><span class="count">4 sources · 4 articles</span></summary>
+            <ol>
+              <li><a href="https://therecord.media/citrix-cyberattack-breach-cloud" target="_blank" rel="noopener">Citrix says breach exposed customers' device management credentials</a><span class="o">The Record · Dec 29</span></li>
+              <li><a href="https://thehackernews.com/2026/12/citrix-says-hacker-stole-customer-data.html" target="_blank" rel="noopener">Citrix Says Hacker Stole Customer Data in Endpoint Management Cloud Breach, Urges Credential Rotation</a><span class="o">The Hacker News · Dec 29</span></li>
+              <li><a href="https://www.securityweek.com/citrix-cloud-service-hacked-via-known-apache-vulnerability/" target="_blank" rel="noopener">Citrix Cloud Service Hacked via Known Apache Vulnerability</a><span class="o">SecurityWeek · Dec 29 (headline and summary only)</span></li>
+              <li><a href="https://support.citrix.com/external/article/CTX697472" target="_blank" rel="noopener">Citrix Security Advisory for Impact of CVE-2026-90436 on Citrix Endpoint Management - XenMobile Server</a><span class="o">Citrix · Dec 28</span></li>
+            </ol></details>
+        </div>
+      </article>
+

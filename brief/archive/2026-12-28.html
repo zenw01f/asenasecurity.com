@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@500;700;800&family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<title>The Asena Brief | Asena Security</title>
+<style>
+  :root{
+    --paper:#07090c; --card:#0a0e13; --ink:#e6edf5; --muted:#7d8a99; --rule:#16202c;
+    --term:#040507; --term-ink:#c9d4e0; --up:#38d27f; --down:#ff6b62;
+    --crit:#d8453f; --high:#d9822b; --med:#b89a1d; --info:#5b8def;
+    --x:#5b8def; --x-soft:#0d1626; --chip:#101822;
+    --serif:'Exo 2',system-ui,sans-serif;
+    --sans:'Rajdhani',system-ui,sans-serif;
+    --mono:'Share Tech Mono',ui-monospace,Menlo,monospace;
+  }
+  *{box-sizing:border-box}
+  .topbar{background:var(--term);border-bottom:1px solid var(--rule)}
+  .topbar .wrap{display:flex;align-items:center;justify-content:space-between;padding-top:10px;padding-bottom:10px}
+  .topbar img{height:30px;display:block}
+  .topbar a.back{font-family:var(--mono);font-size:13px;color:var(--muted);text-decoration:none}
+  .topbar a.back:hover{color:var(--ink)}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.5}
+  a{color:inherit}
+  .wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+
+  /* ---------- market tape (terminal) ---------- */
+  .tape{background:var(--term);color:var(--term-ink);font-family:var(--mono);font-size:12.5px;border-bottom:1px solid #000}
+  .tape .wrap{display:flex;gap:22px;overflow-x:auto;white-space:nowrap;padding-top:7px;padding-bottom:7px}
+  .tape b{color:#fff;font-weight:600;margin-right:6px}
+  .up{color:var(--up)} .down{color:var(--down)}
+  .tape .up{color:#38d27f} .tape .down{color:#ff6b62}
+  .tape .stamp{margin-left:auto;color:#7d8794}
+
+  .sample{background:#2a2410;color:#e8c96a;font-size:14px;text-align:center;padding:6px 12px;border-bottom:1px solid #4a3d16}
+
+  /* ---------- masthead (editorial) ---------- */
+  header.mast{border-bottom:3px double var(--ink);padding:26px 0 14px;text-align:center}
+  .kicker{font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+  h1.title{font-family:var(--serif);font-size:54px;line-height:1;margin:8px 0 6px;font-weight:800;letter-spacing:-.01em}
+  .mastmeta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:12.5px;color:var(--muted);border-top:1px solid var(--rule);margin-top:14px;padding-top:8px}
+  .mastmeta strong{color:var(--ink)}
+
+  /* ---------- controls ---------- */
+  .controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:14px 0;border-bottom:1px solid var(--rule)}
+  .fbtn{border:1px solid var(--rule);background:var(--card);color:var(--ink);padding:5px 12px;border-radius:999px;font-size:13px;cursor:pointer}
+  .fbtn[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+  .fbtn .n{font-family:var(--mono);opacity:.65;margin-left:4px}
+  .spacer{flex:1}
+  .density{font-size:12.5px;color:var(--muted)}
+
+  /* ---------- layout ---------- */
+  .grid{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:28px;padding:22px 0 50px}
+  @media (max-width:960px){ .grid{grid-template-columns:1fr} }
+
+  /* lead */
+  .lead{border-bottom:1px solid var(--rule);padding-bottom:22px;margin-bottom:22px}
+  .lead h2{font-family:var(--serif);font-size:34px;line-height:1.15;margin:8px 0 10px}
+  .lead .dek{font-family:var(--serif);font-size:18px;color:var(--muted);margin:0 0 12px}
+  .lead .body{columns:2;column-gap:28px;column-rule:1px solid var(--rule)}
+  @media (max-width:700px){ .lead .body{columns:1} .lead h2{font-size:27px} h1.title{font-size:40px} }
+
+  .sechead{display:flex;align-items:baseline;gap:10px;margin:26px 0 12px;border-top:2px solid var(--ink);padding-top:8px}
+  .sechead h3{font-family:var(--serif);font-size:21px;margin:0}
+  .sechead span{font-size:12.5px;color:var(--muted)}
+  .sechead.x{border-color:var(--x)} .sechead.x h3{color:var(--x)}
+
+  /* cards */
+  .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  @media (max-width:700px){ .cards{grid-template-columns:1fr} }
+  .card{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:16px 18px;display:flex;flex-direction:column;gap:8px}
+  .card.x{background:var(--x-soft);border-color:color-mix(in srgb,var(--x) 35%,var(--rule))}
+  .card h4{font-family:var(--serif);font-size:19px;line-height:1.25;margin:0}
+  .card p{margin:0}
+  .tags{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:11.5px;text-transform:uppercase;letter-spacing:.06em}
+  .tag{font-weight:600;color:var(--muted)}
+  .sev{color:#fff;padding:1px 7px;border-radius:4px;font-weight:700;letter-spacing:.04em}
+  .sev.crit{background:var(--crit)} .sev.high{background:var(--high)} .sev.med{background:var(--med)} .sev.info{background:var(--info)}
+  .sev.xb{background:var(--x)}
+  .why{font-size:13.5px;border-left:3px solid var(--x);padding-left:10px;color:var(--ink)}
+  .why b{color:var(--x)}
+  .tickers{display:flex;flex-wrap:wrap;gap:6px}
+  .tk{font-family:var(--mono);font-size:12px;background:var(--chip);padding:2px 7px;border-radius:4px}
+  .srcs{margin-top:auto;padding-top:8px;border-top:1px dashed var(--rule);font-size:12.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}
+  .srcs .lbl{font-weight:600;text-transform:uppercase;font-size:10.5px;letter-spacing:.08em}
+  .srcs a{text-decoration:none;border-bottom:1px solid var(--rule)}
+  .srcs a:hover{color:var(--ink);border-color:var(--ink)}
+  .count{font-family:var(--mono);font-size:11px;background:var(--chip);border-radius:4px;padding:1px 6px}
+  details.more summary{cursor:pointer;font-size:13px;color:var(--muted)}
+  details.more ul{margin:6px 0 0;padding-left:18px;font-size:13.5px}
+
+  /* quick hits */
+  .hits{list-style:none;margin:0;padding:0;background:var(--card);border:1px solid var(--rule);border-radius:10px}
+  .hits li{padding:10px 16px;border-bottom:1px solid var(--rule);display:flex;gap:10px;align-items:baseline}
+  .hits li:last-child{border-bottom:0}
+  .hits .k{font-family:var(--mono);font-size:11px;color:var(--muted);min-width:62px;text-transform:uppercase}
+  .hits a{text-decoration:none} .hits a:hover{text-decoration:underline}
+  .hits .s{margin-left:auto;font-size:12px;color:var(--muted);white-space:nowrap}
+
+  /* sidebar (terminal-dense) */
+  aside .panel{background:var(--card);border:1px solid var(--rule);border-radius:10px;margin-bottom:16px;overflow:hidden}
+  aside .panel h5{margin:0;padding:9px 14px;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;background:var(--term);color:var(--term-ink);font-family:var(--mono);display:flex;justify-content:space-between}
+  aside table{width:100%;border-collapse:collapse;font-size:12.5px}
+  aside td,aside th{padding:6px 14px;border-bottom:1px solid var(--rule);text-align:left}
+  aside th{font-size:10.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:600}
+  aside td.num{font-family:var(--mono);text-align:right}
+  aside tr:last-child td{border-bottom:0}
+  aside .note{font-size:12px;color:var(--muted);padding:8px 14px}
+  .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
+  .ok{background:var(--up)} .warn{background:var(--high)}
+
+  /* density: compact */
+  body.compact .card{padding:11px 13px;gap:5px}
+  body.compact .card h4{font-size:16px}
+  body.compact .card p.sum{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:13.5px}
+  body.compact .why{display:none}
+  body.compact .extra{display:none}
+  body.compact .cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+  @media (max-width:1100px){ body.compact .cards{grid-template-columns:repeat(2,minmax(0,1fr))} }
+  @media (max-width:700px){ body.compact .cards{grid-template-columns:1fr} }
+
+  /* collapse / read state */
+  .cbtn{margin-left:auto;border:1px solid var(--rule);background:transparent;color:var(--muted);font-size:11px;letter-spacing:.04em;text-transform:none;border-radius:6px;padding:2px 8px;cursor:pointer;font-family:var(--sans)}
+  .cbtn:hover{color:var(--ink);border-color:var(--ink)}
+  .story.collapsed{opacity:.6}
+  .story.collapsed > :not(.tags):not(h2):not(h4){display:none!important}
+  .story.collapsed h2,.story.collapsed h4{font-size:15px;font-family:var(--sans);font-weight:600;cursor:pointer}
+  .story.collapsed.card{padding:9px 14px;gap:4px}
+  .story.collapsed.lead{padding-bottom:12px;margin-bottom:12px}
+  .story.collapsed .sev{opacity:.7}
+  body.hide-read .story.collapsed{display:none!important}
+  .readcount{font-family:var(--mono);font-size:12px;color:var(--muted)}
+
+  /* per-article lists */
+  details.arts{width:100%}
+  details.arts summary{cursor:pointer;list-style:none;display:inline-block}
+  details.arts summary::-webkit-details-marker{display:none}
+  details.arts summary .count::after{content:" ▾"}
+  details.arts[open] summary .count::after{content:" ▴"}
+  details.arts ol{margin:8px 0 2px;padding-left:20px;font-size:13px;color:var(--ink)}
+  details.arts li{margin:3px 0}
+  details.arts li a{border-bottom:1px solid var(--rule);text-decoration:none}
+  details.arts li .o{color:var(--muted);font-size:11.5px;margin-left:4px}
+  .srcs a sup{font-family:var(--mono);font-size:9.5px;margin-left:1px}
+
+  /* startup radar */
+  .radar{border-top:3px double var(--ink);margin-top:10px;padding-top:6px}
+  .radar .sechead{border-top:0;margin-top:14px}
+  .rstats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:0 0 14px}
+  .rstat{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:10px 14px}
+  .rstat .v{font-family:var(--mono);font-size:22px;font-weight:600}
+  .rstat .l{font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+  .rtrend{font-size:13.5px;border-left:3px solid var(--info);padding-left:10px;margin:0 0 14px}
+  .rlist{background:var(--card);border:1px solid var(--rule);border-radius:10px;overflow:hidden}
+  .ritem{display:grid;grid-template-columns:104px minmax(0,1.5fr) 92px minmax(0,1.1fr) auto;gap:6px 14px;align-items:start;padding:12px 16px;border-bottom:1px solid var(--rule)}
+  .ritem:last-child{border-bottom:0}
+  .ritem h5{font-family:var(--serif);font-size:16.5px;margin:0 0 2px}
+  .ritem p{margin:0;font-size:13.5px;color:var(--ink)}
+  .ritem .amt{font-family:var(--mono);font-weight:600;font-size:14px;text-align:right}
+  .ritem .amt small{display:block;font-weight:400;font-size:11px;color:var(--muted);font-family:var(--sans)}
+  .ritem .inv{font-size:12.5px;color:var(--muted)}
+  .ritem .inv b{color:var(--ink);font-weight:600}
+  .ritem .rs{font-size:12px;color:var(--muted);text-align:right;white-space:nowrap}
+  .ritem .rs a{text-decoration:none;border-bottom:1px solid var(--rule);margin-left:6px}
+  .st{display:inline-block;color:#fff;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:2px 8px;border-radius:4px;text-align:center}
+  .st.seed{background:#4c8f6b} .st.a{background:#3a6ea5} .st.b{background:#5a56b0} .st.c{background:#6b3fa0}
+  .st.ipo{background:#b8731f} .st.pe{background:#8a3a3a}
+  .dt{display:block;font-size:11.5px;color:var(--muted);margin-top:4px}
+  @media (max-width:820px){ .ritem{grid-template-columns:1fr 1fr} .ritem .amt,.ritem .rs{text-align:left} }
+
+  [hidden]{display:none!important}
+  footer{border-top:1px solid var(--rule);padding:18px 0 40px;font-size:12.5px;color:var(--muted)}
+</style>
+<meta name="asena-brief-version" content="1.2.1">
+</head>
+<body>
+<div class="topbar"><div class="wrap"><a href="/"><img src="/assets/asena-logo-horizontal.png" alt="Asena Security"></a><a class="back" href="/">asenasecurity.com</a></div></div>
+
+<!-- MARKET TAPE -->
+<div class="tape"><div class="wrap">
+  <span><b>S&amp;P 500</b>7,390.55 <span class="down">▼0.54%</span></span>
+  <span><b>NASDAQ</b>24,960.31 <span class="down">▼0.90%</span></span>
+  <span><b>DOW</b>50,337.10 <span class="down">▼0.40%</span></span>
+  <span><b>RUSSELL 2000</b>2,696.16 <span class="down">▼0.19%</span></span>
+  <span><b>VIX</b>16.81 <span class="up">▲13.38%</span></span>
+  <span><b>WTI</b>80.29 <span class="down">▼0.79%</span></span>
+  <span><b>GOLD</b>3,595.80 <span class="down">▼1.40%</span></span>
+  <span><b>BITCOIN</b>48,591 <span class="down">▼2.64%</span></span>
+  <span class="stamp">Yahoo Finance · Mon Dec 28, early trading (about 10 AM ET)</span>
+</div></div>
+
+<div class="wrap">
+  <!-- MASTHEAD -->
+  <header class="mast">
+    <div class="kicker">Asena Security · Daily Intelligence</div>
+    <h1 class="title">The Asena Brief</h1>
+    <div class="kicker">Cyber &nbsp;·&nbsp; Markets &nbsp;·&nbsp; Where they collide</div>
+    <div class="mastmeta">
+      <span><strong>Monday, December 28, 2026</strong> · Edition #023</span>
+      <span><strong>24</strong> articles from <strong>11</strong> sources, merged into <strong>14</strong> stories</span>
+      <span>Next edition: weekdays · 6:00 AM PT</span>
+    </div>
+  </header>
+
+  <!-- CONTROLS -->
+  <div class="controls" role="toolbar" aria-label="Filter stories">
+    <button class="fbtn" data-f="all" aria-pressed="true">All<span class="n">14</span></button>
+    <button class="fbtn" data-f="cyber" aria-pressed="false">Cyber<span class="n">10</span></button>
+    <button class="fbtn" data-f="mkt" aria-pressed="false">Markets<span class="n">4</span></button>
+    <span class="spacer"></span>
+    <span class="readcount" id="readcount">0 read</span>
+    <button class="fbtn" id="hideread" aria-pressed="false">Hide read</button>
+    <button class="fbtn" id="resetread">Reset</button>
+    <span class="density">View:</span>
+    <button class="fbtn" id="dens" aria-pressed="false">Compact</button>
+  </div>
+
+  <div class="grid">
+    <main>
+
+      <!-- LEAD STORY -->
+      <article class="lead story" data-cat="cyber">
+        <div class="tags"><span class="sev xb">Lead story</span><span class="sev crit">Critical</span><span class="tag">Public exploit · MSP software</span></div>
+        <h2>A no-login exploit for HaloPSA went public on Sunday, and self-hosted servers need patching now</h2>
+        <p class="dek">Halo pulled its whole hosted platform offline within about two hours and has since patched it. Customers who run their own servers must act themselves.</p>
+        <div class="body">
+          <p>A researcher published working attack code, called Halo2Shell, for HaloPSA, the ticketing and business-management software used by many managed service providers (MSPs). Huntress puts the release at about 20:35 UTC on Dec 27. The chain begins at a ticket interface that needs no login, can create an administrator-level API application, and can end with code running on the server. The researcher reported full SYSTEM access in testing on version 2.250.112, though The Hacker News notes the result depends on how the server is configured.</p>
+          <p>Halo took hosted customers offline at 22:37 UTC. By 06:25 UTC on Monday it said every hosted instance was patched and back online, according to Huntress. For self-hosted customers, Halo lists fixed builds 2.250.115 (stable) and 2.264.9 (beta). No CVE number has been assigned.</p>
+          <p>No attacks have been confirmed. Halo says its logs show no evidence of a breach, and Huntress has not seen exploitation among its partners. Huntress suggests looking for API applications named HALOPSA-OP-*, the user agent Halo2Shell/1.0, and requests to /api/Tickets followed by /api/EmailTemplate/preview.</p>
+        </div>
+        <p class="why" style="margin-top:12px"><b>Why it matters:</b> An MSP's ticketing system can hold client contacts, network notes and links into other tools, so one compromised server can affect many companies. If you self-host, install the fixed build or take the server offline, then check for the signs above. If your IT provider uses HaloPSA, ask whether it is hosted or self-hosted, when it was patched, and whether logs and API applications were reviewed.</p>
+        <div class="srcs"><span class="lbl">Reported by</span>
+          <a href="https://www.huntress.com/blog/halo2shell-halopsa" target="_blank" rel="noopener">Huntress</a>
+          <a href="https://thehackernews.com/2026/12/halo-takes-its-entire-hosted-psa.html" target="_blank" rel="noopener">The Hacker News</a>
+          <details class="arts"><summary><span class="count">2 sources · 2 articles</span></summary>
+            <ol>
+              <li><a href="https://www.huntress.com/blog/halo2shell-halopsa" target="_blank" rel="noopener">Public "Halo2Shell" Exploit Gives Unauthenticated Attackers SYSTEM Access on HaloPSA Servers</a><span class="o">Huntress · Dec 27, updated Dec 28</span></li>
+              <li><a href="https://thehackernews.com/2026/12/halo-takes-its-entire-hosted-psa.html" target="_blank" rel="noopener">Halo Takes Its Entire Hosted PSA Platform Offline After a No-Login Exploit for HaloPSA Goes Public</a><span class="o">The Hacker News · Dec 28</span></li>
+            </ol></details>
+        </div>
+      </article>
+
+      <!-- CYBER -->
+      <div class="sechead story-sec" data-sec="cyber"><h3>Cybersecurity</h3><span>Threats, vulnerabilities, breaches</span></div>
+      <div class="cards">
+        <article class="card story" data-cat="cyber">
+          <div class="tags"><span class="sev high">High</span><span class="tag">Breach · Education</span></div>
+          <h4>Blackboard shut its learning platform worldwide after a breach; most schools are back online</h4>
+          <p class="sum">Blackboard took its learning management system offline early on Dec 26 while it investigated a security incident. Its status page says the unauthorized access was limited to an isolated subset of customers. SecurityWeek's summary says the outage reached the Americas, Europe, the Middle East, Africa, Asia Pacific and the US government cloud.</p>
+          <p class="sum extra">Restoration began on the evening of Dec 27. By 8:35 AM Eastern today, Blackboard said all sites were back except those of the small number of customers it has notified about the incident. It has not said how the intruder got in, how many institutions were affected or what data was reached. Some customers must change their single sign-on settings as part of the release.</p>
+          <p class="why"><b>Why it matters:</b> Schools should confirm in writing whether they are in the affected group, test single sign-on before classes resume, and warn staff and students about phishing that mentions the outage. For everyone else, it is a reminder to plan for a key cloud vendor going dark for days.</p>
+          <div class="srcs"><span class="lbl">Reported by</span>
+            <a href="https://status.blackboard.com/" target="_blank" rel="noopener">Blackboard</a>
+            <a href="https://www.securityweek.com/blackboard-breach-triggers-global-learning-platform-outage/" target="_blank" rel="noopener">SecurityWeek</a>
+            <details class="arts"><summary><span class="count">2 sources · 2 articles</span></summary>
+            <ol>
+              <li><a href="https://status.blackboard.com/" target="_blank" rel="noopener">Blackboard LMS Service Interruption - Global</a><span class="o">Blackboard status page · Dec 26–28</span></li>
+              <li><a href="https://www.securityweek.com/blackboard-breach-triggers-global-learning-platform-outage/" target="_blank" rel="noopener">Blackboard Breach Triggers Global Learning Platform Outage</a><span class="o">SecurityWeek · Dec 28 (headline and summary only)</span></li>
+            </ol></details></div>
+        </article>
+        <article class="card story" data-cat="cyber">
+          <div class="tags"><span class="sev high">High</span><span class="tag">Breach · AI coding tools</span></div>
+          <h4>Mistral AI tells customers an intruder reached coding sandboxes that may have held their source code</h4>
+          <p class="sum">Mistral AI emailed affected customers last week about a break-in to a limited number of its Vibe sandboxes in early November, The Hacker News reports. It covers sandboxes created on Nov 3 and 4 that were active during the attack. They may have held GitHub source code, uploaded files and session history, but Mistral says it cannot confirm exactly what was there.</p>
+          <p class="sum extra">Mistral says it contained the access within hours and shut the sandboxes down. AFP reported that stolen system credentials were revoked, a detail the customer email leaves out. The method, the number of customers and whether any GitHub tokens were reachable are unknown. No misuse of a stolen token has been reported.</p>
+          <p class="why"><b>Why it matters:</b> Anyone who used Vibe on those dates should replace GitHub tokens and any secrets in the connected code. GitHub keeps Git event logs for only seven days, so November activity is probably gone unless it was exported. Add AI coding tools to the vendor inventory and limit what they can reach.</p>
+          <div class="srcs"><span class="lbl">Reported by</span>
+            <a href="https://thehackernews.com/2026/12/intruder-breached-mistral-ais-vibe.html" target="_blank" rel="noopener">The Hacker News</a>
+            <a href="https://www.securityweek.com/mistral-ai-discloses-security-breach-affecting-vibe-users/" target="_blank" rel="noopener">SecurityWeek</a>
+            <details class="arts"><summary><span class="count">2 sources · 2 articles</span></summary>
+            <ol>
+              <li><a href="https://thehackernews.com/2026/12/intruder-breached-mistral-ais-vibe.html" target="_blank" rel="noopener">Intruder Breached Mistral AI's Vibe Sandboxes, Exposure of Customer Code and Secrets Unresolved</a><span class="o">The Hacker News · Dec 28</span></li>
+              <li><a href="https://www.securityweek.com/mistral-ai-discloses-security-breach-affecting-vibe-users/" target="_blank" rel="noopener">Mistral AI Discloses Security Breach Affecting Vibe Users</a><span class="o">SecurityWeek · Dec 28 (headline and summary only)</span></li>
+            </ol></details></div>
+        </article>
+        <article class="card story" data-cat="cyber">
+          <div class="tags"><span class="sev crit">Critical</span><span class="tag">Patch available · Middleware</span></div>
+          <h4>Apache ActiveMQ flaw lets attackers run code without a login when WebSockets are on</h4>
+          <p class="sum">Apache rates CVE-2026-149118 critical, The Hacker News reports. A crafted connection can make the message broker load an attacker's configuration before any login check. It affects ActiveMQ Classic 5.14.0 through 5.19.12 and 6.0.0 through 6.4.0. The fixes are 5.19.13 and 6.4.1.</p>
+          <p class="sum extra">A server is exposed only if a WebSocket connector is enabled and reachable. That is off by default now, but older default configurations turned it on at port 61614, and upgraded servers may have kept the setting. No attacks have been reported publicly.</p>
+          <p class="why"><b>Why it matters:</b> ActiveMQ often sits inside other business software, so ask vendors as well as your own teams. Search for port 61614, patch what you find, and turn off WebSocket connectors nobody uses.</p>
+          <div class="srcs"><span class="lbl">Reported by</span>
+            <a href="https://thehackernews.com/2026/12/critical-apache-activemq-flaw-allows.html" target="_blank" rel="noopener">The Hacker News</a>
+            <span class="count">1 source · 1 article</span></div>
+        </article>
+        <article class="card story" data-cat="cyber">
+          <div class="tags"><span class="sev high">High</span><span class="tag">Breach · Payments</span></div>
+          <h4>Italian payments group Nexi says card data from about 42,000 transactions was taken</h4>
+          <p class="sum">Nexi detected the unauthorized access on Dec 10 and gave more detail on Dec 25, The Hacker News reports. The data came from a limited number of customers. In a small number of cases it included CVV security codes, and in fewer cases contact details.</p>
+          <p class="sum extra">Nexi says the data alone is not enough to complete payments protected by strong authentication, such as app approval or biometrics. It has told the card networks, affected customers and Italy's privacy regulator. It has not said who was responsible or how they got in.</p>
+          <p class="why"><b>Why it matters:</b> Card rules bar storing CVVs after a payment is authorized, so any CVV exposure raises the question of where they were captured. Merchants should ask their processors that question and watch for fraud on payments that skip strong authentication.</p>
+          <div class="srcs"><span class="lbl">Reported by</span>
+            <a href="https://thehackernews.com/2026/12/nexi-breach-exposes-card-data-from.html" target="_blank" rel="noopener">The Hacker News</a>
+            <span class="count">1 source · 1 article</span></div>
+        </article>
+        <article class="card story" data-cat="cyber">
+          <div class="tags"><span class="sev med">Medium</span><span class="tag">Breach · Telecom</span></div>
+          <h4>Vodafone says a Dec 22 cyberattack exposed limited data on fewer than 25,000 customers</h4>
+          <p class="sum">Vodafone says an outsider got into limited information about some customers, TechCrunch reports, citing The Guardian for some details. SecurityWeek's summary says the attack hit the company's digital business. Vodafone has contacted those affected, along with police and regulators.</p>
+          <p class="sum extra">The company says it has seen no suspicious activity since. It has not said what kind of data was taken, how the attacker got in or who was behind it.</p>
+          <p class="why"><b>Why it matters:</b> Even limited telecom data can help criminals impersonate a carrier or attempt a SIM swap. Move important accounts off text-message codes and onto passkeys or an authenticator app.</p>
+          <div class="tickers"><span class="tk">VOD</span></div>
+          <div class="srcs"><span class="lbl">Reported by</span>
+            <a href="https://techcrunch.com/2026/12/27/vodafone-says-cyberattack-affected-limited-information-about-some-customers/" target="_blank" rel="noopener">TechCrunch</a>
+            <a href="https://www.securityweek.com/uk-telecommunications-company-vodafone-says-digital-business-hit-by-a-cyberattack/" target="_blank" rel="noopener">SecurityWeek</a>
+            <details class="arts"><summary><span class="count">2 sources · 2 articles</span></summary>
+            <ol>
+              <li><a href="https://techcrunch.com/2026/12/27/vodafone-says-cyberattack-affected-limited-information-about-some-customers/" target="_blank" rel="noopener">Vodafone says cyberattack affected 'limited information about some customers'</a><span class="o">TechCrunch · Dec 27</span></li>
+              <li><a href="https://www.securityweek.com/uk-telecommunications-company-vodafone-says-digital-business-hit-by-a-cyberattack/" target="_blank" rel="noopener">UK Telecommunications Company Vodafone Says Digital Business Hit by a Cyberattack</a><span class="o">SecurityWeek · Dec 28 (headline and summary only)</span></li>
+            </ol></details></div>
+        </article>
+      </div>
+
+      <!-- MARKETS -->
+      <div class="sechead story-sec" data-sec="mkt"><h3>Markets &amp; Business</h3><span>Moves big enough to matter</span></div>
+      <div class="cards">
+        <article class="card story" data-cat="mkt">
+          <div class="tags"><span class="sev high">Markets</span><span class="tag">Geopolitics · Chips</span></div>
+          <h4>Stocks slip after a US strike on Cuba and Trump's decision to let the AI chip export bill become law</h4>
+          <p class="sum">The S&amp;P 500 was down 0.54% and the Nasdaq 0.90% in early trading, Yahoo Finance shows. President Trump said US forces struck Cuba's drone and missile program and that he is not looking for more strikes, CNBC reports. Cuba called the attack unjustified; China, Iran and Russia condemned it.</p>
+          <p class="sum extra">Trump also said he will let the Export Controls Modernization Act become law without his signature, days after telling NBC he would sign it. CNBC says it bans sales of Nvidia's Blackwell chips to China and requires location checks on exported chips. China has threatened to retaliate and is reportedly weighing wider rare-earth limits. WSJ and Bloomberg headlines point to falling chip stocks.</p>
+          <p class="why"><b>Why it matters:</b> Military action can bring retaliatory or opportunistic hacking, though none tied to this strike appeared in the sources scanned. Review DDoS protection and alert coverage for the holiday week. Hardware buyers should allow for longer lead times if the trade dispute widens.</p>
+          <div class="tickers"><span class="tk">S&amp;P 500 <span class="down">▼0.54%</span></span><span class="tk">Nasdaq <span class="down">▼0.90%</span></span><span class="tk">NVDA</span></div>
+          <div class="srcs"><span class="lbl">Reported by</span>
+            <a href="https://www.cnbc.com/2026/12/28/cuba-precision-strike-trump-missile.html" target="_blank" rel="noopener">CNBC</a>
+            <a href="https://www.wsj.com/livecoverage/stock-market-today-dow-sp-500-nasdaq-12-28-2026" target="_blank" rel="noopener">WSJ</a>
+            <a href="https://www.bloomberg.com/news/articles/2026-12-28/us-stock-futures-drop-as-china-curbs-cuba-strike-hit-sentiment" target="_blank" rel="noopener">Bloomberg</a>
+            <a href="https://finance.yahoo.com/markets/" target="_blank" rel="noopener">Yahoo Finance</a>
+            <details class="arts"><summary><span class="count">4 sources · 5 articles</span></summary>
+            <ol>
+              <li><a href="https://www.cnbc.com/2026/12/28/cuba-precision-strike-trump-missile.html" target="_blank" rel="noopener">Trump says U.S. launched a 'precision strike' against Cuba</a><span class="o">CNBC · Dec 28</span></li>
+              <li><a href="https://www.cnbc.com/2026/12/27/trump-chip-export-control-bill.html" target="_blank" rel="noopener">Trump to let export-control bill become law without his signature</a><span class="o">CNBC · Dec 27</span></li>
+              <li><a href="https://www.wsj.com/livecoverage/stock-market-today-dow-sp-500-nasdaq-12-28-2026" target="_blank" rel="noopener">Stock Market Today: Cuba Strikes, Chip Bill Send Nasdaq Lower</a><span class="o">WSJ · Dec 28 (headline only)</span></li>
+              <li><a href="https://www.bloomberg.com/news/articles/2026-12-28/us-stock-futures-drop-as-china-curbs-cuba-strike-hit-sentiment" target="_blank" rel="noopener">US Stocks Fall as Chip Stocks Slump with China Curbs in Focus</a><span class="o">Bloomberg · Dec 28 (headline only)</span></li>
+              <li><a href="https://finance.yahoo.com/markets/" target="_blank" rel="noopener">Markets overview (index levels)</a><span class="o">Yahoo Finance · Dec 28</span></li>
+            </ol></details></div>
+        </article>
+        <article class="card story" data-cat="mkt">
+          <div class="tags"><span class="sev high">Cyber x Markets</span><span class="tag">Crypto · Theft</span></div>
+          <h4>Coinbase shares fall after attackers used a deposit bug to take company cash</h4>
+          <p class="sum">Coinbase says attackers exploited a flaw in how it processes deposits on Dec 25 and took a small amount of corporate cash. It says the bug is fixed, its systems and accounts were not accessed, and customer funds were not affected. CNBC lists the shares among Monday's decliners. The story is filed under Markets because the loss fell on the company and its stock.</p>
+          <p class="sum extra">Blockchain tracker Lookonchain put the withdrawals at about $85.6 million, according to The Hacker News. Coinbase has not given a figure or confirmed that those withdrawals are connected to the bug.</p>
+          <p class="why"><b>Why it matters:</b> This was reported as a flaw in business logic, not a network break-in, and scanners rarely catch those. Any company that credits accounts automatically should test deposit, refund and payout steps for abuse and set limits that pause unusual withdrawals.</p>
+          <div class="tickers"><span class="tk">COIN</span></div>
+          <div class="srcs"><span class="lbl">Reported by</span>
+            <a href="https://thehackernews.com/2026/12/hackers-exploit-coinbase-deposit.html" target="_blank" rel="noopener">The Hacker News</a>
+            <a href="https://www.cnbc.com/investingclub/2026/12/28/our-top-10-things-to-watch-in-the-stock-market-monday.html" target="_blank" rel="noopener">CNBC</a>
+            <details class="arts"><summary><span class="count">2 sources · 2 articles</span></summary>
+            <ol>
+              <li><a href="https://thehackernews.com/2026/12/hackers-exploit-coinbase-deposit.html" target="_blank" rel="noopener">Hackers Exploit Coinbase Deposit Processing Bug to Steal Corporate Funds</a><span class="o">The Hacker News · Dec 25</span></li>
+              <li><a href="https://www.cnbc.com/investingclub/2026/12/28/our-top-10-things-to-watch-in-the-stock-market-monday.html" target="_blank" rel="noopener">Our top 10 things to watch in the stock market Monday</a><span class="o">CNBC · Dec 28</span></li>
+            </ol></details></div>
+        </article>
+        <article class="card story" data-cat="mkt">
+          <div class="tags"><span class="sev med">Markets</span><span class="tag">Interest rates · Fed</span></div>
+          <h4>Trump attacks the Fed over rates as investors prepare for more increases in 2027</h4>
+          <p class="sum">In a Sunday post, President Trump called the Federal Reserve the country's most dangerous enemy and demanded lower rates, CNBC reports. The Fed raised its rate to 4%–4.25% on Dec 9. Inflation was 3.7% in November, well above the 2% target.</p>
+          <p class="sum extra">A MarketWatch headline and summary say Goldman Sachs now expects two more increases followed by a cut by the end of 2027. The 10-year Treasury yield is about 5%, which keeps borrowing expensive for companies and homebuyers.</p>
+          <div class="srcs"><span class="lbl">Reported by</span>
+            <a href="https://www.cnbc.com/2026/12/28/trump-fed-rates-inflation-warsh.html" target="_blank" rel="noopener">CNBC</a>
+            <a href="https://www.marketwatch.com/story/two-fed-hikes-then-a-surprise-cut-heres-goldman-sachss-new-2027-playbook-06ca0f1c" target="_blank" rel="noopener">MarketWatch</a>
+            <details class="arts"><summary><span class="count">2 sources · 2 articles</span></summary>
+            <ol>
+              <li><a href="https://www.cnbc.com/2026/12/28/trump-fed-rates-inflation-warsh.html" target="_blank" rel="noopener">The Federal Reserve is the 'most dangerous enemy' of the U.S., Trump says, calling for lower rates</a><span class="o">CNBC · Dec 27</span></li>
+              <li><a href="https://www.marketwatch.com/story/two-fed-hikes-then-a-surprise-cut-heres-goldman-sachss-new-2027-playbook-06ca0f1c" target="_blank" rel="noopener">Two Fed hikes, then a surprise cut? Here's Goldman Sachs's new 2027 playbook.</a><span class="o">MarketWatch · Dec 28 (headline and summary only)</span></li>
+            </ol></details></div>
+        </article>
+      </div>
+
+      <!-- QUICK HITS -->
+      <div class="sechead story-sec" data-sec="hits"><h3>Quick Hits</h3><span>One-liners worth knowing</span></div>
+      <ul class="hits">
+        <li class="story" data-cat="cyber"><span class="k">Cyber</span><a href="https://www.securityweek.com/papercut-ng-mf-zero-days-exploited-in-ai-assisted-attacks/" target="_blank" rel="noopener">Follow-up: PaperCut's fix for the print-server flaws under attack is due today; keep servers off the internet until it is installed</a><span class="s">SecurityWeek</span></li>
+        <li class="story" data-cat="cyber"><span class="k">Cyber</span><a href="https://therecord.media/krakow-poland-cyberattack-outages" target="_blank" rel="noopener">A Christmas cyberattack on Krakow's city hall knocks out most online services, including parking payments</a><span class="s">The Record</span></li>
+        <li class="story" data-cat="cyber"><span class="k">Cyber</span><a href="https://thehackernews.com/2026/12/adminer-fixes-critical-pre-auth-rce.html" target="_blank" rel="noopener">Database tool Adminer fixes a 9.8-rated no-login flaw in 6.3.4, but its official Docker image was still vulnerable when reported</a><span class="s">The Hacker News</span></li>
+        <li class="story" data-cat="cyber"><span class="k">Cyber</span><a href="https://thehackernews.com/2026/12/vim-flaw-can-run-commands-when-users.html" target="_blank" rel="noopener">Opening a booby-trapped text file in Vim can run commands; patch 9.2.1608 fixes CVE-2026-160591</a><span class="s">The Hacker News</span></li>
+        <li class="story" data-cat="mkt"><span class="k">Markets</span><a href="https://www.cnbc.com/2026/12/28/singapore-megaspeed-charges-nvidia-servers.html" target="_blank" rel="noopener">Singapore charges former Nvidia customer Megaspeed over $162 million in alleged criminal proceeds</a><span class="s">CNBC</span></li>
+      </ul>
+    </main>
+
+    <!-- SIDEBAR -->
+    <aside>
+      <div class="panel">
+        <h5><span>Source Health</span><span>25</span></h5>
+        <table>
+          <tr><td><span class="dot ok"></span>The Hacker News, The Record, Schneier, SANS ISC, SecureWorld</td><td class="num">OK</td></tr>
+          <tr><td><span class="dot ok"></span>Krebs, Troy Hunt</td><td class="num">OK, nothing new since Dec 21</td></tr>
+          <tr><td><span class="dot ok"></span>Dark Reading</td><td class="num">OK, nothing new since Dec 24</td></tr>
+          <tr><td><span class="dot ok"></span>CISA advisories and KEV</td><td class="num">OK, nothing new since Dec 23</td></tr>
+          <tr><td><span class="dot warn"></span>SecurityWeek</td><td class="num">feed OK, articles blocked (403)</td></tr>
+          <tr><td><span class="dot warn"></span>BleepingComputer</td><td class="num">failed (blocked)</td></tr>
+          <tr><td><span class="dot ok"></span>CNBC, Yahoo Finance</td><td class="num">OK</td></tr>
+          <tr><td><span class="dot warn"></span>MarketWatch</td><td class="num">feed OK, articles blocked</td></tr>
+          <tr><td><span class="dot warn"></span>WSJ, Bloomberg</td><td class="num">headline only</td></tr>
+          <tr><td><span class="dot warn"></span>Reuters, AP</td><td class="num">failed (blocked)</td></tr>
+          <tr><td><span class="dot ok"></span>SEC EDGAR 8-K Item 1.05</td><td class="num">OK, none found Dec 24–28</td></tr>
+          <tr><td><span class="dot ok"></span>Fortune Term Sheet</td><td class="num">OK, no new edition since Dec 22</td></tr>
+          <tr><td><span class="dot ok"></span>Crunchbase News, TechCrunch, Renaissance Capital</td><td class="num">OK</td></tr>
+          <tr><td><span class="dot warn"></span>SecurityWeek funding page</td><td class="num">failed (403)</td></tr>
+          <tr><td><span class="dot warn"></span>PE Hub</td><td class="num">failed (redirects elsewhere)</td></tr>
+          <tr><td><span class="dot warn"></span>SEC Form D, S-1</td><td class="num">not scanned</td></tr>
+        </table>
+        <div class="note">SecurityWeek, MarketWatch, WSJ and Bloomberg items are written from headlines and feed summaries. Quick Hits come mostly from headlines and short summaries.</div>
+      </div>
+    </aside>
+  </div>
+
+  <section class="radar" id="radar" aria-label="Cybersecurity startup radar">
+    <div class="sechead"><h3>Startup radar</h3><span>Funding rounds, IPOs and private-equity deals · last 7 days</span></div>
+    <div class="rstats">
+      <div class="rstat"><div class="v">3</div><div class="l">Events tracked</div></div>
+      <div class="rstat"><div class="v">$7M</div><div class="l">Raised in rounds</div></div>
+      <div class="rstat"><div class="v">$6.3B</div><div class="l">PE deals, disclosed</div></div>
+      <div class="rstat"><div class="v">2 of 3</div><div class="l">Aimed at AI or data</div></div>
+    </div>
+    <p class="rtrend"><b>This week:</b> no new cybersecurity funding rounds, IPOs or private-equity deals turned up over the holiday weekend, so these three rows carry over from Friday. Private equity still leads: Eurazeo's majority stake in Secomea and the shareholder vote clearing Varonis's sale to Thoma Bravo's Proofpoint. Fortune Term Sheet is off until Jan 4.</p>
+    <div class="controls" role="toolbar" aria-label="Filter startup events" style="border-bottom:0;padding-top:0">
+      <button class="fbtn rf" data-r="all" aria-pressed="true">All<span class="n">3</span></button>
+      <button class="fbtn rf" data-r="seed" aria-pressed="false">Seed<span class="n">1</span></button>
+      <button class="fbtn rf" data-r="a" aria-pressed="false">Series A<span class="n">0</span></button>
+      <button class="fbtn rf" data-r="b" aria-pressed="false">Series B<span class="n">0</span></button>
+      <button class="fbtn rf" data-r="c" aria-pressed="false">Series C+<span class="n">0</span></button>
+      <button class="fbtn rf" data-r="ipo" aria-pressed="false">IPO<span class="n">0</span></button>
+      <button class="fbtn rf" data-r="pe" aria-pressed="false">PE buyout<span class="n">2</span></button>
+    </div>
+    <div class="rlist">
+      <div class="ritem" data-sf="pe">
+        <div><span class="st pe">PE buyout</span><span class="dt">Dec 22</span></div>
+        <div><h5>Secomea</h5><p>Danish provider of secure remote access for industrial equipment. Agreement signed for a majority stake; the CEO is reinvesting.</p></div>
+        <div class="amt">undisclosed<small>majority stake</small></div>
+        <div class="inv">Buyer: <b>Eurazeo</b> · through its Elevate strategy</div>
+        <div class="rs"><a href="https://www.prnewswire.com/news-releases/secomea-welcomes-eurazeo-as-new-growth-partner-302973622.html" target="_blank" rel="noopener">PR Newswire</a></div>
+      </div>
+      <div class="ritem" data-sf="pe">
+        <div><span class="st pe">PE buyout</span><span class="dt">Dec 22</span></div>
+        <div><h5>Varonis (VRNS)</h5><p>Data security company. Shareholders approved the sale agreed in October; no closing announcement found yet.</p></div>
+        <div class="amt">$6.3B<small>$49.75 a share, cash</small></div>
+        <div class="inv">Buyer: <b>Proofpoint</b> · owned by Thoma Bravo</div>
+        <div class="rs"><a href="https://www.sec.gov/Archives/edgar/data/1361113/000121390026131948/ea0316198-8k_varonis.htm" target="_blank" rel="noopener">SEC 8-K</a><a href="https://www.securityweek.com/proofpoint-inks-6-3-billion-all-cash-deal-to-acquire-varonis/" target="_blank" rel="noopener">SecurityWeek</a></div>
+      </div>
+      <div class="ritem" data-sf="seed">
+        <div><span class="st seed">Pre-seed</span><span class="dt">Dec 21</span></div>
+        <div><h5>Sablefell</h5><p>London-based developer of AI-powered cybersecurity technology for enterprises and government organizations.</p></div>
+        <div class="amt">$7M<small>pre-seed</small></div>
+        <div class="inv">Lead: <b>Balderton Capital</b> · Revent, Seedcamp, Entrepreneurs First, angels</div>
+        <div class="rs"><a href="https://fortune.com/newsletters/termsheet/" target="_blank" rel="noopener">Fortune Term Sheet</a></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    The Asena Brief · curated for Asena Security · Stories reported by more than one outlet are merged into one entry with every source listed. Choices this edition: it covers Friday morning through Monday morning and was finished later than usual, so the tape shows early Monday trading instead of a closing level; Yahoo's page has no time stamp, so the 10 AM ET time is estimated from its market countdown. The Huntress blog and Blackboard's status page are counted as sources. HaloPSA leads because working attack code is public and self-hosted customers must patch themselves. PaperCut, Friday's lead, is a Quick Hit because we could not confirm whether its fix has been released. The startup radar rows were checked for Friday's edition and carried over; purchases by security vendors rather than private-equity firms are not on the radar. Some listed sources failed or were not scanned (see Source Health). Summaries are original and attribute claims to the outlets named.
+  </footer>
+</div>
+
+<script>
+  const btns = document.querySelectorAll('.fbtn[data-f]');
+  btns.forEach(b => b.addEventListener('click', () => {
+    btns.forEach(x => x.setAttribute('aria-pressed', x === b));
+    const f = b.dataset.f;
+    document.querySelectorAll('.story').forEach(s => s.hidden = !(f === 'all' || s.dataset.cat === f));
+    document.querySelectorAll('.story-sec').forEach(h => {
+      const sec = h.dataset.sec;
+      h.hidden = !(f === 'all' || sec === f || sec === 'hits');
+    });
+  }));
+  const dens = document.getElementById('dens');
+  function setDensity(c){ document.body.classList.toggle('compact', c); dens.setAttribute('aria-pressed', c); }
+  try { setDensity(localStorage.getItem('asenaDensity') === 'compact'); } catch(e) {}
+  dens.addEventListener('click', () => {
+    const c = !document.body.classList.contains('compact'); setDensity(c);
+    try { localStorage.setItem('asenaDensity', c ? 'compact' : 'comfortable'); } catch(e) {}
+  });
+
+  /* ---- collapse / read state, saved per edition ---- */
+  const EDITION = '2026-12-28';
+  const KEY = 'asenaRead:' + EDITION;
+  const hash = t => { let h=0; for (const c of t) h=(h*31 + c.charCodeAt(0))|0; return 'h'+(h>>>0).toString(36); };
+  let read = new Set();
+  try { read = new Set(JSON.parse(localStorage.getItem(KEY) || '[]')); } catch(e) {}
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify([...read])); } catch(e) {} };
+  const stories = [...document.querySelectorAll('article.story')];
+  const rc = document.getElementById('readcount');
+  const updateCount = () => rc.textContent = read.size + ' of ' + stories.length + ' read';
+
+  stories.forEach(card => {
+    const head = card.querySelector('h2,h4');
+    const id = card.dataset.id || hash(head.textContent.trim());
+    const btn = document.createElement('button');
+    btn.className = 'cbtn';
+    const paint = () => {
+      const c = read.has(id);
+      card.classList.toggle('collapsed', c);
+      btn.textContent = c ? 'Expand' : 'Mark read';
+      btn.setAttribute('aria-expanded', !c);
+    };
+    const toggle = () => { read.has(id) ? read.delete(id) : read.add(id); save(); paint(); updateCount(); };
+    btn.addEventListener('click', toggle);
+    head.addEventListener('click', () => { if (card.classList.contains('collapsed')) toggle(); });
+    card.querySelector('.tags').appendChild(btn);
+    card._paint = paint; card._id = id;
+    paint();
+  });
+  updateCount();
+
+  const hr = document.getElementById('hideread');
+  hr.addEventListener('click', () => {
+    const on = !document.body.classList.contains('hide-read');
+    document.body.classList.toggle('hide-read', on); hr.setAttribute('aria-pressed', on);
+  });
+  document.getElementById('resetread').addEventListener('click', () => {
+    read.clear(); save(); stories.forEach(c => c._paint()); updateCount();
+  });
+
+  // Clean up read-state from editions older than 7 days
+  try { Object.keys(localStorage).filter(k => k.startsWith('asenaRead:') && k < 'asenaRead:' + new Date(Date.now()-7*864e5).toISOString().slice(0,10)).forEach(k => localStorage.removeItem(k)); } catch(e) {}
+
+  /* ---- startup radar filter ---- */
+  const rf=document.querySelectorAll('.rf');
+  rf.forEach(b=>b.addEventListener('click',()=>{
+    rf.forEach(x=>x.setAttribute('aria-pressed',x===b));
+    const f=b.dataset.r;
+    document.querySelectorAll('.ritem').forEach(r=>r.hidden=!(f==='all'||r.dataset.sf===f));
+  }));
+</script>
+</body>
+</html>
