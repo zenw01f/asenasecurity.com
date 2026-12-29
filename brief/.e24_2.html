@@ -1,0 +1,75 @@
+      <!-- CYBER -->
+      <div class="sechead story-sec" data-sec="cyber"><h3>Cybersecurity</h3><span>Threats, vulnerabilities, breaches</span></div>
+      <div class="cards">
+        <article class="card story" data-cat="cyber">
+          <div class="tags"><span class="sev crit">Critical</span><span class="tag">Under attack · MSP software</span></div>
+          <h4>Update: attackers are now using the HaloPSA exploit on self-hosted servers that were not patched</h4>
+          <p class="sum">Halo has confirmed limited exploitation of Halo2Shell, the no-login attack on its service-desk software that led Monday's edition, The Hacker News reports. SecurityWeek says attacks came a day after disclosure. Huntress knows of at least one affected organization. Halo says its hosted customers are patched, with no sign of compromise.</p>
+          <p class="sum extra">The fixed builds are still 2.250.115 (stable) and 2.264.9 (beta). Halo warns that patching does not undo a break-in: an existing API key or password could still work afterward. It has published signs of attack dating from Dec 27. The number of servers hit is unknown.</p>
+          <p class="why"><b>Why it matters:</b> A server that was reachable from the internet and unpatched since Dec 27 should be checked for compromise, not just updated. Save the logs and a database backup first, then replace API keys and administrator passwords. If a provider runs HaloPSA for you, ask for the result of that check.</p>
+          <div class="srcs"><span class="lbl">Reported by</span>
+            <a href="https://thehackernews.com/2026/12/halo-confirms-hackers-are-exploiting.html" target="_blank" rel="noopener">The Hacker News</a>
+            <a href="https://www.securityweek.com/halopsa-zero-day-halo2shell-exploited-one-day-after-disclosure/" target="_blank" rel="noopener">SecurityWeek</a>
+            <details class="arts"><summary><span class="count">2 sources · 2 articles</span></summary>
+            <ol>
+              <li><a href="https://thehackernews.com/2026/12/halo-confirms-hackers-are-exploiting.html" target="_blank" rel="noopener">Halo Confirms Hackers Are Exploiting Halo2Shell on Unpatched Self-Hosted HaloPSA Servers</a><span class="o">The Hacker News · Dec 29</span></li>
+              <li><a href="https://www.securityweek.com/halopsa-zero-day-halo2shell-exploited-one-day-after-disclosure/" target="_blank" rel="noopener">HaloPSA Zero-Day Halo2Shell Exploited One Day After Disclosure</a><span class="o">SecurityWeek · Dec 29 (headline and summary only)</span></li>
+            </ol></details></div>
+        </article>
+        <article class="card story" data-cat="cyber">
+          <div class="tags"><span class="sev crit">Critical</span><span class="tag">Patch available · Print servers</span></div>
+          <h4>PaperCut releases fixes for the print-server flaws used in targeted attacks</h4>
+          <p class="sum">PaperCut NG and MF versions 26.0.8 and 25.0.15 fix seven flaws, two of them critical, The Hacker News reports. Attackers have chained up to four to run their own code. All NG and MF versions on Windows, Linux and macOS are affected.</p>
+          <p class="sum extra">Version 24 and earlier will not get a fix, so those sites need to move to 26.0.8. PaperCut also prefers 26.0.8 on Linux and macOS. It knows of a small number of targeted attacks but has not worked out which combination of flaws was used.</p>
+          <p class="why"><b>Why it matters:</b> Update now, then look for signs of a break-in on every server, including those not reachable from the internet, as PaperCut advises. Its bulletin lists what to check, such as unexpected .jar files in the server/lib-ext folder. Budget time for the upgrade if you are on an unsupported version.</p>
+          <div class="srcs"><span class="lbl">Reported by</span>
+            <a href="https://thehackernews.com/2026/12/papercut-ships-urgent-patches-after.html" target="_blank" rel="noopener">The Hacker News</a>
+            <a href="https://www.securityweek.com/papercut-rolls-out-patches-for-exploited-zero-days/" target="_blank" rel="noopener">SecurityWeek</a>
+            <details class="arts"><summary><span class="count">2 sources · 2 articles</span></summary>
+            <ol>
+              <li><a href="https://thehackernews.com/2026/12/papercut-ships-urgent-patches-after.html" target="_blank" rel="noopener">PaperCut Ships Urgent Patches After Attackers Chain Up to 4 Flaws for Remote Code Execution</a><span class="o">The Hacker News · Dec 29</span></li>
+              <li><a href="https://www.securityweek.com/papercut-rolls-out-patches-for-exploited-zero-days/" target="_blank" rel="noopener">PaperCut Rolls Out Patches for Exploited Zero-Days</a><span class="o">SecurityWeek · Dec 29 (headline and summary only)</span></li>
+            </ol></details></div>
+        </article>
+        <article class="card story" data-cat="cyber">
+          <div class="tags"><span class="sev high">High</span><span class="tag">Supply chain · Automation</span></div>
+          <h4>Ansible Galaxy is offline after attackers planted code that went after users' GitHub tokens</h4>
+          <p class="sum">Attackers uploaded malicious packages, called collections, to Ansible Galaxy on Dec 7, The Hacker News reports. Galaxy is a public library of IT automation code. The final version searched its database for users' GitHub access tokens. Lava Security found the activity on Saturday, and the site was taken down that day.</p>
+          <p class="sum extra">SecurityWeek's summary says a previously unknown flaw let code run while collections were being imported, and that tokens and admin credentials could be exposed in public logs. Red Hat is investigating. It is not confirmed whether tokens were taken or used, or whether any existing collection was altered.</p>
+          <p class="why"><b>Why it matters:</b> Automation code often runs with administrator rights across many servers. Teams that signed in to Galaxy with GitHub should revoke its access there and replace publishing tokens. Review collections downloaded since Dec 7, and compare them with the original source before the next run.</p>
+          <div class="srcs"><span class="lbl">Reported by</span>
+            <a href="https://thehackernews.com/2026/12/hackers-breached-ansible-galaxy-and.html" target="_blank" rel="noopener">The Hacker News</a>
+            <a href="https://www.securityweek.com/red-hat-investigating-ansible-galaxy-hack/" target="_blank" rel="noopener">SecurityWeek</a>
+            <details class="arts"><summary><span class="count">2 sources · 2 articles</span></summary>
+            <ol>
+              <li><a href="https://thehackernews.com/2026/12/hackers-breached-ansible-galaxy-and.html" target="_blank" rel="noopener">Hackers Breached Ansible Galaxy and Planted Code Targeting Users' GitHub OAuth Tokens</a><span class="o">The Hacker News · Dec 29</span></li>
+              <li><a href="https://www.securityweek.com/red-hat-investigating-ansible-galaxy-hack/" target="_blank" rel="noopener">Red Hat Investigating Ansible Galaxy Hack</a><span class="o">SecurityWeek · Dec 29 (headline and summary only)</span></li>
+            </ol></details></div>
+        </article>
+        <article class="card story" data-cat="cyber">
+          <div class="tags"><span class="sev crit">Critical</span><span class="tag">Exploited · CISA list</span></div>
+          <h4>CISA gives agencies until Thursday to fix exploited SonicWall, Movable Type and Rocket flaws</h4>
+          <p class="sum">CISA added three flaws to its exploited list on Monday, with a Dec 31 deadline for federal civilian agencies. The most serious is CVE-2026-152654, a login bypass rated 9.8 in SonicWall SMA 1000 remote-access appliances. The others are in the Movable Type publishing system (CVE-2026-139968) and Rocket Terminal Emulator (CVE-2026-155261).</p>
+          <p class="sum extra">SonicWall has said it suspects exploitation attempts but has not confirmed that customers were affected, The Hacker News reports. Rocket fixed its flaw in 10.3.1.5 and tells customers to change stored mainframe credentials even if they have upgraded. Two other Movable Type flaws joined the list last week.</p>
+          <p class="why"><b>Why it matters:</b> The deadline binds only federal agencies, but it is a sensible target for everyone. Start with SMA 1000, because remote-access devices face the internet. Ask your web team whether an old Movable Type site is still running somewhere.</p>
+          <div class="srcs"><span class="lbl">Reported by</span>
+            <a href="https://www.cisa.gov/news-events/alerts/2026/12/28/cisa-adds-three-known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener">CISA</a>
+            <a href="https://thehackernews.com/2026/12/cisa-warns-of-active-exploitation-of.html" target="_blank" rel="noopener">The Hacker News</a>
+            <details class="arts"><summary><span class="count">2 sources · 2 articles</span></summary>
+            <ol>
+              <li><a href="https://www.cisa.gov/news-events/alerts/2026/12/28/cisa-adds-three-known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener">CISA Adds Three Known Exploited Vulnerabilities to Catalog</a><span class="o">CISA · Dec 28</span></li>
+              <li><a href="https://thehackernews.com/2026/12/cisa-warns-of-active-exploitation-of.html" target="_blank" rel="noopener">CISA Warns of Active Attacks Exploiting SonicWall, Movable Type and Rocket Software Flaws</a><span class="o">The Hacker News · Dec 29</span></li>
+            </ol></details></div>
+        </article>
+        <article class="card story" data-cat="cyber">
+          <div class="tags"><span class="sev med">Medium</span><span class="tag">Regulation · Healthcare</span></div>
+          <h4>Yale New Haven Health to pay $7 million over a breach that states tie to switched-off MFA</h4>
+          <p class="sum">The health system settled with the attorneys general of New York, Connecticut and Massachusetts over a March 2025 breach affecting about 5.83 million patients, The Record reports. The states allege that a firewall engineer turned off multi-factor authentication on the VPN in October 2024, and that the attacker later got in.</p>
+          <p class="sum extra">The attacker used 561 compromised accounts, and ransomware encrypted 20 servers, according to the report. Exposed data included Social Security numbers and dates of birth. The settlement requires a five-year security program with yearly assessments. The health system says all affected patients were notified.</p>
+          <p class="why"><b>Why it matters:</b> One configuration change reportedly went unnoticed for months. Set an alert for any change that weakens MFA, require a second person to approve it, and test from outside each month that the VPN still asks for a second factor. Keep the records, since regulators ask for them.</p>
+          <div class="srcs"><span class="lbl">Reported by</span>
+            <a href="https://therecord.media/yale-new-haven-health-to-pay-7-million-for-breach" target="_blank" rel="noopener">The Record</a>
+            <span class="count">1 source · 1 article</span></div>
+        </article>
+      </div>
+
