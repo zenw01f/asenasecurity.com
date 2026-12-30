@@ -1,0 +1,61 @@
+      <!-- CYBER -->
+      <div class="sechead story-sec" data-sec="cyber"><h3>Cybersecurity</h3><span>Threats, vulnerabilities, breaches</span></div>
+      <div class="cards">
+        <article class="card story" data-cat="cyber">
+          <div class="tags"><span class="sev crit">Critical</span><span class="tag">Exploited · CISA list</span></div>
+          <h4>CISA adds four exploited flaws, including one in the HTML checker tied to a break-in at web standards body W3C</h4>
+          <p class="sum">CISA's Tuesday additions cover the Nu HTML Checker (CVE-2026-161211, rated 9.8), CAREL boss building and refrigeration supervisors (CVE-2026-149358), and two in GLPI, an IT asset and help-desk tool (CVE-2020-15175 and the genericobject plugin's CVE-2026-52728). Federal civilian agencies have until Jan 1.</p>
+          <p class="sum extra">W3C says attackers used a flaw in the checker on Dec 19 and 20 to run commands on its servers, then spent 32 hours moving through its network with SSH keys and passwords, The Hacker News reports. A smaller second intrusion was found Dec 26. Fixes are checker version 26.12.22, GLPI 9.5.2, genericobject 2.14.15 and CAREL Service Pack 1.15.0.</p>
+          <p class="why"><b>Why it matters:</b> These products are easy to miss in an inventory. Ask developers whether they host their own copy of the checker, and ask facilities teams about CAREL systems reachable from the internet. CAREL says attacks date back to November, so look for unexpected privileged logins as well as updating.</p>
+          <div class="srcs"><span class="lbl">Reported by</span>
+            <a href="https://www.cisa.gov/news-events/alerts/2026/12/29/cisa-adds-four-known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener">CISA</a>
+            <a href="https://thehackernews.com/2026/12/cisa-flags-4-actively-exploited-flaws.html" target="_blank" rel="noopener">The Hacker News</a>
+            <details class="arts"><summary><span class="count">2 sources · 2 articles</span></summary>
+            <ol>
+              <li><a href="https://www.cisa.gov/news-events/alerts/2026/12/29/cisa-adds-four-known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener">CISA Adds Four Known Exploited Vulnerabilities to Catalog</a><span class="o">CISA · Dec 29</span></li>
+              <li><a href="https://thehackernews.com/2026/12/cisa-flags-4-actively-exploited-flaws.html" target="_blank" rel="noopener">CISA Flags 4 Actively Exploited Flaws in GLPI, CAREL and Nu.Validator Behind W3C Breach</a><span class="o">The Hacker News · Dec 30</span></li>
+            </ol></details></div>
+        </article>
+        <article class="card story" data-cat="cyber">
+          <div class="tags"><span class="sev high">High</span><span class="tag">Breach · Open source</span></div>
+          <h4>A public demo with admin access let an intruder into the Apache Software Foundation's internal systems</h4>
+          <p class="sum">The foundation says an intruder reached internal systems, backups and stored credentials, The Hacker News reports. The entry point was a public demo of Apache Syncope, its identity-management software, which gave visitors administrator logins. A connector included by default lets an administrator run commands on the server (CVE-2026-149407).</p>
+          <p class="sum extra">The intrusion was identified on Dec 8. The foundation says it closed the access, replaced credentials that may have been exposed, and does not believe any project's source code or releases were affected. It is not known whether data was copied or who was behind it. Syncope 4.1.5 and 4.2.0 contain the fix.</p>
+          <p class="why"><b>Why it matters:</b> Demo and trial servers need to be cut off from everything internal. Check that yours hold no real credentials and cannot reach your network. If you run Syncope, upgrade, remove the ConnId CMD connector from the bundles directory, and restart every Core instance, as the article advises.</p>
+          <div class="srcs"><span class="lbl">Reported by</span>
+            <a href="https://thehackernews.com/2026/12/apache-software-foundation-breached-via.html" target="_blank" rel="noopener">The Hacker News</a>
+            <span class="count">1 source · 1 article</span></div>
+        </article>
+        <article class="card story" data-cat="cyber">
+          <div class="tags"><span class="sev high">High</span><span class="tag">Government · AI-assisted attacks</span></div>
+          <h4>Wyoming declares a cyber emergency, the fourth state to do so in December</h4>
+          <p class="sum">Governor Mark Gordon declared the emergency on Monday after four attacks this month, The Record and SecurityWeek report. Officials believe the two latest, on Dec 20 and 25, were AI-assisted. The governor said some personal information was taken. Maryland, Missouri and Kansas have also declared emergencies.</p>
+          <p class="sum extra">The first sign came on Dec 8, when CGI, which supplies the state's financial system, saw suspicious activity and took systems offline. CrowdStrike warned of mass exploitation the next day. Officials say attackers were after machine keys on web servers. Payroll, unemployment insurance and retirement portals were not affected.</p>
+          <p class="why"><b>Why it matters:</b> A stolen machine key can let an attacker back in after a server is patched. If a web server may have been compromised, replace its keys as part of the cleanup. Organizations that rely on state systems should have a manual fallback for filings and payments.</p>
+          <div class="srcs"><span class="lbl">Reported by</span>
+            <a href="https://therecord.media/wyoming-state-government-cyberattacks" target="_blank" rel="noopener">The Record</a>
+            <a href="https://www.securityweek.com/wyoming-becomes-fourth-state-to-declare-cyber-emergency-in-december/" target="_blank" rel="noopener">SecurityWeek</a>
+            <details class="arts"><summary><span class="count">2 sources · 2 articles</span></summary>
+            <ol>
+              <li><a href="https://therecord.media/wyoming-state-government-cyberattacks" target="_blank" rel="noopener">Wyoming latest state to declare state of emergency after series of cyber intrusions</a><span class="o">The Record · Dec 29</span></li>
+              <li><a href="https://www.securityweek.com/wyoming-becomes-fourth-state-to-declare-cyber-emergency-in-december/" target="_blank" rel="noopener">Wyoming Becomes Fourth State to Declare Cyber Emergency in December</a><span class="o">SecurityWeek · Dec 30 (headline and summary only)</span></li>
+            </ol></details></div>
+        </article>
+        <article class="card story" data-cat="cyber">
+          <div class="tags"><span class="sev med">Medium</span><span class="tag">Privacy · AI desktop apps</span></div>
+          <h4>Anthropic removes a hidden device-profiling module from Claude Desktop after a developer exposes it</h4>
+          <p class="sum">Anthropic says the code was a fraud-prevention test that ran from Dec 15 to 27 on fewer than 10% of Free, Pro, Max and Ultra accounts, The Hacker News and CNBC report. It collected device identifiers, security and network settings, and whether a computer is remotely managed. Team and Enterprise accounts were not included, the company says.</p>
+          <p class="sum extra">Anthropic says the test did not read chats or documents, that it is deleting the data, and that the code was broader than needed. Critics compared it to spyware; researcher Patrick Wardle stopped short of that but found a version on macOS. Similar code in the iOS and Android apps has been disabled. The number of accounts affected was not given.</p>
+          <p class="why"><b>Why it matters:</b> Staff who use personal AI accounts on work computers fall outside the terms and controls of a business plan. Find out which AI desktop apps are installed, move work use to managed accounts, and update Claude Desktop to 20.3155.2 (stable) or later. Ask any AI vendor what its app collects from the device.</p>
+          <div class="tickers"><span class="tk">ANT <span class="up">▲1.5%</span></span></div>
+          <div class="srcs"><span class="lbl">Reported by</span>
+            <a href="https://thehackernews.com/2026/12/anthropic-removes-hidden-claude-desktop.html" target="_blank" rel="noopener">The Hacker News</a>
+            <a href="https://www.cnbc.com/2026/12/29/anthropic-claude-desktop-fraud-test-privacy-backlash.html" target="_blank" rel="noopener">CNBC</a>
+            <details class="arts"><summary><span class="count">2 sources · 2 articles</span></summary>
+            <ol>
+              <li><a href="https://thehackernews.com/2026/12/anthropic-removes-hidden-claude-desktop.html" target="_blank" rel="noopener">Anthropic Removes Hidden Claude Desktop Fingerprinting Module, Disables Similar Android and iOS Code</a><span class="o">The Hacker News · Dec 29</span></li>
+              <li><a href="https://www.cnbc.com/2026/12/29/anthropic-claude-desktop-fraud-test-privacy-backlash.html" target="_blank" rel="noopener">Anthropic ends Claude data collection test from desktops after privacy backlash</a><span class="o">CNBC · Dec 29</span></li>
+            </ol></details></div>
+        </article>
+      </div>
+
