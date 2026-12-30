@@ -182,15 +182,14 @@
 
 <!-- MARKET TAPE -->
 <div class="tape"><div class="wrap">
-  <span><b>S&amp;P 500</b>7,418.97 <span class="down">▼0.16%</span></span>
-  <span><b>NASDAQ</b>25,090.63 <span class="down">▼0.38%</span></span>
-  <span><b>DOW</b>50,481.92 <span class="down">▼0.11%</span></span>
-  <span><b>RUSSELL 2000</b>2,692.19 <span class="down">▼0.34%</span></span>
-  <span><b>VIX</b>15.73 <span class="up">▲1.95%</span></span>
-  <span><b>WTI</b>80.15 <span class="up">▲0.33%</span></span>
-  <span><b>GOLD</b>3,604.50 <span class="up">▲0.04%</span></span>
-  <span><b>BITCOIN</b>48,250 <span class="down">▼0.47%</span></span>
-  <span class="stamp">Yahoo Finance · before the open, Tue Dec 29 · stock indexes at Mon Dec 28 close</span>
+  <span><b>S&amp;P 500</b>7,393.40 <span class="down">▼0.34%</span></span>
+  <span><b>NASDAQ</b>24,936.33 <span class="down">▼0.61%</span></span>
+  <span><b>DOW</b>50,455.94 <span class="down">▼0.05%</span></span>
+  <span><b>RUSSELL 2000</b>2,686.33 <span class="down">▼0.22%</span></span>
+  <span><b>VIX</b>15.59 <span class="up">▲0.26%</span></span>
+  <span><b>WTI</b>77.90 <span class="down">▼1.25%</span></span>
+  <span><b>BITCOIN</b>48,716 <span class="up">▲1.04%</span></span>
+  <span class="stamp">Yahoo Finance, WTI from CNBC · before the open, Wed Dec 30 · stock indexes at Tue Dec 29 close</span>
 </div></div>
 
 <div class="wrap">
@@ -200,8 +199,8 @@
     <h1 class="title">The Asena Brief</h1>
     <div class="kicker">Cyber &nbsp;·&nbsp; Markets &nbsp;·&nbsp; Where they collide</div>
     <div class="mastmeta">
-      <span><strong>Tuesday, December 29, 2026</strong> · Edition #024</span>
-      <span><strong>24</strong> articles from <strong>9</strong> sources, merged into <strong>13</strong> stories</span>
+      <span><strong>Wednesday, December 30, 2026</strong> · Edition #025</span>
+      <span><strong>24</strong> articles from <strong>8</strong> sources, merged into <strong>13</strong> stories</span>
       <span>Next edition: weekdays · 6:00 AM PT</span>
     </div>
   </header>
@@ -224,26 +223,27 @@
 
       <!-- LEAD STORY -->
       <article class="lead story" data-cat="cyber">
-        <div class="tags"><span class="sev xb">Lead story</span><span class="sev crit">Critical</span><span class="tag">Breach · Device management</span></div>
-        <h2>Citrix says an attacker stole customer data from its device-management cloud and urges customers to replace every credential</h2>
-        <p class="dek">The Christmas Eve break-in used a known flaw in an old Apache component. Companies running the on-premises version have a separate patch to install.</p>
+        <div class="tags"><span class="sev xb">Lead story</span><span class="sev high">High</span><span class="tag">Breach · AI model theft</span></div>
+        <h2>Google says an attacker stole code for two Gemini 4 models from a cloud test environment over Christmas</h2>
+        <p class="dek">The way in involved an employee credential. Google says no customer data was touched, but it has not explained the flaw or named a suspect.</p>
         <div class="body">
-          <p>Citrix disclosed on Monday that an attacker got into Citrix Endpoint Management, its cloud service for managing phones and laptops, on Dec 24 and copied customer data. The Record and The Hacker News report that the data can include staff names, emails, phone numbers and device location history, plus stored credentials, tokens, certificates and keys. Citrix says it is treating every secret stored for an affected customer as exposed.</p>
-          <p>The way in was CVE-2026-90436, a flaw in Apache Axis 1.4, which is no longer maintained. CISA had listed it as exploited on Nov 18, 36 days before the break-in, The Hacker News notes. The attacker took over one server, then reached customer databases and backups. Citrix says it has cut off the access, rebuilt the service and removed the component.</p>
-          <p>Citrix says it contacted affected customers directly, but neither outlet has a count. It is also not known who did it or whether the stolen data has been used. Separately, a Citrix advisory says the same flaw is being exploited on unprotected on-premises XenMobile Servers. Fixes are the hotfixes for 10.15 Rolling Patch 15 and 10.16 Rolling Patch 10, or later.</p>
+          <p>Google disclosed on Tuesday that an unknown attacker broke into a standalone cloud testing environment on Dec 24 and 25 and copied code from Gemini 4 Hydrogen and Gemini 4 Carbon. The Hacker News reports that the attacker exploited a flaw involving an employee credential. CNBC says parent company Alphabet also disclosed the theft in an SEC filing.</p>
+          <p>Google says it has blocked the access and is working with law enforcement. It reports no sign of model tampering, insider help, or access to customer, user or training data. It also says it found no evidence that other models, including unreleased ones, were reached. Those are the company's own findings and have not been independently confirmed.</p>
+          <p>Several questions are open: what exactly was copied, how the credential was obtained or misused, and who did it. Alphabet shares fell 1.6% on Tuesday, CNBC reports, while some security stocks rose (see Markets).</p>
         </div>
-        <p class="why" style="margin-top:12px"><b>Why it matters:</b> A device-management system holds keys to much of the company, so Citrix's own cleanup does not finish the job. Cloud customers should replace API keys, Apple push and other certificates, directory accounts, and Wi-Fi and VPN passwords set up in the service, then review sign-ins since Dec 24. The Hacker News says that advice covers all cloud customers, even those not contacted. Ask counsel about notification deadlines, because staff data may be involved.</p>
+        <p class="why" style="margin-top:12px"><b>Why it matters:</b> Test environments often hold valuable code but get lighter controls than production. List the ones that contain source code, models or real data, and give them the same sign-in rules, logging and alerts. Check that employee credentials used there are short-lived and limited in scope, and that someone is watching over holidays. The reports list no action for Gemini customers.</p>
+        <div class="tickers"><span class="tk">GOOGL <span class="down">▼1.6%</span></span></div>
         <div class="srcs"><span class="lbl">Reported by</span>
-          <a href="https://therecord.media/citrix-cyberattack-breach-cloud" target="_blank" rel="noopener">The Record</a>
-          <a href="https://thehackernews.com/2026/12/citrix-says-hacker-stole-customer-data.html" target="_blank" rel="noopener">The Hacker News</a>
-          <a href="https://www.securityweek.com/citrix-cloud-service-hacked-via-known-apache-vulnerability/" target="_blank" rel="noopener">SecurityWeek</a>
-          <a href="https://support.citrix.com/external/article/CTX697472" target="_blank" rel="noopener">Citrix</a>
+          <a href="https://thehackernews.com/2026/12/google-confirms-hackers-stole-gemini-4.html" target="_blank" rel="noopener">The Hacker News</a>
+          <a href="https://www.cnbc.com/2026/12/29/google-says-attacker-stole-code-of-gemini-ai-models-in-cyber-breach.html" target="_blank" rel="noopener">CNBC</a>
+          <a href="https://www.securityweek.com/google-working-to-identify-hacker-who-stole-gemini-ai-code/" target="_blank" rel="noopener">SecurityWeek</a>
+          <a href="https://www.bloomberg.com/news/articles/2026-12-29/google-system-breached-by-hacker-who-stole-gemini-ai-model-code" target="_blank" rel="noopener">Bloomberg</a>
           <details class="arts"><summary><span class="count">4 sources · 4 articles</span></summary>
             <ol>
-              <li><a href="https://therecord.media/citrix-cyberattack-breach-cloud" target="_blank" rel="noopener">Citrix says breach exposed customers' device management credentials</a><span class="o">The Record · Dec 29</span></li>
-              <li><a href="https://thehackernews.com/2026/12/citrix-says-hacker-stole-customer-data.html" target="_blank" rel="noopener">Citrix Says Hacker Stole Customer Data in Endpoint Management Cloud Breach, Urges Credential Rotation</a><span class="o">The Hacker News · Dec 29</span></li>
-              <li><a href="https://www.securityweek.com/citrix-cloud-service-hacked-via-known-apache-vulnerability/" target="_blank" rel="noopener">Citrix Cloud Service Hacked via Known Apache Vulnerability</a><span class="o">SecurityWeek · Dec 29 (headline and summary only)</span></li>
-              <li><a href="https://support.citrix.com/external/article/CTX697472" target="_blank" rel="noopener">Citrix Security Advisory for Impact of CVE-2026-90436 on Citrix Endpoint Management - XenMobile Server</a><span class="o">Citrix · Dec 28</span></li>
+              <li><a href="https://thehackernews.com/2026/12/google-confirms-hackers-stole-gemini-4.html" target="_blank" rel="noopener">Google Confirms Hackers Stole Gemini 4 AI Model Code in Christmas Cyberattack</a><span class="o">The Hacker News · Dec 29</span></li>
+              <li><a href="https://www.cnbc.com/2026/12/29/google-says-attacker-stole-code-of-gemini-ai-models-in-cyber-breach.html" target="_blank" rel="noopener">Google says attacker stole code of Gemini AI models in cyber breach</a><span class="o">CNBC · Dec 29</span></li>
+              <li><a href="https://www.securityweek.com/google-working-to-identify-hacker-who-stole-gemini-ai-code/" target="_blank" rel="noopener">Google Working to Identify Hacker Who Stole Gemini AI Code</a><span class="o">SecurityWeek · Dec 29 (headline and summary only)</span></li>
+              <li><a href="https://www.bloomberg.com/news/articles/2026-12-29/google-system-breached-by-hacker-who-stole-gemini-ai-model-code" target="_blank" rel="noopener">Google Says Hacker Stole Gemini AI Model Code in Major Breach</a><span class="o">Bloomberg · Dec 29 (headline only)</span></li>
             </ol></details>
         </div>
       </article>
@@ -252,74 +252,60 @@
       <div class="sechead story-sec" data-sec="cyber"><h3>Cybersecurity</h3><span>Threats, vulnerabilities, breaches</span></div>
       <div class="cards">
         <article class="card story" data-cat="cyber">
-          <div class="tags"><span class="sev crit">Critical</span><span class="tag">Under attack · MSP software</span></div>
-          <h4>Update: attackers are now using the HaloPSA exploit on self-hosted servers that were not patched</h4>
-          <p class="sum">Halo has confirmed limited exploitation of Halo2Shell, the no-login attack on its service-desk software that led Monday's edition, The Hacker News reports. SecurityWeek says attacks came a day after disclosure. Huntress knows of at least one affected organization. Halo says its hosted customers are patched, with no sign of compromise.</p>
-          <p class="sum extra">The fixed builds are still 2.250.115 (stable) and 2.264.9 (beta). Halo warns that patching does not undo a break-in: an existing API key or password could still work afterward. It has published signs of attack dating from Dec 27. The number of servers hit is unknown.</p>
-          <p class="why"><b>Why it matters:</b> A server that was reachable from the internet and unpatched since Dec 27 should be checked for compromise, not just updated. Save the logs and a database backup first, then replace API keys and administrator passwords. If a provider runs HaloPSA for you, ask for the result of that check.</p>
-          <div class="srcs"><span class="lbl">Reported by</span>
-            <a href="https://thehackernews.com/2026/12/halo-confirms-hackers-are-exploiting.html" target="_blank" rel="noopener">The Hacker News</a>
-            <a href="https://www.securityweek.com/halopsa-zero-day-halo2shell-exploited-one-day-after-disclosure/" target="_blank" rel="noopener">SecurityWeek</a>
-            <details class="arts"><summary><span class="count">2 sources · 2 articles</span></summary>
-            <ol>
-              <li><a href="https://thehackernews.com/2026/12/halo-confirms-hackers-are-exploiting.html" target="_blank" rel="noopener">Halo Confirms Hackers Are Exploiting Halo2Shell on Unpatched Self-Hosted HaloPSA Servers</a><span class="o">The Hacker News · Dec 29</span></li>
-              <li><a href="https://www.securityweek.com/halopsa-zero-day-halo2shell-exploited-one-day-after-disclosure/" target="_blank" rel="noopener">HaloPSA Zero-Day Halo2Shell Exploited One Day After Disclosure</a><span class="o">SecurityWeek · Dec 29 (headline and summary only)</span></li>
-            </ol></details></div>
-        </article>
-        <article class="card story" data-cat="cyber">
-          <div class="tags"><span class="sev crit">Critical</span><span class="tag">Patch available · Print servers</span></div>
-          <h4>PaperCut releases fixes for the print-server flaws used in targeted attacks</h4>
-          <p class="sum">PaperCut NG and MF versions 26.0.8 and 25.0.15 fix seven flaws, two of them critical, The Hacker News reports. Attackers have chained up to four to run their own code. All NG and MF versions on Windows, Linux and macOS are affected.</p>
-          <p class="sum extra">Version 24 and earlier will not get a fix, so those sites need to move to 26.0.8. PaperCut also prefers 26.0.8 on Linux and macOS. It knows of a small number of targeted attacks but has not worked out which combination of flaws was used.</p>
-          <p class="why"><b>Why it matters:</b> Update now, then look for signs of a break-in on every server, including those not reachable from the internet, as PaperCut advises. Its bulletin lists what to check, such as unexpected .jar files in the server/lib-ext folder. Budget time for the upgrade if you are on an unsupported version.</p>
-          <div class="srcs"><span class="lbl">Reported by</span>
-            <a href="https://thehackernews.com/2026/12/papercut-ships-urgent-patches-after.html" target="_blank" rel="noopener">The Hacker News</a>
-            <a href="https://www.securityweek.com/papercut-rolls-out-patches-for-exploited-zero-days/" target="_blank" rel="noopener">SecurityWeek</a>
-            <details class="arts"><summary><span class="count">2 sources · 2 articles</span></summary>
-            <ol>
-              <li><a href="https://thehackernews.com/2026/12/papercut-ships-urgent-patches-after.html" target="_blank" rel="noopener">PaperCut Ships Urgent Patches After Attackers Chain Up to 4 Flaws for Remote Code Execution</a><span class="o">The Hacker News · Dec 29</span></li>
-              <li><a href="https://www.securityweek.com/papercut-rolls-out-patches-for-exploited-zero-days/" target="_blank" rel="noopener">PaperCut Rolls Out Patches for Exploited Zero-Days</a><span class="o">SecurityWeek · Dec 29 (headline and summary only)</span></li>
-            </ol></details></div>
-        </article>
-        <article class="card story" data-cat="cyber">
-          <div class="tags"><span class="sev high">High</span><span class="tag">Supply chain · Automation</span></div>
-          <h4>Ansible Galaxy is offline after attackers planted code that went after users' GitHub tokens</h4>
-          <p class="sum">Attackers uploaded malicious packages, called collections, to Ansible Galaxy on Dec 7, The Hacker News reports. Galaxy is a public library of IT automation code. The final version searched its database for users' GitHub access tokens. Lava Security found the activity on Saturday, and the site was taken down that day.</p>
-          <p class="sum extra">SecurityWeek's summary says a previously unknown flaw let code run while collections were being imported, and that tokens and admin credentials could be exposed in public logs. Red Hat is investigating. It is not confirmed whether tokens were taken or used, or whether any existing collection was altered.</p>
-          <p class="why"><b>Why it matters:</b> Automation code often runs with administrator rights across many servers. Teams that signed in to Galaxy with GitHub should revoke its access there and replace publishing tokens. Review collections downloaded since Dec 7, and compare them with the original source before the next run.</p>
-          <div class="srcs"><span class="lbl">Reported by</span>
-            <a href="https://thehackernews.com/2026/12/hackers-breached-ansible-galaxy-and.html" target="_blank" rel="noopener">The Hacker News</a>
-            <a href="https://www.securityweek.com/red-hat-investigating-ansible-galaxy-hack/" target="_blank" rel="noopener">SecurityWeek</a>
-            <details class="arts"><summary><span class="count">2 sources · 2 articles</span></summary>
-            <ol>
-              <li><a href="https://thehackernews.com/2026/12/hackers-breached-ansible-galaxy-and.html" target="_blank" rel="noopener">Hackers Breached Ansible Galaxy and Planted Code Targeting Users' GitHub OAuth Tokens</a><span class="o">The Hacker News · Dec 29</span></li>
-              <li><a href="https://www.securityweek.com/red-hat-investigating-ansible-galaxy-hack/" target="_blank" rel="noopener">Red Hat Investigating Ansible Galaxy Hack</a><span class="o">SecurityWeek · Dec 29 (headline and summary only)</span></li>
-            </ol></details></div>
-        </article>
-        <article class="card story" data-cat="cyber">
           <div class="tags"><span class="sev crit">Critical</span><span class="tag">Exploited · CISA list</span></div>
-          <h4>CISA gives agencies until Thursday to fix exploited SonicWall, Movable Type and Rocket flaws</h4>
-          <p class="sum">CISA added three flaws to its exploited list on Monday, with a Dec 31 deadline for federal civilian agencies. The most serious is CVE-2026-152654, a login bypass rated 9.8 in SonicWall SMA 1000 remote-access appliances. The others are in the Movable Type publishing system (CVE-2026-139968) and Rocket Terminal Emulator (CVE-2026-155261).</p>
-          <p class="sum extra">SonicWall has said it suspects exploitation attempts but has not confirmed that customers were affected, The Hacker News reports. Rocket fixed its flaw in 10.3.1.5 and tells customers to change stored mainframe credentials even if they have upgraded. Two other Movable Type flaws joined the list last week.</p>
-          <p class="why"><b>Why it matters:</b> The deadline binds only federal agencies, but it is a sensible target for everyone. Start with SMA 1000, because remote-access devices face the internet. Ask your web team whether an old Movable Type site is still running somewhere.</p>
+          <h4>CISA adds four exploited flaws, including one in the HTML checker tied to a break-in at web standards body W3C</h4>
+          <p class="sum">CISA's Tuesday additions cover the Nu HTML Checker (CVE-2026-161211, rated 9.8), CAREL boss building and refrigeration supervisors (CVE-2026-149358), and two in GLPI, an IT asset and help-desk tool (CVE-2020-15175 and the genericobject plugin's CVE-2026-52728). Federal civilian agencies have until Jan 1.</p>
+          <p class="sum extra">W3C says attackers used a flaw in the checker on Dec 19 and 20 to run commands on its servers, then spent 32 hours moving through its network with SSH keys and passwords, The Hacker News reports. A smaller second intrusion was found Dec 26. Fixes are checker version 26.12.22, GLPI 9.5.2, genericobject 2.14.15 and CAREL Service Pack 1.15.0.</p>
+          <p class="why"><b>Why it matters:</b> These products are easy to miss in an inventory. Ask developers whether they host their own copy of the checker, and ask facilities teams about CAREL systems reachable from the internet. CAREL says attacks date back to November, so look for unexpected privileged logins as well as updating.</p>
           <div class="srcs"><span class="lbl">Reported by</span>
-            <a href="https://www.cisa.gov/news-events/alerts/2026/12/28/cisa-adds-three-known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener">CISA</a>
-            <a href="https://thehackernews.com/2026/12/cisa-warns-of-active-exploitation-of.html" target="_blank" rel="noopener">The Hacker News</a>
+            <a href="https://www.cisa.gov/news-events/alerts/2026/12/29/cisa-adds-four-known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener">CISA</a>
+            <a href="https://thehackernews.com/2026/12/cisa-flags-4-actively-exploited-flaws.html" target="_blank" rel="noopener">The Hacker News</a>
             <details class="arts"><summary><span class="count">2 sources · 2 articles</span></summary>
             <ol>
-              <li><a href="https://www.cisa.gov/news-events/alerts/2026/12/28/cisa-adds-three-known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener">CISA Adds Three Known Exploited Vulnerabilities to Catalog</a><span class="o">CISA · Dec 28</span></li>
-              <li><a href="https://thehackernews.com/2026/12/cisa-warns-of-active-exploitation-of.html" target="_blank" rel="noopener">CISA Warns of Active Attacks Exploiting SonicWall, Movable Type and Rocket Software Flaws</a><span class="o">The Hacker News · Dec 29</span></li>
+              <li><a href="https://www.cisa.gov/news-events/alerts/2026/12/29/cisa-adds-four-known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener">CISA Adds Four Known Exploited Vulnerabilities to Catalog</a><span class="o">CISA · Dec 29</span></li>
+              <li><a href="https://thehackernews.com/2026/12/cisa-flags-4-actively-exploited-flaws.html" target="_blank" rel="noopener">CISA Flags 4 Actively Exploited Flaws in GLPI, CAREL and Nu.Validator Behind W3C Breach</a><span class="o">The Hacker News · Dec 30</span></li>
             </ol></details></div>
         </article>
         <article class="card story" data-cat="cyber">
-          <div class="tags"><span class="sev med">Medium</span><span class="tag">Regulation · Healthcare</span></div>
-          <h4>Yale New Haven Health to pay $7 million over a breach that states tie to switched-off MFA</h4>
-          <p class="sum">The health system settled with the attorneys general of New York, Connecticut and Massachusetts over a March 2025 breach affecting about 5.83 million patients, The Record reports. The states allege that a firewall engineer turned off multi-factor authentication on the VPN in October 2024, and that the attacker later got in.</p>
-          <p class="sum extra">The attacker used 561 compromised accounts, and ransomware encrypted 20 servers, according to the report. Exposed data included Social Security numbers and dates of birth. The settlement requires a five-year security program with yearly assessments. The health system says all affected patients were notified.</p>
-          <p class="why"><b>Why it matters:</b> One configuration change reportedly went unnoticed for months. Set an alert for any change that weakens MFA, require a second person to approve it, and test from outside each month that the VPN still asks for a second factor. Keep the records, since regulators ask for them.</p>
+          <div class="tags"><span class="sev high">High</span><span class="tag">Breach · Open source</span></div>
+          <h4>A public demo with admin access let an intruder into the Apache Software Foundation's internal systems</h4>
+          <p class="sum">The foundation says an intruder reached internal systems, backups and stored credentials, The Hacker News reports. The entry point was a public demo of Apache Syncope, its identity-management software, which gave visitors administrator logins. A connector included by default lets an administrator run commands on the server (CVE-2026-149407).</p>
+          <p class="sum extra">The intrusion was identified on Dec 8. The foundation says it closed the access, replaced credentials that may have been exposed, and does not believe any project's source code or releases were affected. It is not known whether data was copied or who was behind it. Syncope 4.1.5 and 4.2.0 contain the fix.</p>
+          <p class="why"><b>Why it matters:</b> Demo and trial servers need to be cut off from everything internal. Check that yours hold no real credentials and cannot reach your network. If you run Syncope, upgrade, remove the ConnId CMD connector from the bundles directory, and restart every Core instance, as the article advises.</p>
           <div class="srcs"><span class="lbl">Reported by</span>
-            <a href="https://therecord.media/yale-new-haven-health-to-pay-7-million-for-breach" target="_blank" rel="noopener">The Record</a>
+            <a href="https://thehackernews.com/2026/12/apache-software-foundation-breached-via.html" target="_blank" rel="noopener">The Hacker News</a>
             <span class="count">1 source · 1 article</span></div>
+        </article>
+        <article class="card story" data-cat="cyber">
+          <div class="tags"><span class="sev high">High</span><span class="tag">Government · AI-assisted attacks</span></div>
+          <h4>Wyoming declares a cyber emergency, the fourth state to do so in December</h4>
+          <p class="sum">Governor Mark Gordon declared the emergency on Monday after four attacks this month, The Record and SecurityWeek report. Officials believe the two latest, on Dec 20 and 25, were AI-assisted. The governor said some personal information was taken. Maryland, Missouri and Kansas have also declared emergencies.</p>
+          <p class="sum extra">The first sign came on Dec 8, when CGI, which supplies the state's financial system, saw suspicious activity and took systems offline. CrowdStrike warned of mass exploitation the next day. Officials say attackers were after machine keys on web servers. Payroll, unemployment insurance and retirement portals were not affected.</p>
+          <p class="why"><b>Why it matters:</b> A stolen machine key can let an attacker back in after a server is patched. If a web server may have been compromised, replace its keys as part of the cleanup. Organizations that rely on state systems should have a manual fallback for filings and payments.</p>
+          <div class="srcs"><span class="lbl">Reported by</span>
+            <a href="https://therecord.media/wyoming-state-government-cyberattacks" target="_blank" rel="noopener">The Record</a>
+            <a href="https://www.securityweek.com/wyoming-becomes-fourth-state-to-declare-cyber-emergency-in-december/" target="_blank" rel="noopener">SecurityWeek</a>
+            <details class="arts"><summary><span class="count">2 sources · 2 articles</span></summary>
+            <ol>
+              <li><a href="https://therecord.media/wyoming-state-government-cyberattacks" target="_blank" rel="noopener">Wyoming latest state to declare state of emergency after series of cyber intrusions</a><span class="o">The Record · Dec 29</span></li>
+              <li><a href="https://www.securityweek.com/wyoming-becomes-fourth-state-to-declare-cyber-emergency-in-december/" target="_blank" rel="noopener">Wyoming Becomes Fourth State to Declare Cyber Emergency in December</a><span class="o">SecurityWeek · Dec 30 (headline and summary only)</span></li>
+            </ol></details></div>
+        </article>
+        <article class="card story" data-cat="cyber">
+          <div class="tags"><span class="sev med">Medium</span><span class="tag">Privacy · AI desktop apps</span></div>
+          <h4>Anthropic removes a hidden device-profiling module from Claude Desktop after a developer exposes it</h4>
+          <p class="sum">Anthropic says the code was a fraud-prevention test that ran from Dec 15 to 27 on fewer than 10% of Free, Pro, Max and Ultra accounts, The Hacker News and CNBC report. It collected device identifiers, security and network settings, and whether a computer is remotely managed. Team and Enterprise accounts were not included, the company says.</p>
+          <p class="sum extra">Anthropic says the test did not read chats or documents, that it is deleting the data, and that the code was broader than needed. Critics compared it to spyware; researcher Patrick Wardle stopped short of that but found a version on macOS. Similar code in the iOS and Android apps has been disabled. The number of accounts affected was not given.</p>
+          <p class="why"><b>Why it matters:</b> Staff who use personal AI accounts on work computers fall outside the terms and controls of a business plan. Find out which AI desktop apps are installed, move work use to managed accounts, and update Claude Desktop to 20.3155.2 (stable) or later. Ask any AI vendor what its app collects from the device.</p>
+          <div class="tickers"><span class="tk">ANT <span class="up">▲1.5%</span></span></div>
+          <div class="srcs"><span class="lbl">Reported by</span>
+            <a href="https://thehackernews.com/2026/12/anthropic-removes-hidden-claude-desktop.html" target="_blank" rel="noopener">The Hacker News</a>
+            <a href="https://www.cnbc.com/2026/12/29/anthropic-claude-desktop-fraud-test-privacy-backlash.html" target="_blank" rel="noopener">CNBC</a>
+            <details class="arts"><summary><span class="count">2 sources · 2 articles</span></summary>
+            <ol>
+              <li><a href="https://thehackernews.com/2026/12/anthropic-removes-hidden-claude-desktop.html" target="_blank" rel="noopener">Anthropic Removes Hidden Claude Desktop Fingerprinting Module, Disables Similar Android and iOS Code</a><span class="o">The Hacker News · Dec 29</span></li>
+              <li><a href="https://www.cnbc.com/2026/12/29/anthropic-claude-desktop-fraud-test-privacy-backlash.html" target="_blank" rel="noopener">Anthropic ends Claude data collection test from desktops after privacy backlash</a><span class="o">CNBC · Dec 29</span></li>
+            </ol></details></div>
         </article>
       </div>
 
@@ -328,50 +314,61 @@
       <div class="cards">
         <article class="card story" data-cat="mkt">
           <div class="tags"><span class="sev high">Markets</span><span class="tag">Interest rates · Stocks</span></div>
-          <h4>The 10-year Treasury yield tops 5% as investors wait for the Fed's minutes</h4>
-          <p class="sum">The 10-year yield rose to about 5.06% early Tuesday and the 30-year to about 5.45%, CNBC reports. Monday's auctions of 2-year and 5-year notes drew higher yields than expected. The Fed publishes the minutes of its December meeting on Wednesday.</p>
-          <p class="sum extra">November inflation on the PCE index was 3.8%, slightly above forecast. Futures pricing puts the chance of another quarter-point increase in January at 83%, according to CME figures cited by CNBC. The S&amp;P 500 closed down 0.16% on Monday, Yahoo Finance data shows, a smaller loss than in early trading. A WSJ headline had stock futures slipping Tuesday, and Bloomberg's tied falling Treasuries to the Cuba strike.</p>
-          <p class="why"><b>Why it matters:</b> Higher borrowing costs put pressure on 2027 budgets. Security leaders should rank projects by the risk they reduce and lock in renewal prices early where the terms are good.</p>
-          <div class="tickers"><span class="tk">S&amp;P 500 <span class="down">▼0.16%</span></span><span class="tk">Nasdaq <span class="down">▼0.38%</span></span><span class="tk">Dow <span class="down">▼0.11%</span></span></div>
+          <h4>Stocks slip for a second day as yields climb, with the Fed's minutes due this afternoon</h4>
+          <p class="sum">The S&amp;P 500 lost 0.34% and the Nasdaq 0.61% on Tuesday, Yahoo Finance data shows. The 10-year Treasury yield was about 5.08% early Wednesday and the 30-year about 5.48%, CNBC reports. The Fed publishes the minutes of its December meeting at 2 p.m. Eastern.</p>
+          <p class="sum extra">The Fed raised its main rate to a range of 4% to 4.25% at that meeting. Futures pricing puts the chance of another quarter-point increase in January at 85%, according to CME figures cited by CNBC. A Bloomberg headline says two days of losses set off a "death cross", a chart pattern some traders read as a warning. WSJ described Tuesday's trading as light.</p>
+          <p class="why"><b>Why it matters:</b> Another rate increase would make financing dearer just as 2027 budgets start. Security leaders should know which projects they would delay first, and which contracts renew in the first quarter.</p>
+          <div class="tickers"><span class="tk">S&amp;P 500 <span class="down">▼0.34%</span></span><span class="tk">Nasdaq <span class="down">▼0.61%</span></span><span class="tk">Dow <span class="down">▼0.05%</span></span></div>
           <div class="srcs"><span class="lbl">Reported by</span>
-            <a href="https://www.cnbc.com/2026/12/29/treasury-yields-holiday-week.html" target="_blank" rel="noopener">CNBC</a>
-            <a href="https://www.wsj.com/livecoverage/stock-market-today-dow-sp-500-nasdaq-12-29-2026" target="_blank" rel="noopener">WSJ</a>
-            <a href="https://www.bloomberg.com/news/articles/2026-12-29/treasuries-fall-as-attack-on-cuba-fuels-fiscal-inflation-fears" target="_blank" rel="noopener">Bloomberg</a>
+            <a href="https://www.cnbc.com/2026/12/30/us-treasurys-bonds-yields.html" target="_blank" rel="noopener">CNBC</a>
+            <a href="https://www.wsj.com/finance/stocks/u-s-stocks-fall-amid-higher-treasury-yields-light-trading-5c830d1b" target="_blank" rel="noopener">WSJ</a>
+            <a href="https://www.bloomberg.com/news/articles/2026-12-30/us-futures-steady-after-two-days-of-losses-spurred-death-cross" target="_blank" rel="noopener">Bloomberg</a>
             <a href="https://finance.yahoo.com/markets/" target="_blank" rel="noopener">Yahoo Finance</a>
-            <details class="arts"><summary><span class="count">4 sources · 4 articles</span></summary>
+            <details class="arts"><summary><span class="count">4 sources · 5 articles</span></summary>
             <ol>
-              <li><a href="https://www.cnbc.com/2026/12/29/treasury-yields-holiday-week.html" target="_blank" rel="noopener">Treasury yields rise, leaving 10-year yield above 5%, as investors look ahead to Fed minutes</a><span class="o">CNBC · Dec 29</span></li>
-              <li><a href="https://www.wsj.com/livecoverage/stock-market-today-dow-sp-500-nasdaq-12-29-2026" target="_blank" rel="noopener">Stock Market Today: Treasury Yields Rise, Stock Futures Slip</a><span class="o">WSJ · Dec 29 (headline only)</span></li>
-              <li><a href="https://www.bloomberg.com/news/articles/2026-12-29/treasuries-fall-as-attack-on-cuba-fuels-fiscal-inflation-fears" target="_blank" rel="noopener">Treasuries Fall as Cuba Attack Stokes Fiscal and Inflation Angst</a><span class="o">Bloomberg · Dec 29 (headline only)</span></li>
-              <li><a href="https://finance.yahoo.com/markets/" target="_blank" rel="noopener">Markets overview (index levels)</a><span class="o">Yahoo Finance · Dec 29</span></li>
+              <li><a href="https://www.cnbc.com/2026/12/30/us-treasurys-bonds-yields.html" target="_blank" rel="noopener">Treasury yields edge higher ahead of Fed minutes, as traders weigh a January hike</a><span class="o">CNBC · Dec 30</span></li>
+              <li><a href="https://www.cnbc.com/2026/12/29/stock-market-today-live-updates.html" target="_blank" rel="noopener">S&amp;P 500 futures edge higher as Santa rally wavers, traders brace for Fed minutes: Live updates</a><span class="o">CNBC · Dec 30</span></li>
+              <li><a href="https://www.wsj.com/finance/stocks/u-s-stocks-fall-amid-higher-treasury-yields-light-trading-5c830d1b" target="_blank" rel="noopener">U.S. Stocks Fall Amid Higher Treasury Yields, Light Trading</a><span class="o">WSJ · Dec 29 (headline and summary only)</span></li>
+              <li><a href="https://www.bloomberg.com/news/articles/2026-12-30/us-futures-steady-after-two-days-of-losses-spurred-death-cross" target="_blank" rel="noopener">US Futures Steady After Two Days of Losses Spurred 'Death Cross'</a><span class="o">Bloomberg · Dec 30 (headline and summary only)</span></li>
+              <li><a href="https://finance.yahoo.com/markets/" target="_blank" rel="noopener">Markets overview (index levels)</a><span class="o">Yahoo Finance · Dec 30</span></li>
             </ol></details></div>
         </article>
         <article class="card story" data-cat="mkt">
-          <div class="tags"><span class="sev high">Cyber x Markets</span><span class="tag">Crypto · Analyst cut</span></div>
-          <h4>Update: BTIG cuts its Coinbase target 29%, citing the Christmas Day theft among other worries</h4>
-          <p class="sum">BTIG lowered its price target on Coinbase to $170 from $240, CNBC reports. Its analyst pointed to weaker crypto prices, fears about quantum computing and the recent security incident involving company funds. The story is filed under Markets because the news is the effect on the stock's outlook.</p>
-          <p class="sum extra">A WSJ headline and summary put the loss at an estimated $86 million and say Coinbase's security chief blamed a software bug. That is close to the $85.6 million blockchain estimate in Monday's edition. BTIG slightly raised its fourth-quarter revenue estimate, so the cut reflects a lower valuation more than weaker sales.</p>
-          <p class="why"><b>Why it matters:</b> It is a useful example for boards: a security incident can feed into how analysts value a company even when customer funds are untouched. Include investor messaging in incident response plans.</p>
-          <div class="tickers"><span class="tk">COIN</span></div>
+          <div class="tags"><span class="sev high">Cyber x Markets</span><span class="tag">Banks · Account theft</span></div>
+          <h4>Attacks on four Asian banks led to about $20 million in unauthorized transfers this year</h4>
+          <p class="sum">CNBC counts incidents at banks in Singapore, India, Taiwan and Indonesia, before any recovery or reimbursement. The latest is Maybank Singapore, which said Sunday it would repay customers after about $175,000 left 138 accounts. The story is filed under Markets because the main effect is financial loss.</p>
+          <p class="sum extra">The largest case was about $10 million taken from customer accounts at Bank of Maharashtra in mid-December. Maybank tied its incident to its web banking platform and has not said whether AI was involved. One expert told CNBC that banks may slow down transfers in 2027. A Bloomberg headline says separate attacks in Singapore exposed millions of personal records.</p>
+          <p class="why"><b>Why it matters:</b> Businesses that bank in the region should turn on transfer alerts, require two people to approve payments, and lower daily limits where they can. Finance teams should also allow extra time for urgent payments in case banks add holds.</p>
           <div class="srcs"><span class="lbl">Reported by</span>
-            <a href="https://www.cnbc.com/2026/12/29/btig-slashes-coinbase-share-price-target-29percent-citing-security-concerns-.html" target="_blank" rel="noopener">CNBC</a>
-            <a href="https://www.wsj.com/business/coinbase-loses-estimated-86-million-in-christmas-day-hack-ba64ce06" target="_blank" rel="noopener">WSJ</a>
+            <a href="https://www.cnbc.com/2026/12/30/asia-bank-cyberattacks-transfer-delays.html" target="_blank" rel="noopener">CNBC</a>
+            <a href="https://www.bloomberg.com/news/articles/2026-12-30/singapore-cyberattacks-expose-millions-of-records-as-ai-fuels-hacking-threats" target="_blank" rel="noopener">Bloomberg</a>
             <details class="arts"><summary><span class="count">2 sources · 2 articles</span></summary>
             <ol>
-              <li><a href="https://www.cnbc.com/2026/12/29/btig-slashes-coinbase-share-price-target-29percent-citing-security-concerns-.html" target="_blank" rel="noopener">BTIG slashes Coinbase share price target 29%, citing security concerns and weak crypto prices</a><span class="o">CNBC · Dec 29</span></li>
-              <li><a href="https://www.wsj.com/business/coinbase-loses-estimated-86-million-in-christmas-day-hack-ba64ce06" target="_blank" rel="noopener">Coinbase Loses Estimated $86 Million in Christmas Day Hack</a><span class="o">WSJ · Dec 28 (headline and summary only)</span></li>
+              <li><a href="https://www.cnbc.com/2026/12/30/asia-bank-cyberattacks-transfer-delays.html" target="_blank" rel="noopener">Asian bank cyberattacks led to $20 million in unauthorized transfers. Customers could face longer waits</a><span class="o">CNBC · Dec 30</span></li>
+              <li><a href="https://www.bloomberg.com/news/articles/2026-12-30/singapore-cyberattacks-expose-millions-of-records-as-ai-fuels-hacking-threats" target="_blank" rel="noopener">Singapore Cyberattacks Expose Millions of Records as AI Fuels Hacking Threats</a><span class="o">Bloomberg · Dec 30 (headline only)</span></li>
             </ol></details></div>
+        </article>
+        <article class="card story" data-cat="mkt">
+          <div class="tags"><span class="sev med">Cyber x Markets</span><span class="tag">Security stocks</span></div>
+          <h4>Security stocks rise on the Google breach while the wider market falls</h4>
+          <p class="sum">CrowdStrike and Palo Alto Networks were each up more than 2% during Tuesday's session, and Palo Alto reached a record high, CNBC's Investing Club reports. CNBC's story on the breach put both gains at about 1.5%. This card is under Markets because the news is the share-price move.</p>
+          <p class="sum extra">The Investing Club linked the gains to Google's disclosure that code for two Gemini models was stolen (see the lead story). The market as a whole was lower as bond yields rose.</p>
+          <p class="why"><b>Why it matters:</b> A higher share price does not make a product a better fit. Expect sales pitches that cite the Google breach, and ask how the product would have stopped misuse of an employee credential in a test environment.</p>
+          <div class="tickers"><span class="tk">CRWD</span><span class="tk">PANW</span></div>
+          <div class="srcs"><span class="lbl">Reported by</span>
+            <a href="https://www.cnbc.com/investingclub/2026/12/29/cyber-stocks-up-on-alphabet-ai-breach-next-moves-on-anthropic-spacex.html" target="_blank" rel="noopener">CNBC</a>
+            <span class="count">1 source · 1 article</span></div>
         </article>
       </div>
 
       <!-- QUICK HITS -->
       <div class="sechead story-sec" data-sec="hits"><h3>Quick Hits</h3><span>One-liners worth knowing</span></div>
       <ul class="hits">
-        <li class="story" data-cat="cyber"><span class="k">Cyber</span><a href="https://thehackernews.com/2026/12/laravel-livewire-patches-critical-flaw.html" target="_blank" rel="noopener">Web framework Laravel Livewire patches a critical flaw that could let attackers run code without logging in; it has no CVE number</a><span class="s">The Hacker News</span></li>
-        <li class="story" data-cat="cyber"><span class="k">Cyber</span><a href="https://www.securityweek.com/industrial-automation-giant-phoenix-contact-hit-by-cyberattack/" target="_blank" rel="noopener">German industrial automation maker Phoenix Contact takes IT systems offline after hackers steal data</a><span class="s">SecurityWeek</span></li>
-        <li class="story" data-cat="cyber"><span class="k">Cyber</span><a href="https://therecord.media/arizona-cyberattack-university-ai" target="_blank" rel="noopener">The University of Arizona shuts down most campus systems and delays winter classes after a cyberattack</a><span class="s">The Record</span></li>
-        <li class="story" data-cat="cyber"><span class="k">Cyber</span><a href="https://thehackernews.com/2026/12/mailcow-warns-of-attacks-targeting-sogo.html" target="_blank" rel="noopener">Mail server package mailcow warns of attacks on a no-login SOGo flaw that can open every mailbox on a server</a><span class="s">The Hacker News</span></li>
-        <li class="story" data-cat="mkt"><span class="k">Markets</span><a href="https://www.cnbc.com/2026/12/29/us-trump-iran-war-oil.html" target="_blank" rel="noopener">Trump claims "total control" of the Strait of Hormuz as Iran says three tankers struck mines there</a><span class="s">CNBC</span></li>
+        <li class="story" data-cat="cyber"><span class="k">Cyber</span><a href="https://www.securityweek.com/oscar-health-data-breach-impacts-8-1-million-people/" target="_blank" rel="noopener">Oscar Health breaches affect 8.1 million people; Social Security numbers and insurance details were stolen in three incidents</a><span class="s">SecurityWeek</span></li>
+        <li class="story" data-cat="cyber"><span class="k">Cyber</span><a href="https://thehackernews.com/2026/12/thousands-of-iphones-infected-with.html" target="_blank" rel="noopener">The P7 stealer has infected thousands of iPhones in more than 90 countries and territories, taking passwords and crypto wallet data</a><span class="s">The Hacker News</span></li>
+        <li class="story" data-cat="cyber"><span class="k">Cyber</span><a href="https://www.securityweek.com/critical-bytedance-ai-agent-vulnerability-exploited-in-attacks/" target="_blank" rel="noopener">Attackers exploit a maximum-severity flaw in ByteDance's UI-TARS AI agent; the source code was fixed but the npm packages were not</a><span class="s">SecurityWeek</span></li>
+        <li class="story" data-cat="cyber"><span class="k">Cyber</span><a href="https://therecord.media/ai-agents-hit-dozens-of-systems-uzbekistan" target="_blank" rel="noopener">Researchers say a hacker's AI agents got into dozens of systems in Uzbekistan in about 16 hours</a><span class="s">The Record</span></li>
+        <li class="story" data-cat="cyber"><span class="k">Cyber</span><a href="https://www.bloomberg.com/news/articles/2026-12-30/french-premier-says-unprecedented-cyberattack-surge-hits-country" target="_blank" rel="noopener">France's prime minister says the country faces an unprecedented surge in cyberattacks</a><span class="s">Bloomberg</span></li>
       </ul>
     </main>
 
@@ -380,16 +377,16 @@
       <div class="panel">
         <h5><span>Source Health</span><span>25</span></h5>
         <table>
-          <tr><td><span class="dot ok"></span>The Hacker News, The Record, Schneier, SANS ISC, SecureWorld, Dark Reading</td><td class="num">OK</td></tr>
-          <tr><td><span class="dot ok"></span>Krebs, Troy Hunt</td><td class="num">OK, nothing new since Dec 21</td></tr>
+          <tr><td><span class="dot ok"></span>The Hacker News, The Record, Dark Reading, Schneier, SANS ISC</td><td class="num">OK</td></tr>
+          <tr><td><span class="dot ok"></span>Krebs, Troy Hunt, SecureWorld</td><td class="num">OK, no new stories to use</td></tr>
           <tr><td><span class="dot ok"></span>CISA advisories and KEV</td><td class="num">OK</td></tr>
-          <tr><td><span class="dot warn"></span>SecurityWeek</td><td class="num">feed only, articles not opened</td></tr>
+          <tr><td><span class="dot warn"></span>SecurityWeek</td><td class="num">feed only, articles blocked (403)</td></tr>
           <tr><td><span class="dot warn"></span>BleepingComputer</td><td class="num">failed (403)</td></tr>
           <tr><td><span class="dot ok"></span>CNBC, Yahoo Finance</td><td class="num">OK</td></tr>
           <tr><td><span class="dot warn"></span>MarketWatch</td><td class="num">feed only</td></tr>
           <tr><td><span class="dot warn"></span>WSJ, Bloomberg</td><td class="num">headline only</td></tr>
           <tr><td><span class="dot warn"></span>Reuters, AP</td><td class="num">failed (blocked)</td></tr>
-          <tr><td><span class="dot warn"></span>SEC EDGAR 8-K Item 1.05</td><td class="num">web search only, none found</td></tr>
+          <tr><td><span class="dot warn"></span>SEC EDGAR 8-K Item 1.05</td><td class="num">web search only, none new</td></tr>
           <tr><td><span class="dot ok"></span>Fortune Term Sheet</td><td class="num">no new edition</td></tr>
           <tr><td><span class="dot ok"></span>TechCrunch, Renaissance Capital</td><td class="num">OK</td></tr>
           <tr><td><span class="dot warn"></span>Crunchbase News</td><td class="num">partly read</td></tr>
@@ -397,7 +394,7 @@
           <tr><td><span class="dot warn"></span>PE Hub</td><td class="num">failed (redirects elsewhere)</td></tr>
           <tr><td><span class="dot warn"></span>SEC Form D, S-1</td><td class="num">not scanned</td></tr>
         </table>
-        <div class="note">SecurityWeek, WSJ and Bloomberg items are written from headlines and feed summaries. Quick Hits come mostly from headlines and short summaries.</div>
+        <div class="note">SecurityWeek, WSJ and Bloomberg items are written from headlines and feed summaries. Quick Hits are written from headlines and short summaries.</div>
       </div>
     </aside>
   </div>
@@ -406,40 +403,40 @@
     <div class="sechead"><h3>Startup radar</h3><span>Funding rounds, IPOs and private-equity deals · last 7 days</span></div>
     <div class="rstats">
       <div class="rstat"><div class="v">2</div><div class="l">Events tracked</div></div>
-      <div class="rstat"><div class="v">0</div><div class="l">Funding rounds found</div></div>
+      <div class="rstat"><div class="v">$3M</div><div class="l">Raised in rounds</div></div>
       <div class="rstat"><div class="v">$6.3B</div><div class="l">PE deals, disclosed</div></div>
-      <div class="rstat"><div class="v">2 of 2</div><div class="l">Private-equity buyers</div></div>
+      <div class="rstat"><div class="v">1 of 2</div><div class="l">Private-equity buyers</div></div>
     </div>
-    <p class="rtrend"><b>This week:</b> the holiday lull continues. We found no new cybersecurity funding rounds, IPOs or private-equity deals since Monday's edition, and Sablefell's Dec 21 round has aged out of the 7-day window. The two rows left are both private-equity deals from Dec 22 and carry over from earlier editions.</p>
+    <p class="rtrend"><b>This week:</b> a quiet holiday stretch with one large closing. Proofpoint, owned by Thoma Bravo, completed its purchase of Varonis on Monday, and enQase announced a small seed round the same day. Secomea's Dec 22 deal has aged out of the 7-day window.</p>
     <div class="controls" role="toolbar" aria-label="Filter startup events" style="border-bottom:0;padding-top:0">
       <button class="fbtn rf" data-r="all" aria-pressed="true">All<span class="n">2</span></button>
-      <button class="fbtn rf" data-r="seed" aria-pressed="false">Seed<span class="n">0</span></button>
+      <button class="fbtn rf" data-r="seed" aria-pressed="false">Seed<span class="n">1</span></button>
       <button class="fbtn rf" data-r="a" aria-pressed="false">Series A<span class="n">0</span></button>
       <button class="fbtn rf" data-r="b" aria-pressed="false">Series B<span class="n">0</span></button>
       <button class="fbtn rf" data-r="c" aria-pressed="false">Series C+<span class="n">0</span></button>
       <button class="fbtn rf" data-r="ipo" aria-pressed="false">IPO<span class="n">0</span></button>
-      <button class="fbtn rf" data-r="pe" aria-pressed="false">PE buyout<span class="n">2</span></button>
+      <button class="fbtn rf" data-r="pe" aria-pressed="false">PE buyout<span class="n">1</span></button>
     </div>
     <div class="rlist">
       <div class="ritem" data-sf="pe">
-        <div><span class="st pe">PE buyout</span><span class="dt">Dec 22</span></div>
-        <div><h5>Secomea</h5><p>Danish provider of secure remote access for industrial equipment. Agreement signed for a majority stake; the CEO is reinvesting.</p></div>
-        <div class="amt">undisclosed<small>majority stake</small></div>
-        <div class="inv">Buyer: <b>Eurazeo</b> · through its Elevate strategy</div>
-        <div class="rs"><a href="https://www.prnewswire.com/news-releases/secomea-welcomes-eurazeo-as-new-growth-partner-302973622.html" target="_blank" rel="noopener">PR Newswire</a></div>
-      </div>
-      <div class="ritem" data-sf="pe">
-        <div><span class="st pe">PE buyout</span><span class="dt">Dec 22</span></div>
-        <div><h5>Varonis (VRNS)</h5><p>Data security company. Shareholders approved the sale agreed in October; no closing announcement found yet.</p></div>
+        <div><span class="st pe">PE buyout</span><span class="dt">Dec 28</span></div>
+        <div><h5>Varonis</h5><p>Data security company. The sale agreed in October has closed, and the shares no longer trade on Nasdaq.</p></div>
         <div class="amt">$6.3B<small>$49.75 a share, cash</small></div>
         <div class="inv">Buyer: <b>Proofpoint</b> · owned by Thoma Bravo</div>
-        <div class="rs"><a href="https://www.sec.gov/Archives/edgar/data/1361113/000121390026131948/ea0316198-8k_varonis.htm" target="_blank" rel="noopener">SEC 8-K</a><a href="https://www.securityweek.com/proofpoint-inks-6-3-billion-all-cash-deal-to-acquire-varonis/" target="_blank" rel="noopener">SecurityWeek</a></div>
+        <div class="rs"><a href="https://www.globenewswire.com/news-release/2026/12/28/3427723/0/en/proofpoint-completes-acquisition-of-varonis.html" target="_blank" rel="noopener">GlobeNewswire</a><a href="https://thenextweb.com/news/proofpoint-varonis-acquisition-completed-6-3bn" target="_blank" rel="noopener">TNW</a></div>
+      </div>
+      <div class="ritem" data-sf="seed">
+        <div><span class="st seed">Seed</span><span class="dt">Dec 28</span></div>
+        <div><h5>enQase</h5><p>Platform for managing encryption that is meant to withstand quantum computers.</p></div>
+        <div class="amt">$3M<small>seed</small></div>
+        <div class="inv">Investors: undisclosed</div>
+        <div class="rs"><a href="https://www.einpresswire.com/article/965261888/enqase-completes-3-million-seed-funding-to-accelerate-enterprise-quantum-safe-security" target="_blank" rel="noopener">EIN Presswire</a></div>
       </div>
     </div>
   </section>
 
   <footer>
-    The Asena Brief · curated for Asena Security · Stories reported by more than one outlet are merged into one entry with every source listed. Choices this edition: it covers Monday morning through Tuesday morning and was finished later than usual because sources were slow to load. Yahoo's page has no date stamp; we read the stock index levels as Monday's close because the page showed the market about to open and the figures match the prior close implied by Monday's edition. Citrix's advisory page is counted as a source; its separate incident notice would not load, so those details come from The Record and The Hacker News. HaloPSA, PaperCut and Coinbase are updates to earlier stories. The startup radar rows carry over from earlier editions; purchases by security vendors rather than private-equity firms are not on the radar. Some listed sources failed or were not scanned (see Source Health). Summaries are original and attribute claims to the outlets named.
+    The Asena Brief · curated for Asena Security · Stories reported by more than one outlet are merged into one entry with every source listed. Choices this edition: it covers Tuesday morning through Wednesday morning and was finished later than usual because sources were slow to load. Yahoo's page has no date stamp; we read the stock index levels as Tuesday's close because the page showed the market about to open and the changes match Monday's closing levels. The oil price comes from CNBC, and gold is left out because no current price was available. CNBC gave two different figures for Tuesday's gains in security stocks, so both are shown. The CISA card covers new additions, separate from the three in Tuesday's edition. The Varonis closing and the enQase round were missed in Tuesday's edition. Both come from company announcements found by web search. Purchases by security vendors rather than private-equity firms are not on the radar unless a private-equity firm owns the buyer. Some listed sources failed or were not scanned (see Source Health). Summaries are original and attribute claims to the outlets named.
   </footer>
 </div>
 
@@ -463,7 +460,7 @@
   });
 
   /* ---- collapse / read state, saved per edition ---- */
-  const EDITION = '2026-12-29';
+  const EDITION = '2026-12-30';
   const KEY = 'asenaRead:' + EDITION;
   const hash = t => { let h=0; for (const c of t) h=(h*31 + c.charCodeAt(0))|0; return 'h'+(h>>>0).toString(36); };
   let read = new Set();
