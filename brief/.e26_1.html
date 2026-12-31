@@ -1,0 +1,66 @@
+<!-- MARKET TAPE -->
+<div class="tape"><div class="wrap">
+  <span><b>S&amp;P 500</b>7,331.44 <span class="down">▼0.84%</span></span>
+  <span><b>NASDAQ</b>24,729.82 <span class="down">▼0.83%</span></span>
+  <span><b>DOW</b>49,962.51 <span class="down">▼0.98%</span></span>
+  <span><b>RUSSELL 2000</b>2,645.17 <span class="down">▼1.53%</span></span>
+  <span><b>VIX</b>17.83 <span class="up">▲6.00%</span></span>
+  <span><b>WTI</b>80.88 <span class="up">▲5.9%</span></span>
+  <span><b>BITCOIN</b>50,869 <span class="up">▲4.33%</span></span>
+  <span class="stamp">Yahoo Finance, WTI from CNBC · before the open, Thu Dec 31 · stock indexes at Wed Dec 30 close</span>
+</div></div>
+
+<div class="wrap">
+  <!-- MASTHEAD -->
+  <header class="mast">
+    <div class="kicker">Asena Security · Daily Intelligence</div>
+    <h1 class="title">The Asena Brief</h1>
+    <div class="kicker">Cyber &nbsp;·&nbsp; Markets &nbsp;·&nbsp; Where they collide</div>
+    <div class="mastmeta">
+      <span><strong>Thursday, December 31, 2026</strong> · Edition #026</span>
+      <span><strong>26</strong> articles from <strong>8</strong> sources, merged into <strong>14</strong> stories</span>
+      <span>Next edition: weekdays · 6:00 AM PT</span>
+    </div>
+  </header>
+
+  <!-- CONTROLS -->
+  <div class="controls" role="toolbar" aria-label="Filter stories">
+    <button class="fbtn" data-f="all" aria-pressed="true">All<span class="n">14</span></button>
+    <button class="fbtn" data-f="cyber" aria-pressed="false">Cyber<span class="n">10</span></button>
+    <button class="fbtn" data-f="mkt" aria-pressed="false">Markets<span class="n">4</span></button>
+    <span class="spacer"></span>
+    <span class="readcount" id="readcount">0 read</span>
+    <button class="fbtn" id="hideread" aria-pressed="false">Hide read</button>
+    <button class="fbtn" id="resetread">Reset</button>
+    <span class="density">View:</span>
+    <button class="fbtn" id="dens" aria-pressed="false">Compact</button>
+  </div>
+
+  <div class="grid">
+    <main>
+
+      <!-- LEAD STORY -->
+      <article class="lead story" data-cat="cyber">
+        <div class="tags"><span class="sev xb">Lead story</span><span class="sev high">High</span><span class="tag">Encryption · Federal guidance</span></div>
+        <h2>US agencies cut the deadline for retiring common encryption after AI labs find weaknesses in the math</h2>
+        <p class="dek">P-256 and Ed25519, used widely to secure websites and logins, are now deprecated and will be disallowed for new use after 2027.</p>
+        <div class="body">
+          <p>The NSA, CISA, NIST and the offices of the National Cyber Director and the Director of National Intelligence issued the joint guidance on Wednesday. It says three groups need action now: the DSA signature algorithm, older Diffie-Hellman groups (such as IKE groups 22, 23 and 24), and pairing-based elliptic-curve cryptography, The Hacker News reports.</p>
+          <p>NIST also published a faster schedule. Elliptic curves smaller than 384 bits, including P-256 and Ed25519, are disallowed for new signatures and key exchange after Dec 31, 2027. RSA of 2048 bits or more, P-384 and P-521 remain acceptable through 2028 and are disallowed for new use from 2033. The replacements are the post-quantum standards ML-KEM, ML-DSA and SLH-DSA.</p>
+          <p>The agencies cite discoveries by US AI labs but do not name the labs or describe the findings. No attack on a working system has been made public. The Record reports that officials are most concerned about old DSA use in critical sectors, and that they did not say whether adversaries have reproduced the results. More guidance is expected within days.</p>
+        </div>
+        <p class="why" style="margin-top:12px"><b>Why it matters:</b> This is a planning deadline, not a reason to switch things off today. Start with a list of where DSA, old VPN key-exchange groups, P-256 and Ed25519 are used, including certificates, SSH keys, code signing and vendor products. Fix the first two now, or take those systems off the internet. Then ask key vendors for their post-quantum dates and add the work to 2027 budgets. The dates bind an organization only where a law, contract or framework adopts them.</p>
+        <div class="srcs"><span class="lbl">Reported by</span>
+          <a href="https://thehackernews.com/2026/12/nsa-cisa-urge-immediate-action-on-3.html" target="_blank" rel="noopener">The Hacker News</a>
+          <a href="https://therecord.media/nsa-cisa-dni-nist-specify-four-cryptologic-algorithms-for-upgrades" target="_blank" rel="noopener">The Record</a>
+          <a href="https://www.securityweek.com/us-government-names-crypto-algorithms-at-risk-from-ai-discoveries/" target="_blank" rel="noopener">SecurityWeek</a>
+          <a href="https://www.wsj.com/tech/ai/u-s-urges-faster-exit-from-older-encryption-after-ai-finds-flaws-2cd3f98c" target="_blank" rel="noopener">WSJ</a>
+          <details class="arts"><summary><span class="count">4 sources · 4 articles</span></summary>
+            <ol>
+              <li><a href="https://thehackernews.com/2026/12/nsa-cisa-urge-immediate-action-on-3.html" target="_blank" rel="noopener">NSA, CISA Urge Immediate Action on 3 Cryptographic Systems After AI Discoveries</a><span class="o">The Hacker News · Dec 31</span></li>
+              <li><a href="https://therecord.media/nsa-cisa-dni-nist-specify-four-cryptologic-algorithms-for-upgrades" target="_blank" rel="noopener">Intelligence and security agencies specify four cryptologic algorithms that need attention now</a><span class="o">The Record · Dec 30</span></li>
+              <li><a href="https://www.securityweek.com/us-government-names-crypto-algorithms-at-risk-from-ai-discoveries/" target="_blank" rel="noopener">US Government Names Crypto Algorithms at Risk From AI Discoveries</a><span class="o">SecurityWeek · Dec 31 (headline and summary only)</span></li>
+              <li><a href="https://www.wsj.com/tech/ai/u-s-urges-faster-exit-from-older-encryption-after-ai-finds-flaws-2cd3f98c" target="_blank" rel="noopener">U.S. Urges Faster Exit From Older Encryption After AI Finds Flaws</a><span class="o">WSJ · Dec 31 (headline and summary only)</span></li>
+            </ol></details>
+        </div>
+      </article>
