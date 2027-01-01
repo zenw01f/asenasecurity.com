@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@500;700;800&family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<title>The Asena Brief | Asena Security</title>
+<style>
+  :root{
+    --paper:#07090c; --card:#0a0e13; --ink:#e6edf5; --muted:#7d8a99; --rule:#16202c;
+    --term:#040507; --term-ink:#c9d4e0; --up:#38d27f; --down:#ff6b62;
+    --crit:#d8453f; --high:#d9822b; --med:#b89a1d; --info:#5b8def;
+    --x:#5b8def; --x-soft:#0d1626; --chip:#101822;
+    --serif:'Exo 2',system-ui,sans-serif;
+    --sans:'Rajdhani',system-ui,sans-serif;
+    --mono:'Share Tech Mono',ui-monospace,Menlo,monospace;
+  }
+  *{box-sizing:border-box}
+  .topbar{background:var(--term);border-bottom:1px solid var(--rule)}
+  .topbar .wrap{display:flex;align-items:center;justify-content:space-between;padding-top:10px;padding-bottom:10px}
+  .topbar img{height:30px;display:block}
+  .topbar a.back{font-family:var(--mono);font-size:13px;color:var(--muted);text-decoration:none}
+  .topbar a.back:hover{color:var(--ink)}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.5}
+  a{color:inherit}
+  .wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+
+  /* ---------- market tape (terminal) ---------- */
+  .tape{background:var(--term);color:var(--term-ink);font-family:var(--mono);font-size:12.5px;border-bottom:1px solid #000}
+  .tape .wrap{display:flex;gap:22px;overflow-x:auto;white-space:nowrap;padding-top:7px;padding-bottom:7px}
+  .tape b{color:#fff;font-weight:600;margin-right:6px}
+  .up{color:var(--up)} .down{color:var(--down)}
+  .tape .up{color:#38d27f} .tape .down{color:#ff6b62}
+  .tape .stamp{margin-left:auto;color:#7d8794}
+
+  .sample{background:#2a2410;color:#e8c96a;font-size:14px;text-align:center;padding:6px 12px;border-bottom:1px solid #4a3d16}
+
+  /* ---------- masthead (editorial) ---------- */
+  header.mast{border-bottom:3px double var(--ink);padding:26px 0 14px;text-align:center}
+  .kicker{font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+  h1.title{font-family:var(--serif);font-size:54px;line-height:1;margin:8px 0 6px;font-weight:800;letter-spacing:-.01em}
+  .mastmeta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:12.5px;color:var(--muted);border-top:1px solid var(--rule);margin-top:14px;padding-top:8px}
+  .mastmeta strong{color:var(--ink)}
+
+  /* ---------- controls ---------- */
+  .controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:14px 0;border-bottom:1px solid var(--rule)}
+  .fbtn{border:1px solid var(--rule);background:var(--card);color:var(--ink);padding:5px 12px;border-radius:999px;font-size:13px;cursor:pointer}
+  .fbtn[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+  .fbtn .n{font-family:var(--mono);opacity:.65;margin-left:4px}
+  .spacer{flex:1}
+  .density{font-size:12.5px;color:var(--muted)}
+
+  /* ---------- layout ---------- */
+  .grid{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:28px;padding:22px 0 50px}
+  @media (max-width:960px){ .grid{grid-template-columns:1fr} }
+
+  /* lead */
+  .lead{border-bottom:1px solid var(--rule);padding-bottom:22px;margin-bottom:22px}
+  .lead h2{font-family:var(--serif);font-size:34px;line-height:1.15;margin:8px 0 10px}
+  .lead .dek{font-family:var(--serif);font-size:18px;color:var(--muted);margin:0 0 12px}
+  .lead .body{columns:2;column-gap:28px;column-rule:1px solid var(--rule)}
+  @media (max-width:700px){ .lead .body{columns:1} .lead h2{font-size:27px} h1.title{font-size:40px} }
+
+  .sechead{display:flex;align-items:baseline;gap:10px;margin:26px 0 12px;border-top:2px solid var(--ink);padding-top:8px}
+  .sechead h3{font-family:var(--serif);font-size:21px;margin:0}
+  .sechead span{font-size:12.5px;color:var(--muted)}
+  .sechead.x{border-color:var(--x)} .sechead.x h3{color:var(--x)}
+
+  /* cards */
+  .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  @media (max-width:700px){ .cards{grid-template-columns:1fr} }
+  .card{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:16px 18px;display:flex;flex-direction:column;gap:8px}
+  .card.x{background:var(--x-soft);border-color:color-mix(in srgb,var(--x) 35%,var(--rule))}
+  .card h4{font-family:var(--serif);font-size:19px;line-height:1.25;margin:0}
+  .card p{margin:0}
+  .tags{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:11.5px;text-transform:uppercase;letter-spacing:.06em}
+  .tag{font-weight:600;color:var(--muted)}
+  .sev{color:#fff;padding:1px 7px;border-radius:4px;font-weight:700;letter-spacing:.04em}
+  .sev.crit{background:var(--crit)} .sev.high{background:var(--high)} .sev.med{background:var(--med)} .sev.info{background:var(--info)}
+  .sev.xb{background:var(--x)}
+  .why{font-size:13.5px;border-left:3px solid var(--x);padding-left:10px;color:var(--ink)}
+  .why b{color:var(--x)}
+  .tickers{display:flex;flex-wrap:wrap;gap:6px}
+  .tk{font-family:var(--mono);font-size:12px;background:var(--chip);padding:2px 7px;border-radius:4px}
+  .srcs{margin-top:auto;padding-top:8px;border-top:1px dashed var(--rule);font-size:12.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}
+  .srcs .lbl{font-weight:600;text-transform:uppercase;font-size:10.5px;letter-spacing:.08em}
+  .srcs a{text-decoration:none;border-bottom:1px solid var(--rule)}
+  .srcs a:hover{color:var(--ink);border-color:var(--ink)}
+  .count{font-family:var(--mono);font-size:11px;background:var(--chip);border-radius:4px;padding:1px 6px}
+  details.more summary{cursor:pointer;font-size:13px;color:var(--muted)}
+  details.more ul{margin:6px 0 0;padding-left:18px;font-size:13.5px}
+
+  /* quick hits */
+  .hits{list-style:none;margin:0;padding:0;background:var(--card);border:1px solid var(--rule);border-radius:10px}
+  .hits li{padding:10px 16px;border-bottom:1px solid var(--rule);display:flex;gap:10px;align-items:baseline}
+  .hits li:last-child{border-bottom:0}
+  .hits .k{font-family:var(--mono);font-size:11px;color:var(--muted);min-width:62px;text-transform:uppercase}
+  .hits a{text-decoration:none} .hits a:hover{text-decoration:underline}
+  .hits .s{margin-left:auto;font-size:12px;color:var(--muted);white-space:nowrap}
+
+  /* sidebar (terminal-dense) */
+  aside .panel{background:var(--card);border:1px solid var(--rule);border-radius:10px;margin-bottom:16px;overflow:hidden}
+  aside .panel h5{margin:0;padding:9px 14px;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;background:var(--term);color:var(--term-ink);font-family:var(--mono);display:flex;justify-content:space-between}
+  aside table{width:100%;border-collapse:collapse;font-size:12.5px}
+  aside td,aside th{padding:6px 14px;border-bottom:1px solid var(--rule);text-align:left}
+  aside th{font-size:10.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:600}
+  aside td.num{font-family:var(--mono);text-align:right}
+  aside tr:last-child td{border-bottom:0}
+  aside .note{font-size:12px;color:var(--muted);padding:8px 14px}
+  .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
+  .ok{background:var(--up)} .warn{background:var(--high)}
+
+  /* density: compact */
+  body.compact .card{padding:11px 13px;gap:5px}
+  body.compact .card h4{font-size:16px}
+  body.compact .card p.sum{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:13.5px}
+  body.compact .why{display:none}
+  body.compact .extra{display:none}
+  body.compact .cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+  @media (max-width:1100px){ body.compact .cards{grid-template-columns:repeat(2,minmax(0,1fr))} }
+  @media (max-width:700px){ body.compact .cards{grid-template-columns:1fr} }
+
+  /* collapse / read state */
+  .cbtn{margin-left:auto;border:1px solid var(--rule);background:transparent;color:var(--muted);font-size:11px;letter-spacing:.04em;text-transform:none;border-radius:6px;padding:2px 8px;cursor:pointer;font-family:var(--sans)}
+  .cbtn:hover{color:var(--ink);border-color:var(--ink)}
+  .story.collapsed{opacity:.6}
+  .story.collapsed > :not(.tags):not(h2):not(h4){display:none!important}
+  .story.collapsed h2,.story.collapsed h4{font-size:15px;font-family:var(--sans);font-weight:600;cursor:pointer}
+  .story.collapsed.card{padding:9px 14px;gap:4px}
+  .story.collapsed.lead{padding-bottom:12px;margin-bottom:12px}
+  .story.collapsed .sev{opacity:.7}
+  body.hide-read .story.collapsed{display:none!important}
+  .readcount{font-family:var(--mono);font-size:12px;color:var(--muted)}
+
+  /* per-article lists */
+  details.arts{width:100%}
+  details.arts summary{cursor:pointer;list-style:none;display:inline-block}
+  details.arts summary::-webkit-details-marker{display:none}
+  details.arts summary .count::after{content:" ▾"}
+  details.arts[open] summary .count::after{content:" ▴"}
+  details.arts ol{margin:8px 0 2px;padding-left:20px;font-size:13px;color:var(--ink)}
+  details.arts li{margin:3px 0}
+  details.arts li a{border-bottom:1px solid var(--rule);text-decoration:none}
+  details.arts li .o{color:var(--muted);font-size:11.5px;margin-left:4px}
+  .srcs a sup{font-family:var(--mono);font-size:9.5px;margin-left:1px}
+
+  /* startup radar */
+  .radar{border-top:3px double var(--ink);margin-top:10px;padding-top:6px}
+  .radar .sechead{border-top:0;margin-top:14px}
+  .rstats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:0 0 14px}
+  .rstat{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:10px 14px}
+  .rstat .v{font-family:var(--mono);font-size:22px;font-weight:600}
+  .rstat .l{font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+  .rtrend{font-size:13.5px;border-left:3px solid var(--info);padding-left:10px;margin:0 0 14px}
+  .rlist{background:var(--card);border:1px solid var(--rule);border-radius:10px;overflow:hidden}
+  .ritem{display:grid;grid-template-columns:104px minmax(0,1.5fr) 92px minmax(0,1.1fr) auto;gap:6px 14px;align-items:start;padding:12px 16px;border-bottom:1px solid var(--rule)}
+  .ritem:last-child{border-bottom:0}
+  .ritem h5{font-family:var(--serif);font-size:16.5px;margin:0 0 2px}
+  .ritem p{margin:0;font-size:13.5px;color:var(--ink)}
+  .ritem .amt{font-family:var(--mono);font-weight:600;font-size:14px;text-align:right}
+  .ritem .amt small{display:block;font-weight:400;font-size:11px;color:var(--muted);font-family:var(--sans)}
+  .ritem .inv{font-size:12.5px;color:var(--muted)}
+  .ritem .inv b{color:var(--ink);font-weight:600}
+  .ritem .rs{font-size:12px;color:var(--muted);text-align:right;white-space:nowrap}
+  .ritem .rs a{text-decoration:none;border-bottom:1px solid var(--rule);margin-left:6px}
+  .st{display:inline-block;color:#fff;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:2px 8px;border-radius:4px;text-align:center}
+  .st.seed{background:#4c8f6b} .st.a{background:#3a6ea5} .st.b{background:#5a56b0} .st.c{background:#6b3fa0}
+  .st.ipo{background:#b8731f} .st.pe{background:#8a3a3a}
+  .dt{display:block;font-size:11.5px;color:var(--muted);margin-top:4px}
+  @media (max-width:820px){ .ritem{grid-template-columns:1fr 1fr} .ritem .amt,.ritem .rs{text-align:left} }
+
+  [hidden]{display:none!important}
+  footer{border-top:1px solid var(--rule);padding:18px 0 40px;font-size:12.5px;color:var(--muted)}
+</style>
+<meta name="asena-brief-version" content="1.2.1">
+</head>
+<body>
+<div class="topbar"><div class="wrap"><a href="/"><img src="/assets/asena-logo-horizontal.png" alt="Asena Security"></a><a class="back" href="/">asenasecurity.com</a></div></div>
+
+<!-- MARKET TAPE -->
+<div class="tape"><div class="wrap">
+  <span><b>S&amp;P 500</b>7,331.44 <span class="down">▼0.84%</span></span>
+  <span><b>NASDAQ</b>24,729.82 <span class="down">▼0.83%</span></span>
+  <span><b>DOW</b>49,962.51 <span class="down">▼0.98%</span></span>
+  <span><b>RUSSELL 2000</b>2,645.17 <span class="down">▼1.53%</span></span>
+  <span><b>VIX</b>17.83 <span class="up">▲6.00%</span></span>
+  <span><b>WTI</b>80.88 <span class="up">▲5.9%</span></span>
+  <span><b>BITCOIN</b>50,869 <span class="up">▲4.33%</span></span>
+  <span class="stamp">Yahoo Finance, WTI from CNBC · before the open, Thu Dec 31 · stock indexes at Wed Dec 30 close</span>
+</div></div>
+
+<div class="wrap">
+  <!-- MASTHEAD -->
+  <header class="mast">
+    <div class="kicker">Asena Security · Daily Intelligence</div>
+    <h1 class="title">The Asena Brief</h1>
+    <div class="kicker">Cyber &nbsp;·&nbsp; Markets &nbsp;·&nbsp; Where they collide</div>
+    <div class="mastmeta">
+      <span><strong>Thursday, December 31, 2026</strong> · Edition #026</span>
+      <span><strong>26</strong> articles from <strong>8</strong> sources, merged into <strong>14</strong> stories</span>
+      <span>Next edition: weekdays · 6:00 AM PT</span>
+    </div>
+  </header>
+
+  <!-- CONTROLS -->
+  <div class="controls" role="toolbar" aria-label="Filter stories">
+    <button class="fbtn" data-f="all" aria-pressed="true">All<span class="n">14</span></button>
+    <button class="fbtn" data-f="cyber" aria-pressed="false">Cyber<span class="n">10</span></button>
+    <button class="fbtn" data-f="mkt" aria-pressed="false">Markets<span class="n">4</span></button>
+    <span class="spacer"></span>
+    <span class="readcount" id="readcount">0 read</span>
+    <button class="fbtn" id="hideread" aria-pressed="false">Hide read</button>
+    <button class="fbtn" id="resetread">Reset</button>
+    <span class="density">View:</span>
+    <button class="fbtn" id="dens" aria-pressed="false">Compact</button>
+  </div>
+
+  <div class="grid">
+    <main>
+
+      <!-- LEAD STORY -->
+      <article class="lead story" data-cat="cyber">
+        <div class="tags"><span class="sev xb">Lead story</span><span class="sev high">High</span><span class="tag">Encryption · Federal guidance</span></div>
+        <h2>US agencies cut the deadline for retiring common encryption after AI labs find weaknesses in the math</h2>
+        <p class="dek">P-256 and Ed25519, used widely to secure websites and logins, are now deprecated and will be disallowed for new use after 2027.</p>
+        <div class="body">
+          <p>The NSA, CISA, NIST and the offices of the National Cyber Director and the Director of National Intelligence issued the joint guidance on Wednesday. It says three groups need action now: the DSA signature algorithm, older Diffie-Hellman groups (such as IKE groups 22, 23 and 24), and pairing-based elliptic-curve cryptography, The Hacker News reports.</p>
+          <p>NIST also published a faster schedule. Elliptic curves smaller than 384 bits, including P-256 and Ed25519, are disallowed for new signatures and key exchange after Dec 31, 2027. RSA of 2048 bits or more, P-384 and P-521 remain acceptable through 2028 and are disallowed for new use from 2033. The replacements are the post-quantum standards ML-KEM, ML-DSA and SLH-DSA.</p>
+          <p>The agencies cite discoveries by US AI labs but do not name the labs or describe the findings. No attack on a working system has been made public. The Record reports that officials are most concerned about old DSA use in critical sectors, and that they did not say whether adversaries have reproduced the results. More guidance is expected within days.</p>
+        </div>
+        <p class="why" style="margin-top:12px"><b>Why it matters:</b> This is a planning deadline, not a reason to switch things off today. Start with a list of where DSA, old VPN key-exchange groups, P-256 and Ed25519 are used, including certificates, SSH keys, code signing and vendor products. Fix the first two now, or take those systems off the internet. Then ask key vendors for their post-quantum dates and add the work to 2027 budgets. The dates bind an organization only where a law, contract or framework adopts them.</p>
+        <div class="srcs"><span class="lbl">Reported by</span>
+          <a href="https://thehackernews.com/2026/12/nsa-cisa-urge-immediate-action-on-3.html" target="_blank" rel="noopener">The Hacker News</a>
+          <a href="https://therecord.media/nsa-cisa-dni-nist-specify-four-cryptologic-algorithms-for-upgrades" target="_blank" rel="noopener">The Record</a>
+          <a href="https://www.securityweek.com/us-government-names-crypto-algorithms-at-risk-from-ai-discoveries/" target="_blank" rel="noopener">SecurityWeek</a>
+          <a href="https://www.wsj.com/tech/ai/u-s-urges-faster-exit-from-older-encryption-after-ai-finds-flaws-2cd3f98c" target="_blank" rel="noopener">WSJ</a>
+          <details class="arts"><summary><span class="count">4 sources · 4 articles</span></summary>
+            <ol>
+              <li><a href="https://thehackernews.com/2026/12/nsa-cisa-urge-immediate-action-on-3.html" target="_blank" rel="noopener">NSA, CISA Urge Immediate Action on 3 Cryptographic Systems After AI Discoveries</a><span class="o">The Hacker News · Dec 31</span></li>
+              <li><a href="https://therecord.media/nsa-cisa-dni-nist-specify-four-cryptologic-algorithms-for-upgrades" target="_blank" rel="noopener">Intelligence and security agencies specify four cryptologic algorithms that need attention now</a><span class="o">The Record · Dec 30</span></li>
+              <li><a href="https://www.securityweek.com/us-government-names-crypto-algorithms-at-risk-from-ai-discoveries/" target="_blank" rel="noopener">US Government Names Crypto Algorithms at Risk From AI Discoveries</a><span class="o">SecurityWeek · Dec 31 (headline and summary only)</span></li>
+              <li><a href="https://www.wsj.com/tech/ai/u-s-urges-faster-exit-from-older-encryption-after-ai-finds-flaws-2cd3f98c" target="_blank" rel="noopener">U.S. Urges Faster Exit From Older Encryption After AI Finds Flaws</a><span class="o">WSJ · Dec 31 (headline and summary only)</span></li>
+            </ol></details>
+        </div>
+      </article>
+
+      <!-- CYBER -->
+      <div class="sechead story-sec" data-sec="cyber"><h3>Cybersecurity</h3><span>Threats, vulnerabilities, breaches</span></div>
+      <div class="cards">
+        <article class="card story" data-cat="cyber">
+          <div class="tags"><span class="sev crit">Critical</span><span class="tag">Exploited · CISA list</span></div>
+          <h4>CISA adds eight exploited flaws in Trellix HX, VMware vCenter and PaperCut</h4>
+          <p class="sum">Federal civilian agencies have until Jan 2 to fix six of the eight and until Jan 13 for the other two. Three are in the Trellix HX Console, one of them rated 10.0, and CISA says they can be chained to get in without a login and run code, The Hacker News reports.</p>
+          <p class="sum extra">The vCenter flaw (CVE-2026-149566) needs administrator rights and was patched on Dec 17; SecurityWeek counts it as the third vCenter flaw flagged as exploited in two months. The other four are in the PaperCut print software, which reports AI-assisted attacks on servers exposed to the internet. The Hacker News had seen no public reports of attacks on one of them, CVE-2026-94182.</p>
+          <p class="why"><b>Why it matters:</b> These are management tools, so one break-in can reach many machines. Update all three products before the long weekend, and take PaperCut and vCenter off the public internet. On PaperCut servers, look for unfamiliar admin accounts and unexpected plug-ins, since an update will not remove an intruder who is already inside.</p>
+          <div class="srcs"><span class="lbl">Reported by</span>
+            <a href="https://www.cisa.gov/news-events/alerts/2026/12/30/cisa-adds-eight-known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener">CISA</a>
+            <a href="https://thehackernews.com/2026/12/cisa-flags-8-actively-exploited-flaws.html" target="_blank" rel="noopener">The Hacker News</a>
+            <a href="https://www.securityweek.com/third-vmware-vcenter-flaw-flagged-as-exploited-in-two-months/" target="_blank" rel="noopener">SecurityWeek</a>
+            <details class="arts"><summary><span class="count">3 sources · 3 articles</span></summary>
+            <ol>
+              <li><a href="https://www.cisa.gov/news-events/alerts/2026/12/30/cisa-adds-eight-known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener">CISA Adds Eight Known Exploited Vulnerabilities to Catalog</a><span class="o">CISA · Dec 30</span></li>
+              <li><a href="https://thehackernews.com/2026/12/cisa-flags-8-actively-exploited-flaws.html" target="_blank" rel="noopener">CISA Flags 8 Actively Exploited Flaws in Trellix HX, VMware vCenter, and PaperCut</a><span class="o">The Hacker News · Dec 31</span></li>
+              <li><a href="https://www.securityweek.com/third-vmware-vcenter-flaw-flagged-as-exploited-in-two-months/" target="_blank" rel="noopener">Third VMware vCenter Flaw Flagged as Exploited in Two Months</a><span class="o">SecurityWeek · Dec 31 (headline and summary only)</span></li>
+            </ol></details></div>
+        </article>
+        <article class="card story" data-cat="cyber">
+          <div class="tags"><span class="sev crit">Critical</span><span class="tag">Exploited · Citrix NetScaler</span></div>
+          <h4>One attacker checked 9,337 Citrix NetScaler gateways and got into sessions on 94 of them in eight seconds</h4>
+          <p class="sum">Security firm SOCRadar says the Dec 24 run used CVE-2026-19490, a login bypass rated 9.3 that Citrix patched in August, The Hacker News reports. Of the gateways scanned in 69 countries, 98 were still vulnerable and 94 returned a valid session cookie.</p>
+          <p class="sum extra">SOCRadar found the attacker's scripts, logs and a report written in Russian in an exposed directory, and says the pace suggests an AI agent may have helped. An attempt to gain full control through a second flaw failed, and the files show no access to internal networks. Who did it and why are unknown. This is separate from the Citrix Endpoint Management breach in Tuesday's edition; the article does not link the two.</p>
+          <p class="why"><b>Why it matters:</b> A four-month-old patch gap can now be found and used in seconds. Confirm the fix is installed on every NetScaler, including backup and forgotten units. If one was unpatched on Dec 24, end all active sessions and review its logs, because a stolen session can outlast the patch.</p>
+          <div class="srcs"><span class="lbl">Reported by</span>
+            <a href="https://thehackernews.com/2026/12/hacker-exploits-critical-citrix.html" target="_blank" rel="noopener">The Hacker News</a>
+            <span class="count">1 source · 1 article</span></div>
+        </article>
+        <article class="card story" data-cat="cyber">
+          <div class="tags"><span class="sev high">High</span><span class="tag">Breach · Social engineering</span></div>
+          <h4>Zoho says attackers tricked their way into two employee accounts and copied customer records</h4>
+          <p class="sum">The business software maker says one of the accounts was used to copy data from the system that holds its customer records. That may include names, contact details, and subscription, invoice, payment and contract information, The Hacker News reports.</p>
+          <p class="sum extra">Zoho says passwords, tokens, card and bank account numbers, and the data customers keep in its apps were not exposed. It has secured both accounts and is contacting affected customers. It has not said how many there are or when the attackers got in.</p>
+          <p class="why"><b>Why it matters:</b> Real invoice and renewal details make fake payment requests convincing. If you use Zoho, warn finance staff now, and confirm any change of bank details by calling a number you already have. Zoho says it will never ask for passwords or one-time codes by phone or email.</p>
+          <div class="srcs"><span class="lbl">Reported by</span>
+            <a href="https://thehackernews.com/2026/12/zoho-confirms-hackers-stole-customer.html" target="_blank" rel="noopener">The Hacker News</a>
+            <a href="https://www.securityweek.com/zoho-customer-data-exfiltrated-in-social-engineering-attack/" target="_blank" rel="noopener">SecurityWeek</a>
+            <details class="arts"><summary><span class="count">2 sources · 2 articles</span></summary>
+            <ol>
+              <li><a href="https://thehackernews.com/2026/12/zoho-confirms-hackers-stole-customer.html" target="_blank" rel="noopener">Zoho Confirms Hackers Stole Customer Data After Compromising Two Employee Accounts</a><span class="o">The Hacker News · Dec 31</span></li>
+              <li><a href="https://www.securityweek.com/zoho-customer-data-exfiltrated-in-social-engineering-attack/" target="_blank" rel="noopener">Zoho Customer Data Exfiltrated in Social Engineering Attack</a><span class="o">SecurityWeek · Dec 31 (headline and summary only)</span></li>
+            </ol></details></div>
+        </article>
+        <article class="card story" data-cat="cyber">
+          <div class="tags"><span class="sev med">Medium</span><span class="tag">AI companies · Attempted breach</span></div>
+          <h4>Anthropic says it blocked an attack like the one that took Google's Gemini 4 code</h4>
+          <p class="sum">Reuters first reported the attempts, citing an unnamed source, according to The Hacker News. Anthropic says no source code, models, or customer or employee data were stolen or accessed, and that it found no material impact. Those are the company's own findings.</p>
+          <p class="sum extra">CEO Dario Amodei confirmed the incident on X, said the company's security needs to get much stronger, and promised more spending on it even if that slows model development. It is not known when the attempts took place, how they worked, or whether the same attacker is behind both cases.</p>
+          <p class="why"><b>Why it matters:</b> AI suppliers are now targets in their own right. Add them to your list of critical vendors, ask how they would notify you of a breach, and keep the access keys you give them limited and easy to replace.</p>
+          <div class="srcs"><span class="lbl">Reported by</span>
+            <a href="https://thehackernews.com/2026/12/anthropic-also-faced-cyberattack.html" target="_blank" rel="noopener">The Hacker News</a>
+            <a href="https://www.securityweek.com/in-other-news-anthropic-foils-cyberattacks-100k-starlink-hack-linux-backdoor/" target="_blank" rel="noopener">SecurityWeek</a>
+            <details class="arts"><summary><span class="count">2 sources · 2 articles</span></summary>
+            <ol>
+              <li><a href="https://thehackernews.com/2026/12/anthropic-also-faced-cyberattack.html" target="_blank" rel="noopener">Anthropic Also Faced Cyberattack Similar to One That Led to Google's Gemini 4 Code Theft</a><span class="o">The Hacker News · Dec 31</span></li>
+              <li><a href="https://www.securityweek.com/in-other-news-anthropic-foils-cyberattacks-100k-starlink-hack-linux-backdoor/" target="_blank" rel="noopener">In Other News: Anthropic Foils Cyberattacks, $100K Starlink Hack, Linux Backdoor</a><span class="o">SecurityWeek · Dec 31 (headline and summary only)</span></li>
+            </ol></details></div>
+        </article>
+        <article class="card story" data-cat="cyber">
+          <div class="tags"><span class="sev med">Medium</span><span class="tag">Software supply chain</span></div>
+          <h4>GitHub fixes a flaw that could have let attackers compromise some Actions workflows</h4>
+          <p class="sum">GitHub's technology chief said on Wednesday that the company learned of the problem the night before, contained it at once and has finished patching. Actions, its build and deployment service, slowed down during the fix and is running normally again, The Hacker News reports.</p>
+          <p class="sum extra">GitHub says customers do not need to do anything. It has not explained the flaw, which workflows were at risk, or whether any secrets were exposed. The article reports no exploitation. GitHub plans a detailed report but has not given a date.</p>
+          <p class="why"><b>Why it matters:</b> Build systems hold the keys to production. While waiting for the report, ask development teams which secrets their workflows can read, replace long-lived ones with short-lived credentials, and review unusual workflow runs from this week.</p>
+          <div class="srcs"><span class="lbl">Reported by</span>
+            <a href="https://thehackernews.com/2026/12/github-rushes-to-fix-flaw-that-could.html" target="_blank" rel="noopener">The Hacker News</a>
+            <span class="count">1 source · 1 article</span></div>
+        </article>
+      </div>
+
+      <!-- MARKETS -->
+      <div class="sechead story-sec" data-sec="mkt"><h3>Markets &amp; Business</h3><span>Moves big enough to matter</span></div>
+      <div class="cards">
+        <article class="card story" data-cat="mkt">
+          <div class="tags"><span class="sev high">Markets</span><span class="tag">Interest rates · Oil · Stocks</span></div>
+          <h4>Stocks fall for a third day after the Fed signals more rate increases, then oil jumps on Iran report</h4>
+          <p class="sum">The S&amp;P 500 lost 0.84% and the Dow 0.98% on Wednesday. Minutes from the Fed's December meeting show almost all officials expect more increases, and a couple saw merit in a half-point move, CNBC reports. Oil rose about 6% early Thursday after the New York Times reported that President Trump is weighing major new strikes on Iran.</p>
+          <p class="sum extra">US crude was at $80.88 and Brent at $89.31 at 5:30 a.m. Eastern. CNBC says no final decision on strikes has been made. The S&amp;P 500 was down a further 0.4% early in Thursday's session, the last of 2026, but was still up 6.9% for the year. Bloomberg reports the benchmark Treasury yield is set to end the year above 5%.</p>
+          <p class="why"><b>Why it matters:</b> Higher borrowing and energy costs can squeeze budgets early in 2027. Rank security projects by risk now, so any cuts fall on the least important work. Periods of tension with Iran are also a good time to check defenses on internet-facing and industrial systems.</p>
+          <div class="tickers"><span class="tk">S&amp;P 500 <span class="down">▼0.84%</span></span><span class="tk">Nasdaq <span class="down">▼0.83%</span></span><span class="tk">Dow <span class="down">▼0.98%</span></span><span class="tk">WTI <span class="up">▲5.9%</span></span></div>
+          <div class="srcs"><span class="lbl">Reported by</span>
+            <a href="https://www.cnbc.com/2026/12/31/oil-price-trump-iran-war-2026.html" target="_blank" rel="noopener">CNBC</a>
+            <a href="https://www.wsj.com/finance/investing/u-s-stocks-extend-losses-as-hopes-of-year-end-rally-fade-b7d1531b" target="_blank" rel="noopener">WSJ</a>
+            <a href="https://www.bloomberg.com/news/articles/2026-12-31/the-us-benchmark-yield-is-set-to-end-the-year-at-25-year-peak" target="_blank" rel="noopener">Bloomberg</a>
+            <a href="https://finance.yahoo.com/markets/" target="_blank" rel="noopener">Yahoo Finance</a>
+            <details class="arts"><summary><span class="count">4 sources · 6 articles</span></summary>
+            <ol>
+              <li><a href="https://www.cnbc.com/2026/12/31/oil-price-trump-iran-war-2026.html" target="_blank" rel="noopener">Oil prices jump 6% on report Trump is weighing major new strikes on Iran, heads for biggest annual gain in 5 years</a><span class="o">CNBC · Dec 31</span></li>
+              <li><a href="https://www.cnbc.com/2026/12/30/fed-officials-see-more-rate-hikes-ahead-with-some-open-to-bigger-moves-minutes-show.html" target="_blank" rel="noopener">Fed officials see more rate hikes ahead, with some open to bigger moves, minutes show</a><span class="o">CNBC · Dec 30</span></li>
+              <li><a href="https://www.cnbc.com/2026/12/30/stock-market-today-live-updates.html" target="_blank" rel="noopener">Stock market live updates</a><span class="o">CNBC · Dec 31</span></li>
+              <li><a href="https://www.wsj.com/finance/investing/u-s-stocks-extend-losses-as-hopes-of-year-end-rally-fade-b7d1531b" target="_blank" rel="noopener">U.S. Stocks Extend Losses as Hopes of Year-End Rally Fade</a><span class="o">WSJ · Dec 30 (headline and summary only)</span></li>
+              <li><a href="https://www.bloomberg.com/news/articles/2026-12-31/the-us-benchmark-yield-is-set-to-end-the-year-at-25-year-peak" target="_blank" rel="noopener">US Benchmark Yield Is Set to End 2026 at Its Highest in 27 Years</a><span class="o">Bloomberg · Dec 31 (headline and summary only)</span></li>
+              <li><a href="https://finance.yahoo.com/markets/" target="_blank" rel="noopener">Markets overview (index levels)</a><span class="o">Yahoo Finance · Dec 31</span></li>
+            </ol></details></div>
+        </article>
+        <article class="card story" data-cat="mkt">
+          <div class="tags"><span class="sev high">Cyber x Markets</span><span class="tag">Banks · Service outages</span></div>
+          <h4>At least 18 European banks have limited online services in two weeks, some after attacks and some as a precaution</h4>
+          <p class="sum">The largest case is in Italy, where a Christmas attack on CSE, which runs IT for 223 banks, cut about five million customers off from online banking, The Record reports. CSE's chief executive says no money or customer data was stolen. The story is filed under Markets because the main effect is on banking services.</p>
+          <p class="sum extra">In the Netherlands, BNG Bank's portal has been down during an investigation, which delayed allowance payments in at least one town. Bank of Valletta in Malta and Hanseatic Bank in Germany reported incidents involving customer information. The European Central Bank says banks reported 90 cyber incidents in 2026, twice the year before. No authority has tied the disruptions to a single cause.</p>
+          <p class="why"><b>Why it matters:</b> One shared IT supplier can take many banks offline at once. Businesses with European accounts should keep a second way to pay staff and key suppliers, and should know which payments are due in the next week. Expect scam messages that use the outages as an excuse.</p>
+          <div class="srcs"><span class="lbl">Reported by</span>
+            <a href="https://therecord.media/european-banks-shut-online-services-amid-ai-fears" target="_blank" rel="noopener">The Record</a>
+            <span class="count">1 source · 1 article</span></div>
+        </article>
+        <article class="card story" data-cat="mkt">
+          <div class="tags"><span class="sev med">Cyber x Markets</span><span class="tag">8-K filing · Disclosure</span></div>
+          <h4>Google told investors the Gemini code theft was material but did not say why</h4>
+          <p class="sum">Alphabet reported the theft under Item 1.05 of Form 8-K, the section for cyber incidents a company considers material, CNBC reports. The filing gives no financial or operational impact and does not say whether model weights, the core of a trained AI model, were taken. This follows up Wednesday's lead story.</p>
+          <p class="sum extra">Google says its products are working normally, customer data appears untouched, and there is no sign of tampering. This card is under Markets because the news is the disclosure to investors.</p>
+          <p class="why"><b>Why it matters:</b> The filing suggests that stolen intellectual property can be material even when no customer data is lost. Public companies should decide ahead of time who makes that call, what evidence they need, and how they will write down the reasons.</p>
+          <div class="tickers"><span class="tk">GOOGL</span></div>
+          <div class="srcs"><span class="lbl">Reported by</span>
+            <a href="https://www.cnbc.com/2026/12/30/google-says-the-gemini-hack-was-material-it-hasnt-said-why.html" target="_blank" rel="noopener">CNBC</a>
+            <span class="count">1 source · 1 article</span></div>
+        </article>
+      </div>
+
+      <!-- QUICK HITS -->
+      <div class="sechead story-sec" data-sec="hits"><h3>Quick Hits</h3><span>One-liners worth knowing</span></div>
+      <ul class="hits">
+        <li class="story" data-cat="cyber"><span class="k">Cyber</span><a href="https://thehackernews.com/2026/12/ubiquiti-patches-critical.html" target="_blank" rel="noopener">Ubiquiti fixes 10 UniFi OS flaws, including critical ones that could let attackers bypass login on routers, gateways and firewalls</a><span class="s">The Hacker News</span></li>
+        <li class="story" data-cat="cyber"><span class="k">Cyber</span><a href="https://therecord.media/rhode-island-cancels-court-dates-after-incident" target="_blank" rel="noopener">Rhode Island's courts suspend court dates until Jan 6 after a cyberattack that began on Sunday</a><span class="s">The Record</span></li>
+        <li class="story" data-cat="cyber"><span class="k">Cyber</span><a href="https://thehackernews.com/2026/12/ai-assisted-hackers-abused-halopsa.html" target="_blank" rel="noopener">AI-assisted attackers were abusing HaloPSA's ticket system on Dec 3, more than three weeks before the Halo2Shell details became public</a><span class="s">The Hacker News</span></li>
+        <li class="story" data-cat="cyber"><span class="k">Cyber</span><a href="https://www.securityweek.com/eztaxreturn-data-breach-impacts-2-6-million-people/" target="_blank" rel="noopener">A data breach at online tax-filing service ezTaxReturn affects 2.6 million people</a><span class="s">SecurityWeek</span></li>
+        <li class="story" data-cat="mkt"><span class="k">Markets</span><a href="https://www.cnbc.com/2026/12/31/crypto-hack-losses-2026.html" target="_blank" rel="noopener">Crypto thefts hit a record in 2026: about $10 billion by Chainalysis's count, with the October Binance theft the largest share</a><span class="s">CNBC</span></li>
+      </ul>
+    </main>
+
+    <!-- SIDEBAR -->
+    <aside>
+      <div class="panel">
+        <h5><span>Source Health</span><span>25</span></h5>
+        <table>
+          <tr><td><span class="dot ok"></span>The Hacker News, The Record</td><td class="num">OK</td></tr>
+          <tr><td><span class="dot ok"></span>Dark Reading, Krebs, Troy Hunt, Schneier, SANS ISC, SecureWorld</td><td class="num">OK, no new stories to use</td></tr>
+          <tr><td><span class="dot ok"></span>CISA advisories and KEV</td><td class="num">OK</td></tr>
+          <tr><td><span class="dot warn"></span>SecurityWeek</td><td class="num">feed only</td></tr>
+          <tr><td><span class="dot warn"></span>BleepingComputer</td><td class="num">failed (403)</td></tr>
+          <tr><td><span class="dot ok"></span>CNBC, Yahoo Finance</td><td class="num">OK</td></tr>
+          <tr><td><span class="dot warn"></span>MarketWatch</td><td class="num">feed only</td></tr>
+          <tr><td><span class="dot warn"></span>WSJ, Bloomberg</td><td class="num">headline only</td></tr>
+          <tr><td><span class="dot warn"></span>Reuters, AP</td><td class="num">web search only, no articles found</td></tr>
+          <tr><td><span class="dot warn"></span>SEC EDGAR 8-K Item 1.05</td><td class="num">web search only, none new</td></tr>
+          <tr><td><span class="dot ok"></span>Fortune Term Sheet</td><td class="num">no new edition</td></tr>
+          <tr><td><span class="dot ok"></span>TechCrunch, Renaissance Capital</td><td class="num">OK</td></tr>
+          <tr><td><span class="dot warn"></span>Crunchbase News</td><td class="num">partly read</td></tr>
+          <tr><td><span class="dot warn"></span>SecurityWeek funding page</td><td class="num">not scanned</td></tr>
+          <tr><td><span class="dot warn"></span>PE Hub</td><td class="num">failed (redirects elsewhere)</td></tr>
+          <tr><td><span class="dot warn"></span>SEC Form D, S-1</td><td class="num">not scanned</td></tr>
+        </table>
+        <div class="note">SecurityWeek, WSJ and Bloomberg items are written from headlines and feed summaries. Quick Hits are written from headlines and short summaries, except the crypto item, which was read in full.</div>
+      </div>
+    </aside>
+  </div>
+
+  <section class="radar" id="radar" aria-label="Cybersecurity startup radar">
+    <div class="sechead"><h3>Startup radar</h3><span>Funding rounds, IPOs and private-equity deals · last 7 days</span></div>
+    <div class="rstats">
+      <div class="rstat"><div class="v">3</div><div class="l">Events tracked</div></div>
+      <div class="rstat"><div class="v">$6.5M</div><div class="l">Raised in rounds</div></div>
+      <div class="rstat"><div class="v">$6.3B</div><div class="l">PE deals, disclosed</div></div>
+      <div class="rstat"><div class="v">1 of 3</div><div class="l">Private-equity buyers</div></div>
+    </div>
+    <p class="rtrend"><b>This week:</b> two small seed rounds and one large closing. NoxBastion is new since yesterday and joins enQase, for $6.5 million raised in total. Proofpoint's purchase of Varonis, completed on Monday, remains the only private-equity deal in the window.</p>
+    <div class="controls" role="toolbar" aria-label="Filter startup events" style="border-bottom:0;padding-top:0">
+      <button class="fbtn rf" data-r="all" aria-pressed="true">All<span class="n">3</span></button>
+      <button class="fbtn rf" data-r="seed" aria-pressed="false">Seed<span class="n">2</span></button>
+      <button class="fbtn rf" data-r="a" aria-pressed="false">Series A<span class="n">0</span></button>
+      <button class="fbtn rf" data-r="b" aria-pressed="false">Series B<span class="n">0</span></button>
+      <button class="fbtn rf" data-r="c" aria-pressed="false">Series C+<span class="n">0</span></button>
+      <button class="fbtn rf" data-r="ipo" aria-pressed="false">IPO<span class="n">0</span></button>
+      <button class="fbtn rf" data-r="pe" aria-pressed="false">PE buyout<span class="n">1</span></button>
+    </div>
+    <div class="rlist">
+      <div class="ritem" data-sf="seed">
+        <div><span class="st seed">Seed</span><span class="dt">Dec 30</span></div>
+        <div><h5>NoxBastion</h5><p>Toronto company building AI security agents for small and midsize businesses.</p></div>
+        <div class="amt">$3.5M<small>seed</small></div>
+        <div class="inv">Investor: <b>Frontier Lab</b> (per Dealroom)</div>
+        <div class="rs"><a href="https://www.globenewswire.com/news-release/2026/12/30/3428629/0/en/noxbastion-raises-us-3-5-million-in-seed-funding.html" target="_blank" rel="noopener">GlobeNewswire</a><a href="https://dealroom.co/news/185341-noxbastion-raises-3-5m-seed-to-build-ai-security-agents/" target="_blank" rel="noopener">Dealroom</a></div>
+      </div>
+      <div class="ritem" data-sf="pe">
+        <div><span class="st pe">PE buyout</span><span class="dt">Dec 28</span></div>
+        <div><h5>Varonis</h5><p>Data security company. The sale agreed in October has closed, and the shares no longer trade on Nasdaq.</p></div>
+        <div class="amt">$6.3B<small>$49.75 a share, cash</small></div>
+        <div class="inv">Buyer: <b>Proofpoint</b> · owned by Thoma Bravo</div>
+        <div class="rs"><a href="https://www.globenewswire.com/news-release/2026/12/28/3427723/0/en/proofpoint-completes-acquisition-of-varonis.html" target="_blank" rel="noopener">GlobeNewswire</a><a href="https://thenextweb.com/news/proofpoint-varonis-acquisition-completed-6-3bn" target="_blank" rel="noopener">TNW</a></div>
+      </div>
+      <div class="ritem" data-sf="seed">
+        <div><span class="st seed">Seed</span><span class="dt">Dec 28</span></div>
+        <div><h5>enQase</h5><p>Platform for managing encryption that is meant to withstand quantum computers.</p></div>
+        <div class="amt">$3M<small>seed</small></div>
+        <div class="inv">Investors: undisclosed</div>
+        <div class="rs"><a href="https://www.einpresswire.com/article/965261888/enqase-completes-3-million-seed-funding-to-accelerate-enterprise-quantum-safe-security" target="_blank" rel="noopener">EIN Presswire</a></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    The Asena Brief · curated for Asena Security · Stories reported by more than one outlet are merged into one entry with every source listed. Choices this edition: it covers Wednesday morning through Thursday morning and was finished later than usual because sources were slow to load. Yahoo's page has no date stamp; we read the stock index levels as Wednesday's close because the page showed the market about to open and the changes match Tuesday's closing levels. The oil price comes from CNBC at 5:30 a.m. Eastern, and gold is left out because no current price was available. Bloomberg's headline and web address disagree on whether the Treasury yield is at a 25-year or 27-year high, so we give neither. The NoxBastion entry is written from search summaries because the press release would not load. The Varonis and enQase entries are carried over from Wednesday. Purchases by security vendors rather than private-equity firms are not on the radar unless a private-equity firm owns the buyer. Some listed sources failed or were not scanned (see Source Health). Summaries are original and attribute claims to the outlets named.
+  </footer>
+</div>
+
+<script>
+  const btns = document.querySelectorAll('.fbtn[data-f]');
+  btns.forEach(b => b.addEventListener('click', () => {
+    btns.forEach(x => x.setAttribute('aria-pressed', x === b));
+    const f = b.dataset.f;
+    document.querySelectorAll('.story').forEach(s => s.hidden = !(f === 'all' || s.dataset.cat === f));
+    document.querySelectorAll('.story-sec').forEach(h => {
+      const sec = h.dataset.sec;
+      h.hidden = !(f === 'all' || sec === f || sec === 'hits');
+    });
+  }));
+  const dens = document.getElementById('dens');
+  function setDensity(c){ document.body.classList.toggle('compact', c); dens.setAttribute('aria-pressed', c); }
+  try { setDensity(localStorage.getItem('asenaDensity') === 'compact'); } catch(e) {}
+  dens.addEventListener('click', () => {
+    const c = !document.body.classList.contains('compact'); setDensity(c);
+    try { localStorage.setItem('asenaDensity', c ? 'compact' : 'comfortable'); } catch(e) {}
+  });
+
+  /* ---- collapse / read state, saved per edition ---- */
+  const EDITION = '2026-12-31';
+  const KEY = 'asenaRead:' + EDITION;
+  const hash = t => { let h=0; for (const c of t) h=(h*31 + c.charCodeAt(0))|0; return 'h'+(h>>>0).toString(36); };
+  let read = new Set();
+  try { read = new Set(JSON.parse(localStorage.getItem(KEY) || '[]')); } catch(e) {}
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify([...read])); } catch(e) {} };
+  const stories = [...document.querySelectorAll('article.story')];
+  const rc = document.getElementById('readcount');
+  const updateCount = () => rc.textContent = read.size + ' of ' + stories.length + ' read';
+
+  stories.forEach(card => {
+    const head = card.querySelector('h2,h4');
+    const id = card.dataset.id || hash(head.textContent.trim());
+    const btn = document.createElement('button');
+    btn.className = 'cbtn';
+    const paint = () => {
+      const c = read.has(id);
+      card.classList.toggle('collapsed', c);
+      btn.textContent = c ? 'Expand' : 'Mark read';
+      btn.setAttribute('aria-expanded', !c);
+    };
+    const toggle = () => { read.has(id) ? read.delete(id) : read.add(id); save(); paint(); updateCount(); };
+    btn.addEventListener('click', toggle);
+    head.addEventListener('click', () => { if (card.classList.contains('collapsed')) toggle(); });
+    card.querySelector('.tags').appendChild(btn);
+    card._paint = paint; card._id = id;
+    paint();
+  });
+  updateCount();
+
+  const hr = document.getElementById('hideread');
+  hr.addEventListener('click', () => {
+    const on = !document.body.classList.contains('hide-read');
+    document.body.classList.toggle('hide-read', on); hr.setAttribute('aria-pressed', on);
+  });
+  document.getElementById('resetread').addEventListener('click', () => {
+    read.clear(); save(); stories.forEach(c => c._paint()); updateCount();
+  });
+
+  // Clean up read-state from editions older than 7 days
+  try { Object.keys(localStorage).filter(k => k.startsWith('asenaRead:') && k < 'asenaRead:' + new Date(Date.now()-7*864e5).toISOString().slice(0,10)).forEach(k => localStorage.removeItem(k)); } catch(e) {}
+
+  /* ---- startup radar filter ---- */
+  const rf=document.querySelectorAll('.rf');
+  rf.forEach(b=>b.addEventListener('click',()=>{
+    rf.forEach(x=>x.setAttribute('aria-pressed',x===b));
+    const f=b.dataset.r;
+    document.querySelectorAll('.ritem').forEach(r=>r.hidden=!(f==='all'||r.dataset.sf===f));
+  }));
+</script>
+</body>
+</html>
